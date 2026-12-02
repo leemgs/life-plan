@@ -1,0 +1,98 @@
+"""채용 공고 데이터 로드 및 카드/주차 탭 HTML 렌더링."""
+import re, glob, os, html
+from parse import parse, AGE, RANK
+from paths import BACKUP
+E=html.escape
+BASE=str(BACKUP)+"/"
+AGEP=lambda p: bool(re.search(r'세\s*↓',p) or p in("연령 무관","연령","무관"))
+def groups(e):
+    """split employer 'rest' (raw paragraphs incl. meta) into groups"""
+    # re-derive from raw: parse() already removed first loc/age/dl; so re-parse from lines
+    return None
+def full_parse(path):
+    lines=open(path,encoding="utf-8").read().split("\n")
+    i=next(k for k,l in enumerate(lines) if l.strip()=="기타")+1
+    lines=lines[i:]
+    from parse import paras, SECT
+    blocks=[];cur=None
+    for l in lines:
+        s=l.strip()
+        if s in SECT: cur={"sect":s,"lines":[]};blocks.append(cur)
+        elif cur is not None: cur["lines"].append(l)
+    out=[]
+    for b in blocks:
+        P=paras(b["lines"])
+        if len(P)<2: continue
+        name,info=P[0],P[1]; T=P[2:]
+        dl=[p for p in T if re.search(r'마감|^\[접속\]$|^\d{2,3}-\d{3,4}-\d{4}$|문의처',p)]
+        T=[p for p in T if p not in dl]
+        gs=[];cur=[]
+        for p in T:
+            cur.append(p)
+            if AGEP(p):
+                age=p.replace(" ","")
+                if p=="연령": age="연령무관"
+                loc=cur[-2] if len(cur)>=2 else ""
+                gs.append({"c":cur[:-2] if len(cur)>=2 else [],"loc":loc,"age":age}); cur=[]
+        if cur:
+            if gs and not gs[-1].get("tail"): gs[-1]["c"]+=cur   # continuation rows share last group's loc/age
+            else: gs.append({"c":cur,"loc":"","age":""})
+        out.append({"sect":b["sect"],"name":name,"info":info,"groups":gs,"dl":dl})
+    return out
+def positions(c):
+    idx=[k for k,p in enumerate(c) if len(p)<=24 and RANK.match(p)]
+    # a rank must be preceded by a position paragraph
+    idx=[k for k in idx if k>=1]
+    # drop rank idx that directly follow another rank idx (it'd be the position of next)
+    ps=[];last=0;res=[]
+    if not idx:
+        return [{"t":c[0],"r":"","d":c[1:]}] if c else []
+    starts=[]
+    for k in idx:
+        s=k-1
+        if starts and s<=starts[-1][1]: continue
+        starts.append((s,k))
+    if starts[0][0]>0:
+        res.append({"t":"","r":"","d":c[:starts[0][0]]})
+    for n,(s,k) in enumerate(starts):
+        end=starts[n+1][0] if n+1<len(starts) else len(c)
+        res.append({"t":c[s],"r":c[k],"d":c[k+1:end]})
+    return res
+def card(e,week):
+    h=f'<article class="job" data-dl="{E(" ".join(e["dl"]))}">'
+    h+=f'<header><b>{E(e["name"])}</b><span class="jinfo">{E(e["info"])}</span></header>'
+    for g in e["groups"]:
+        for p in positions(g["c"]):
+            t=f'<b>{E(p["t"])}</b>' if p["t"] else ''
+            r=f' <span class="rank">{E(p["r"])}</span>' if p["r"] else ''
+            d=''.join(f'<p>{E(x)}</p>' for x in p["d"])
+            h+=f'<div class="pos">{t}{r}{d}</div>'
+        meta=[x for x in (g["loc"],g["age"]) if x]
+        if meta: h+='<div class="meta">'+' · '.join(E(m) for m in meta)+'</div>'
+    if e["dl"]:
+        h+='<div class="dl"><span class="dlt">'+E(" / ".join(x.replace("[접속]","").strip() for x in e["dl"] if x.strip()!="[접속]"))+'</span>'
+        if any("[접속]" in x for x in e["dl"]): h+=' <span class="note">· 공고 링크는 제공되지 않았습니다</span>'
+        h+='</div>'
+    return h+'</article>'
+def load():
+    D={}
+    for f in sorted(glob.glob(BASE+"*.txt")):
+        w=os.path.basename(f)[:-4]; D[w]=full_parse(f)
+    # 2026-49 용인대 row: details supplied by the user earlier in the conversation
+    for e in D.get("2026-49",[]):
+        if e["name"]=="용인대학교" and not e["dl"]:
+            e["groups"][0]["c"]+=["사회복지 관련자격증"]; e["groups"][0]["loc"]="용인"; e["groups"][0]["age"]="65세↓"
+            e["dl"]=["12.10(목) 마감","문의처: 031-8020-3412"]
+    return D
+def render(sect):
+    D=load();weeks=sorted(D,reverse=True)
+    tabs=''.join(f'<button type="button" data-w="{w}"{" class=on" if i==0 else ""}>{w.split("-")[1]}주차 <small>({sum(1 for e in D[w] if e["sect"]==sect)})</small></button>' for i,w in enumerate(weeks))
+    body=''
+    for i,w in enumerate(weeks):
+        cards=''.join(card(e,w) for e in D[w] if e["sect"]==sect)
+        body+=f'<section class="week" data-w="{w}"{"" if i==0 else " hidden"}><h3>2026년 {w.split("-")[1]}주차 공고</h3><div class="jobs">{cards or "<p>해당 주차 공고가 없습니다.</p>"}</div></section>'
+    return f'<div id="jobs"><div class="wtabs" role="tablist" aria-label="주차 선택">{tabs}</div><div class="jtools"><input type="search" id="jsearch" placeholder="직무 · 지역 · 키워드로 검색" aria-label="공고 검색"><label class="hide"><input type="checkbox" id="hideexp" checked> 마감된 공고 숨기기</label></div><p id="jcount" aria-live="polite"></p>{body}</div><script src="assets/jobs.js"></script>'
+if __name__=="__main__":
+    D=load()
+    for w in D: print(w,len(D[w]),{s:sum(1 for e in D[w] if e["sect"]==s) for s in("기업","공공기관","학교")})
+    for e in D["2026-47"][:3]+D["2026-45"][-3:]: print(card(e,"x")[:700]);print()

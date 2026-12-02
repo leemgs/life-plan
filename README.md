@@ -46,6 +46,12 @@
 .
 ├── README.md
 ├── backup/                 # 주차별 채용 공고 원본 텍스트 (2026-45 ~ 2026-49)
+├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
+│   ├── build.py            #   전체 다시 생성 (진입점)
+│   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py
+│   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
+│   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
     ├── *.html              # 각 메뉴 페이지
     ├── style.css           # 공통 스타일 (라이트/다크, 반응형, 인쇄)
@@ -91,9 +97,27 @@ python3 -m http.server 8000
 printf %s '새로운코드' | sha256sum
 ```
 
+## 페이지 다시 만들기
+
+`docs/*.html`은 `tools/`의 스크립트로 생성됩니다. 내용이나 메뉴를 바꿀 때는 스크립트를 수정한 뒤 다시 생성하세요. (HTML을 직접 고치면 다음 생성 때 덮어써집니다.)
+
+```bash
+python3 tools/build.py
+```
+
+| 바꾸고 싶은 것 | 수정할 파일 |
+| --- | --- |
+| 헤더 · 푸터 · 메뉴 이름/소개 | `tools/shell.py` |
+| 홈 화면 | `tools/build_home.py` |
+| 일 메뉴(기업 · 공공기관 · 학교 · 귀촌 · Job 매칭) | `tools/build_work.py` |
+| 건강 주제, 재무 · 가족 · 관계 · 여가 참고 기관, 자가진단 페이지 | `tools/build_areas.py` |
+| 프로그램 안내 | `tools/build_program.py` |
+| 스타일 · 동작 | `docs/style.css`, `docs/assets/*.js` (직접 편집) |
+
 ## 채용 공고 데이터
 
 `backup/`의 주차별 텍스트 파일(`2026-45.txt` 등)이 공고의 원본이며, 현재 `work-company.html` · `work-public.html` · `work-school.html`에 반영되어 있습니다.
+새 주차 파일(예: `2026-50.txt`)을 `backup/`에 넣고 `python3 tools/build.py`를 실행하면 주차 탭에 자동으로 추가됩니다.
 원본은 표를 텍스트로 옮긴 형식이라 구인처가 여러 포지션을 가진 경우 근무지 · 연령 등이 일부 어긋나 보일 수 있습니다. 공고의 `[접속]` 링크는 원본에 주소가 없어 연결되어 있지 않습니다.
 
 ## 알려둘 점
