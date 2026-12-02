@@ -12,7 +12,7 @@ open("index.html","w").write(head("홈","index")+f"""<section class="hero">
 <p class="eyebrow">55세 생애설계과정 · DX부문</p>
 <h1>정년 이후의 삶, 지금부터 준비하는<br>생애설계 자문 포털</h1>
 <p class="hero-lead">일 · 건강 · 재무 · 가족 · 관계 · 여가, 인생 6영역의 준비 상태를 점검하고 정년퇴직 전까지의 목표와 실천 계획을 세웁니다.</p>
-<div class="hero-cta"><a class="btn primary" href="check.html">📝 자가진단 시작하기</a><a class="btn" href="program.html">🎓 프로그램 안내</a><a class="btn" href="work.html">💼 전직 · 채용 정보</a></div>
+<div class="hero-cta"><a class="btn primary" href="check.html">📝 자가진단 시작하기</a><a class="btn" href="checklist.html">✅ 퇴직 전 체크리스트</a><a class="btn" href="program.html">🎓 프로그램 안내</a><a class="btn" href="work.html">💼 전직 · 채용 정보</a></div>
 </section>
 <section class="facts" aria-label="과정 개요"><div><span>대상</span><b>DX부문 55세 재직자</b><small>당해년 기준</small></div><div><span>방식</span><b>집합교육 1일</b><small>8시간</small></div><div><span>목표</span><b>6영역 준비 점검 · 계획 수립</b><small>정년퇴직 전까지</small></div></section>
 <h2 class="sec">인생 6영역</h2><p class="sec-sub">영역별로 핵심 내용과 참고 기관·정보 채널을 확인하세요.</p>

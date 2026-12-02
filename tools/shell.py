@@ -21,7 +21,7 @@ def head(title,cur):
         return f'<a{(" class="+chr(34)+cls+chr(34)) if cls else ""} href="{href}"{cur_attr}>{label}</a>'
     nav=a("index.html","홈","index")
     for k,n,*_ in M: nav+=a(k+".html",f'<span aria-hidden="true">{ICON[k]}</span> {n}',k if not k=="work" else ("work" if not cur.startswith("work") else cur))
-    nav+='<span class="sep" aria-hidden="true"></span>'+a("program.html","프로그램","program","extra")+a("check.html","자가진단","check","extra")
+    nav+='<span class="sep" aria-hidden="true"></span>'+a("program.html","프로그램","program","extra")+a("check.html","자가진단","check","extra")+a("checklist.html","체크리스트","checklist","extra")
     return f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="55세 재직자를 위한 생애설계 자문 포털: 일·건강·재무·가족·관계·여가 정보와 전직·재취업 지원">
@@ -41,7 +41,7 @@ def _foot():
 <footer class="site-footer"><div class="wrap fgrid">
 <div><b>생애설계 자문 포털</b><p>55세 재직자를 위한 생애설계 · 전직 · 재취업 정보 공간입니다. 초대받은 분들을 위한 안내 자료이며 일반 공개용이 아닙니다.</p></div>
 <div><b>인생 6영역</b><div class="flinks">{area}</div></div>
-<div><b>바로가기</b><div class="flinks"><a href="program.html">프로그램 안내</a><a href="check.html">자가진단</a><a href="work-company.html">기업 채용</a><a href="work-public.html">공공기관 채용</a><a href="work-school.html">학교 채용</a></div></div>
+<div><b>바로가기</b><div class="flinks"><a href="program.html">프로그램 안내</a><a href="check.html">자가진단</a><a href="checklist.html">퇴직 전 체크리스트</a><a href="work-company.html">기업 채용</a><a href="work-public.html">공공기관 채용</a><a href="work-school.html">학교 채용</a></div></div>
 </div><div class="wrap fine">본 포털의 정보는 참고용입니다. 공고·제도·연락처는 변경될 수 있으니 각 기관의 최신 공고와 공식 안내를 확인하시기 바랍니다.</div></footer>
 </body></html>
 """
