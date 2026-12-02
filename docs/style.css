@@ -1,0 +1,25 @@
+:root{--bg:#f6f8fb;--card:#fff;--ink:#1c2733;--sub:#5b6b7b;--line:#e1e7ee;--accent:#2a6df4}
+@media (prefers-color-scheme:dark){:root{--bg:#10161d;--card:#18212b;--ink:#e8eef4;--sub:#9fb0c0;--line:#2a3643;--accent:#6b9bff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.7}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{max-width:960px;margin:0 auto;padding:12px 16px}
+.brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+nav a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--sub);border:1px solid var(--line);font-size:.92rem}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+nav a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:960px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.7rem;margin:.2em 0 .4em}h2{font-size:1.2rem;margin-top:1.8em}
+.lead{color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid a.card{text-decoration:none;color:inherit;display:block;margin:0}
+.grid a.card:hover{border-color:var(--accent)}
+.grid .no{color:var(--accent);font-weight:700}
+.grid h3{margin:.2em 0}.grid p{margin:0;color:var(--sub);font-size:.93rem}
+dl{margin:0;display:grid;grid-template-columns:90px 1fr;gap:6px 12px}dt{font-weight:700;color:var(--accent)}dd{margin:0}
+ul{padding-left:1.2em}li{margin:.3em 0}
+.pager{display:flex;justify-content:space-between;margin-top:28px;gap:10px}
+.pager a{color:var(--accent);text-decoration:none}
+footer{text-align:center;color:var(--sub);font-size:.85rem;padding:20px}
