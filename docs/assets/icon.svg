@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="생애설계 자문 포털 아이콘">
+  <title>생애설계 자문 포털</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4f8a"/><stop offset="1" stop-color="#2f78c4"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g stroke="#ffd45c" stroke-width="22" stroke-linecap="round">
+    <line x1="370.6" y1="258.3" x2="421.4" y2="239.8"/>
+    <line x1="337.6" y1="209.3" x2="373.8" y2="169.2"/>
+    <line x1="285.5" y1="181.6" x2="298.6" y2="129.2"/>
+    <line x1="226.5" y1="181.6" x2="213.4" y2="129.2"/>
+    <line x1="174.4" y1="209.3" x2="138.2" y2="169.2"/>
+    <line x1="141.4" y1="258.3" x2="90.6" y2="239.8"/>
+  </g>
+  <path d="M164 300a92 92 0 0 1 184 0z" fill="#ffc83d"/>
+  <path d="M84 300h344" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+  <path d="M232 326h48l70 112H162z" fill="#fff" opacity=".95"/>
+  <path d="M256 346v18M256 382v22M256 420v10" stroke="#1b4f8a" stroke-width="10" stroke-linecap="round"/>
+</svg>

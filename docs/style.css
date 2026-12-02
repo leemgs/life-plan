@@ -22,7 +22,7 @@ a{color:var(--accent)}
 .site-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
 .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--primary);color:var(--primary-ink);font-weight:800;font-size:.95rem;letter-spacing:-.5px}
+.logo{width:42px;height:42px;border-radius:11px;flex:none}
 .bt{display:flex;flex-direction:column;line-height:1.25}.bt b{font-size:1.05rem}.bt small{color:var(--sub);font-size:.78rem}
 .navtoggle{display:none;margin-left:auto;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
 #nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;margin-left:auto}
