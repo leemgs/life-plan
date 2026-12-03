@@ -217,3 +217,21 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
 .ck-list input:checked+.ck-body .ck-text{text-decoration:line-through;color:var(--sub)}
 @media (max-width:560px){.ck-list label{flex-wrap:wrap}.ck-tag{margin-left:34px}}
 @media print{.ck-filter{display:none!important}.ck-list li[hidden]{display:list-item}}
+
+/* job bookmarks + D-day */
+.jtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jtop b{flex:1 1 auto;min-width:0}
+.jtop .badge,.dday{margin-left:0;flex:none}
+.dday{display:inline-block;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.74rem;font-weight:700;border:1px solid var(--line)}
+.dday.near{background:#fdf0d5;color:#8a5a00;border-color:#edd9a3}
+.dday.soon{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media (prefers-color-scheme:dark){.dday.near{background:#3a2e12;color:#f0c75e;border-color:#5a4720}}
+.star{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--sub);font-size:1.1rem;line-height:1;cursor:pointer}
+.star:hover{border-color:var(--primary);color:var(--primary)}
+.star[aria-pressed=true]{background:#fdf0d5;border-color:#e8a317;color:#c27c00}
+.star:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.job.saved{border-color:#e8a317}
+.jtag{align-self:flex-start;margin:2px 0 4px;padding:0 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:.76rem;font-weight:600}
+.jtools select{padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.jsaved{margin:4px 0 0;font-size:.92rem}
+@media print{.star{display:none!important}.jtools{display:none!important}}

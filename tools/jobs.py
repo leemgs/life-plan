@@ -1,5 +1,5 @@
 """채용 공고 데이터 로드 및 카드/주차 탭 HTML 렌더링."""
-import re, glob, os, html
+import re, glob, os, html, datetime
 from parse import parse, AGE, RANK
 from paths import BACKUP
 E=html.escape
@@ -58,9 +58,21 @@ def positions(c):
         end=starts[n+1][0] if n+1<len(starts) else len(c)
         res.append({"t":c[s],"r":c[k],"d":c[k+1:end]})
     return res
-def card(e,week):
-    h=f'<article class="job" data-dl="{E(" ".join(e["dl"]))}">'
-    h+=f'<header><b>{E(e["name"])}</b><span class="jinfo">{E(e["info"])}</span></header>'
+def due(dl,week):
+    """마감 문구(dl)에서 마감일을 ISO(YYYY-MM-DD)로 추출. 없으면 빈 문자열(예: '채용시 마감')."""
+    y,wk=(int(x) for x in week.split("-"))
+    for t in dl:
+        t=t.replace("1276(","12.7(")   # 2026-48 한성대 원문 오타('1276' = 12.7)
+        m=re.search(r'(\d{1,2})\s*[.월]\s*(\d{1,2})',t)
+        if not m: continue
+        mo,d=int(m.group(1)),int(m.group(2))
+        yy=y+1 if mo<=2 and wk>=40 else y     # 연말 주차의 1~2월 마감은 다음 해
+        try: return datetime.date(yy,mo,d).isoformat()
+        except ValueError: continue
+    return ""
+def card(e,week,jid=None,sect=""):
+    h=f'<article class="job" data-id="{E(jid or "")}" data-sect="{E(sect or e["sect"])}" data-w="{week}" data-due="{due(e["dl"],week)}" data-dl="{E(" ".join(e["dl"]))}">'
+    h+=f'<header><div class="jtop"><b>{E(e["name"])}</b></div><span class="jinfo">{E(e["info"])}</span></header>'
     for g in e["groups"]:
         for p in positions(g["c"]):
             t=f'<b>{E(p["t"])}</b>' if p["t"] else ''
@@ -84,14 +96,38 @@ def load():
             e["groups"][0]["c"]+=["사회복지 관련자격증"]; e["groups"][0]["loc"]="용인"; e["groups"][0]["age"]="65세↓"
             e["dl"]=["12.10(목) 마감","문의처: 031-8020-3412"]
     return D
+def _ids(es,w):
+    """주차+기관명으로 공고 ID 부여(같은 주차 중복 기관은 #2, #3 …). 북마크 키로 쓰이므로 백업 원문이 같으면 항상 같은 값."""
+    seen={};out=[]
+    for e in es:
+        k=f'{w}:{e["name"]}';seen[k]=seen.get(k,0)+1
+        out.append(k if seen[k]==1 else f'{k}#{seen[k]}')
+    return out
+def _tools(extra=""):
+    return ('<div class="jtools"><input type="search" id="jsearch" placeholder="직무 · 지역 · 키워드로 검색" aria-label="공고 검색">'
+      '<label class="hide"><input type="checkbox" id="hideexp"'+(' ' if extra else ' checked')+'> 마감된 공고 숨기기</label>'
+      +extra+'<label class="hide">정렬 <select id="jsort" aria-label="정렬"><option value="">게시 순</option><option value="due">마감 임박순</option></select></label></div>')
 def render(sect):
     D=load();weeks=sorted(D,reverse=True)
     tabs=''.join(f'<button type="button" data-w="{w}"{" class=on" if i==0 else ""}>{w.split("-")[1]}주차 <small>({sum(1 for e in D[w] if e["sect"]==sect)})</small></button>' for i,w in enumerate(weeks))
     body=''
     for i,w in enumerate(weeks):
-        cards=''.join(card(e,w) for e in D[w] if e["sect"]==sect)
+        ids=dict(zip((id(e) for e in D[w]),_ids(D[w],w)))
+        cards=''.join(card(e,w,ids[id(e)]) for e in D[w] if e["sect"]==sect)
         body+=f'<section class="week" data-w="{w}"{"" if i==0 else " hidden"}><h3>2026년 {w.split("-")[1]}주차 공고</h3><div class="jobs">{cards or "<p>해당 주차 공고가 없습니다.</p>"}</div></section>'
-    return f'<div id="jobs"><div class="wtabs" role="tablist" aria-label="주차 선택">{tabs}</div><div class="jtools"><input type="search" id="jsearch" placeholder="직무 · 지역 · 키워드로 검색" aria-label="공고 검색"><label class="hide"><input type="checkbox" id="hideexp" checked> 마감된 공고 숨기기</label></div><p id="jcount" aria-live="polite"></p>{body}</div><script src="assets/jobs.js"></script>'
+    only='<label class="hide"><input type="checkbox" id="onlysaved"> ★ 관심 공고만 보기</label>'
+    return (f'<div id="jobs"><div class="wtabs" role="tablist" aria-label="주차 선택">{tabs}</div>'+_tools(only)+
+      '<p class="jsaved"><a href="work-saved.html">★ 관심 공고 모아보기 <span id="savedn">0</span>건 →</a></p>'
+      f'<p id="jcount" aria-live="polite"></p>{body}</div><script src="assets/jobs.js"></script>')
+def render_saved():
+    """관심 공고 모아보기: 모든 주차·분류의 공고를 담아 두고 JS가 북마크한 것만 보여 줍니다."""
+    D=load();cards=''
+    for w in sorted(D,reverse=True):
+        ids=dict(zip((id(e) for e in D[w]),_ids(D[w],w)))
+        cards+=''.join(card(e,w,ids[id(e)]) for e in D[w])
+    return (f'<div id="jobs" data-mode="saved">'+_tools()+
+      '<p id="jcount" aria-live="polite"></p><p class="note" id="jnone" hidden>아직 관심 공고가 없습니다. 기업 · 공공기관 · 학교 공고 카드의 ☆ 버튼을 눌러 담아 보세요.</p>'
+      f'<section class="week" data-w="saved"><div class="jobs">{cards}</div></section></div><script src="assets/jobs.js"></script>')
 if __name__=="__main__":
     D=load()
     for w in D: print(w,len(D[w]),{s:sum(1 for e in D[w] if e["sect"]==s) for s in("기업","공공기관","학교")})

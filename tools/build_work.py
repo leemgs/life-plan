@@ -2,10 +2,10 @@
 import os, html, re
 from paths import DOCS
 from shell import head, FOOT, M
-from jobs import render
+from jobs import render, render_saved
 os.chdir(DOCS)
 E=html.escape
-SUBS=[("work-company","기업"),("work-public","공공기관"),("work-school","학교"),("work-rural","귀촌")]
+SUBS=[("work-company","기업"),("work-public","공공기관"),("work-school","학교"),("work-saved","★ 관심공고"),("work-rural","귀촌")]
 def subnav(cur):
     return '<div class="sub">'+''.join(f'<a href="{k}.html"{" class=on" if k==cur else ""}>{n}</a>' for k,n in SUBS)+'</div>'
 def ul(s): return '<ul>'+''.join(f'<li>{E(x)}</li>' for x in s.split("|"))+'</ul>'
@@ -83,11 +83,12 @@ body+='<h2>재취업 준비와 정보 활용 안내</h2><div class="card"><ul>'+
 page("work-company","기업",body,"work-company")
 page("work-public","공공기관",'<p class="lead">공공기관 채용 공고</p><h2>주차별 채용 공고</h2>'+render("공공기관"),"work-public")
 page("work-school","학교",'<p class="lead">대학 산학교수 등 학교 채용 공고</p><h2>주차별 채용 공고</h2>'+render("학교"),"work-school")
+page("work-saved","관심 공고",'<p class="lead">북마크(☆)한 채용 공고를 모아 D-day와 함께 확인합니다. 북마크는 이 브라우저에만 저장됩니다.</p>'+render_saved(),"work-saved")
 for old,new in (("work-professor","work-school"),("work-sme","work-company")):
     open(old+".html","w").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s.html"><a href="%s.html">이동</a>'%(new,new))
 
 # ---- work.html 개편
-desc={"work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
+desc={"work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
 cards=''.join(f'<a class="card" href="{k}.html"><h3>{n}</h3><p>{desc[k]}</p></a>' for k,n in SUBS)
 open("work.html","w").write(head("일","work")+f'''<h1>① 일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul><li>조직 내 나의 역할과 책임 재정립</li><li>50대 후반 재직자에게 요구되는 업무 태도</li><li>경험과 전문성을 후배에게 전수하는 방법</li><li>업무의 가치를 높이는 실천 아이디어</li><li>정년퇴직 이후를 고려한 직무 역량 점검</li></ul></div>
