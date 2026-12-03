@@ -33,6 +33,7 @@
 | └ 귀촌 | `work-rural.html` | 귀농 · 귀촌 · 귀어 정책, 교육기관, 준비 안내 |
 | ② 건강 | `health.html` | 건강 주제 14선, 참고 기관 |
 | ③ 재무 | `finance.html` | 연금 · 재무 관련 참고 기관 |
+| └ 지출 예산표 | `finance-budget.html` | 은퇴 후 월 지출을 항목별로 짜고 필수·선택 비중, 연금 소득 충당률 확인, 재무 계산기 연동 |
 | └ 연금 비교 | `finance-pension.html` | 국민연금 조기 · 정상 · 연기 수령 비교(월액 · 누적 · 손익분기), 재무 계산기 연동 |
 | └ 계산기 | `finance-calc.html` | 은퇴 후 자산 유지 시뮬레이션(오늘 가치 기준), 부족분 해소 방법 제안 |
 | ④ 가족 | `family.html` | 가족 관계 · 상담 · 법률 참고 기관 |
@@ -55,7 +56,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더

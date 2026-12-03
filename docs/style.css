@@ -357,3 +357,8 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
 .pleg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--sub);margin-top:4px}
 .pleg .lc{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
 tr.bestrow td{background:var(--soft);font-weight:700}
+
+/* budget */
+.bt th[scope=row]{font-weight:600;text-align:left}.bt .ess{font-size:.7rem;background:var(--soft);color:var(--accent);border-radius:999px;padding:0 7px;margin-left:4px;font-weight:700}
+.bt tfoot th,.bt tfoot td{font-weight:700;border-top:2px solid var(--line)}.bt .bshare{color:var(--sub);white-space:nowrap}
+.bt small.ft{display:block;font-weight:400}

@@ -79,7 +79,7 @@ def tbl(rows):
     tr=''.join(f'<tr><td><a href="{u}" target="_blank" rel="noopener">{E(n)}</a></td><td>{E(o)}</td><td>{ul(a)}</td><td>{ul(b)}</td></tr>' for n,u,o,a,b in rows)
     return f'<div class="tw"><table><thead><tr><th>기관명</th><th>주관처</th><th>주요 제공정보</th><th>활용 포인트</th></tr></thead><tbody>{tr}</tbody></table></div>'
 NOTE='<div class="card"><p class="note" style="margin:0">본 정리는 참고용입니다. 기관명·주소·제공 서비스·지원 요건은 변경될 수 있으므로 이용 전 각 기관의 공식 홈페이지에서 최신 내용을 확인하시기 바랍니다.</p></div>'
-FC='<div class="card"><h2 style="margin-top:0">🧮 재무 계산기</h2><p>은퇴 후 자산이 계획 종료 나이까지 유지되는지 시뮬레이션하고, 부족분을 메우는 방법을 확인해 보세요. <a href="finance-calc.html">재무 계산기 열기 →</a> · <a href=\"finance-pension.html\">국민연금 수령 시기 비교 →</a></p></div>'
+FC='<div class="card"><h2 style="margin-top:0">🧮 재무 계산기</h2><p>은퇴 후 자산이 계획 종료 나이까지 유지되는지 시뮬레이션하고, 부족분을 메우는 방법을 확인해 보세요. <a href="finance-calc.html">재무 계산기 열기 →</a> · <a href=\"finance-pension.html\">국민연금 수령 시기 비교 →</a> · <a href=\"finance-budget.html\">월 지출 예산표 →</a></p></div>'
 for i,(k,n,no,sub,items) in enumerate(M):
     if k not in R: continue
     li=''.join(f'<li>{E(x)}</li>' for x in items)
