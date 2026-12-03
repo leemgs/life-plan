@@ -6,7 +6,7 @@
     "life-plan-check-v1": "자가진단 (점수 · 목표 · 실천 계획 · 기록)", "life-plan-checklist-v1": "퇴직 전 체크리스트",
     "life-plan-fcalc-v1": "재무 계산기 입력값", "life-plan-fsummary-v1": "재무 계산기 결과 요약",
     "life-plan-jobs-saved-v1": "관심 채용 공고", "life-plan-jobs-filter-v1": "채용 공고 필터 설정",
-    "life-plan-jobs-seen-v1": "채용 공고 확인 기록", "life-plan-plan-v1": "생애설계서 (이름 · 다짐)",
+    "life-plan-board-v1": "지원 현황 보드", "life-plan-jobs-seen-v1": "채용 공고 확인 기록", "life-plan-plan-v1": "생애설계서 (이름 · 다짐)",
     "life-plan-pension-v1": "연금 수령 시기 비교 입력값", "life-plan-budget-v1": "월 지출 예산표",
     "life-plan-profile-v1": "내 정보 (퇴직 예정일 · 가족 · 관심 영역)", "life-plan-health-v1": "건강검진 기록",
     "life-plan-family-v1": "가족 대화 질문지 · 돌봄 계획", "life-plan-network-v1": "인간관계 지도", "life-plan-leisure-v1": "여가 취향 테스트", "life-plan-ui-v1": "화면 설정 (글자 크기 · 고대비)"

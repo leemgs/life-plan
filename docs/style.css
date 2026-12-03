@@ -463,3 +463,11 @@ html[data-fs="l"]{font-size:118%}html[data-fs="xl"]{font-size:136%}
 
 .bkin{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0}
 .bkr{margin-bottom:12px}
+
+/* application board */
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start;margin:12px 0}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.board{grid-template-columns:1fr}}
+.bcol{background:var(--card,transparent);border:1px solid var(--line);border-radius:12px;padding:8px}.bcol h3{margin:2px 4px 8px;font-size:1rem}
+.bcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--bg)}.bcard .bl{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:.85rem}
+.bcard input,.bcard select,.bcard textarea{font:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px;max-width:100%}.bcard textarea{width:100%;box-sizing:border-box;margin-top:4px}
+.bbtn{display:flex;gap:6px;margin-top:6px}.bbtn button{flex:1;cursor:pointer}.bbtn button:disabled{opacity:.35;cursor:default}

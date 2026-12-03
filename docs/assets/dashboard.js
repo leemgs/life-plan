@@ -66,6 +66,11 @@
     cards += '<a class="card dc" href="work-saved.html"><span class="dl">관심 채용 공고</span><b>' + ids.length + "건</b><small>" + (s3 || s7 ? "마감 3일 이내 " + s3 + "건 · 7일 이내 " + s7 + "건" : (ids.length ? "임박한 마감 없음" : "☆로 관심 공고 담기")) + "</small></a>";
     if (s3) todo.push(["관심 공고 중 마감 3일 이내 " + s3 + "건", "work-saved.html"]);
 
+    // 지원 현황
+    var bd = load("life-plan-board-v1").items || {}, bc = [0, 0, 0, 0], bk = Object.keys(bd);
+    bk.forEach(function (id) { bc[Math.max(0, Math.min(3, bd[id].st | 0))]++; });
+    if (bk.length) { cards += '<a class="card dc" href="work-board.html"><span class="dl">지원 현황</span><b>서류 ' + bc[1] + " · 면접 " + bc[2] + "</b><small>관심 " + bc[0] + " · 결과 " + bc[3] + "</small></a>"; if (bc[2]) todo.push(["면접 단계 " + bc[2] + "건 — 일정·메모 확인", "work-board.html"]); }
+
     // 온보딩 기반 추천
     var fm = pr.family || {}, focus = pr.focus || [];
     if (!pr.retireDate) todo.push(["퇴직 예정일 입력하기 (위쪽 D-day 카드)", "#dday"]);
