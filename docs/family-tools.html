@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="55세 재직자를 위한 생애설계 자문 포털: 일·건강·재무·가족·관계·여가 정보와 전직·재취업 지원">
+<meta name="theme-color" content="#1b4f8a"><meta name="robots" content="noindex">
+<title>가족 도구 | 생애설계 자문 포털</title>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css"><script src="assets/site.js"></script><script src="assets/ui.js" defer></script></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="index.html"><img class="logo" src="assets/icon.svg" alt="" width="42" height="42"><span class="bt"><b>생애설계 자문 포털</b><small>55세 생애설계과정 · DX부문</small></span></a>
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="work.html"><span aria-hidden="true">💼</span> 일</a><a href="health.html"><span aria-hidden="true">🩺</span> 건강</a><a href="finance.html"><span aria-hidden="true">💰</span> 재무</a><a href="family.html" aria-current="page"><span aria-hidden="true">👪</span> 가족</a><a href="relationship.html"><span aria-hidden="true">🤝</span> 관계</a><a href="leisure.html"><span aria-hidden="true">🌿</span> 여가</a><span class="sep" aria-hidden="true"></span><a class="extra" href="program.html">프로그램</a><a class="extra" href="check.html">자가진단</a><a class="extra" href="checklist.html">체크리스트</a></nav></div></header>
+<main id="main" class="wrap">
+<p class="note"><a href="family.html">가족</a> › 가족 도구</p>
+<h1>가족 도구</h1>
+<p class="lead">은퇴 후 삶을 배우자와 함께 이야기해 보고, 부모님 돌봄 계획을 미리 정리합니다.</p>
+<div class="callout"><ul><li>정답은 없습니다. 서로의 생각이 다른 지점을 <b>확인</b>하는 것이 목적이며, 입력은 이 브라우저에만 저장됩니다. 두 사람이 같은 화면에서 나란히 작성하거나, 각자 따로 작성한 뒤 맞춰 보세요.</li><li>법률·의료·복지 제도는 전문 기관의 안내를 우선하세요. 이 도구는 대화를 돕는 참고용입니다.</li></ul></div>
+<nav class="toc" aria-label="이 페이지에서"><b>이 페이지에서</b><a href="#talk">① 배우자와 대화 질문지</a><a href="#care">② 부모님 돌봄 계획표</a></nav>
+<h2 id="talk">① 배우자와 은퇴 후 삶 대화 질문지</h2>
+<div id="fm-sum" class="card" aria-live="polite"></div><div id="fm-topics"></div>
+<h2 id="care">② 부모님 돌봄 계획표</h2>
+<div id="fm-parents" class="grid"></div><div id="fm-care" class="card"></div>
+<p class="note">참고: <a href="https://www.longtermcare.or.kr/" target="_blank" rel="noopener">노인장기요양보험(국민건강보험공단)</a> · <a href="https://www.nid.or.kr/" target="_blank" rel="noopener">중앙치매센터</a> · 지원비 합계는 <a href="finance-budget.html">월 지출 예산표</a>의 &quot;자녀·부모 지원&quot;에 참고하세요.</p>
+<div class="tools"><button type="button" id="fm-print">인쇄 / PDF 저장</button> <button type="button" id="fm-reset" class="ghost">가족 도구 입력값 모두 지우기</button></div>
+<script type="application/json" id="fm-data">{"topics": [{"id": "home", "title": "살 곳", "sub": "어디에서 어떻게 살 것인가", "qs": ["은퇴 후 어디에서 살고 싶은가? (현재 집 유지 · 이사 · 귀촌 등)", "집을 줄이거나 옮긴다면 어떤 조건이 중요한가?"]}, {"id": "work", "title": "일", "sub": "은퇴 후 일에 대한 생각", "qs": ["은퇴 후에도 일하고 싶은가? 어떤 형태·강도로?", "수입이 줄어도 하고 싶은 일이 있는가?"]}, {"id": "money", "title": "생활비·돈", "sub": "돈에 대한 가치와 계획", "qs": ["은퇴 후 한 달 생활비는 어느 정도가 적당하다고 생각하는가?", "절대 줄이고 싶지 않은 지출과 줄일 수 있는 지출은 무엇인가?"]}, {"id": "health", "title": "건강·돌봄", "sub": "서로의 건강과 돌봄", "qs": ["한 사람이 아프면 어떻게 돌볼 것인가? 비용·시설에 대한 생각은?", "건강을 위해 함께 시작할 습관은 무엇인가?"]}, {"id": "leisure", "title": "여가·여행", "sub": "함께 · 따로 보내는 시간", "qs": ["함께 하고 싶은 활동과 각자 따로 하고 싶은 활동은?", "1년에 여행·여가에 쓸 시간과 비용은 어느 정도인가?"]}, {"id": "child", "title": "자녀", "sub": "자녀와의 관계와 지원", "qs": ["자녀의 결혼·독립·손주 돌봄에 어디까지 도울 것인가?", "상속·증여에 대한 생각은?"]}, {"id": "role", "title": "역할·관계", "sub": "하루를 어떻게 나눌 것인가", "qs": ["집안일과 돌봄은 어떻게 나눌 것인가?", "서로에게 혼자만의 시간과 공간이 얼마나 필요한가?"]}, {"id": "parent", "title": "부모님", "sub": "양가 부모님에 대한 계획", "qs": ["양가 부모님 돌봄은 누가·어떻게 분담할 것인가?", "비용 지원의 범위는 어디까지인가?"]}], "care": [{"id": "ltc", "text": "장기요양 등급 신청 방법과 대상 요건 알아보기"}, {"id": "dementia", "text": "가까운 치매안심센터 위치·검진 안내 확인하기"}, {"id": "meet", "text": "형제·가족 회의로 역할과 비용 분담 정하기"}, {"id": "medical", "text": "부모님 복용약·병력·주치의 정보 한곳에 정리하기"}, {"id": "emergency", "text": "응급 연락망과 가까운 병원·약국 정리하기"}, {"id": "legal", "text": "성년후견·유언·재산관리에 대해 전문가 상담 받기"}, {"id": "facility", "text": "요양시설·주야간보호센터 정보 미리 알아두기"}]}</script>
+<div class="pager"><a href="family.html">← 가족</a><a href="relationship.html">관계 →</a></div>
+<script src="assets/family.js"></script></main>
+<footer class="site-footer"><div class="wrap fgrid">
+<div><b>생애설계 자문 포털</b><p>55세 재직자를 위한 생애설계 · 전직 · 재취업 정보 공간입니다. 초대받은 분들을 위한 안내 자료이며 일반 공개용이 아닙니다.</p></div>
+<div><b>인생 6영역</b><div class="flinks"><a href="work.html">일</a><a href="health.html">건강</a><a href="finance.html">재무</a><a href="family.html">가족</a><a href="relationship.html">관계</a><a href="leisure.html">여가</a></div></div>
+<div><b>바로가기</b><div class="flinks"><a href="program.html">프로그램 안내</a><a href="check.html">자가진단</a><a href="checklist.html">퇴직 전 체크리스트</a><a href="finance-calc.html">재무 계산기</a><a href="finance-pension.html">연금 수령 시기 비교</a><a href="finance-budget.html">월 지출 예산표</a><a href="health-tracker.html">건강 검진 기록기</a><a href="family-tools.html">가족 도구</a><a href="plan.html">나의 생애설계서</a><a href="backup.html">데이터 백업·복구</a><a href="work-company.html">기업 채용</a><a href="work-public.html">공공기관 채용</a><a href="work-school.html">학교 채용</a></div></div>
+</div><div class="wrap fine">본 포털의 정보는 참고용입니다. 공고·제도·연락처는 변경될 수 있으니 각 기관의 최신 공고와 공식 안내를 확인하시기 바랍니다.</div></footer>
+</body></html>
