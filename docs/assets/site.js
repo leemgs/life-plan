@@ -1,5 +1,7 @@
 /* Simple access-code gate for a static site.
  * NOT a security boundary: digests are public and the check runs client-side. */
+/* 화면 설정(글자 크기 · 고대비)을 깜빡임 없이 먼저 적용 */
+try { var u0 = JSON.parse(localStorage.getItem("life-plan-ui-v1") || "{}"); if (u0.fs === "l" || u0.fs === "xl") document.documentElement.setAttribute("data-fs", u0.fs); if (u0.hc) document.documentElement.setAttribute("data-hc", "1"); } catch (e) {}
 (function () {
   var KEY = "life-plan-access";
   var script = document.currentScript;
