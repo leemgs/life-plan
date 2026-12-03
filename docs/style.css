@@ -371,3 +371,7 @@ tr.bestrow td{background:var(--soft);font-weight:700}
 .dd-side input[type=date]{margin-left:6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
 .ck-now{margin-left:10px;padding:1px 10px;border-radius:999px;background:var(--primary);color:var(--primary-ink);font-size:.72rem;font-weight:700;vertical-align:3px}
 .ck-phase.now{border-color:var(--primary);border-width:2px}
+
+/* NEW badge */
+.newb{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#e8590c;color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.3px;vertical-align:2px;flex:none}
+.jtop .newb{margin-left:0}

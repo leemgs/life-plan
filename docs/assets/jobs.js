@@ -88,6 +88,24 @@
       j.querySelector("header").insertBefore(tag,j.querySelector(".jinfo"));
     }
   });
+
+  // ---- NEW 배지: 지난 방문 이후 새로 올라온 주차 (분류별로 마지막으로 본 주차를 기억, 첫 방문에는 표시하지 않음) ----
+  var SKEY="life-plan-jobs-seen-v1";
+  if(!saved&&jobs.length&&tabs.length){
+    var sect=jobs[0].getAttribute("data-sect"), seen={};
+    try{seen=JSON.parse(localStorage.getItem(SKEY))||{};}catch(e){}
+    var ws=Array.prototype.map.call(tabs,function(b){return b.getAttribute("data-w");}).sort(), latest=ws[ws.length-1], last=seen[sect];
+    if(last){
+      var fresh=ws.filter(function(w){return w>last;});
+      if(fresh.length){
+        tabs.forEach(function(b){ if(fresh.indexOf(b.getAttribute("data-w"))>=0){var n=document.createElement("span");n.className="newb";n.textContent="NEW";b.appendChild(n);} });
+        jobs.forEach(function(j){ if(fresh.indexOf(j.getAttribute("data-w"))>=0){var n=document.createElement("span");n.className="newb";n.textContent="NEW";j.querySelector(".jtop").insertBefore(n,j.querySelector(".jtop .star"));} });
+        var note=document.createElement("p");note.className="note";note.textContent="NEW: 지난 방문 이후 새로 올라온 주차("+fresh.map(function(w){return w.split("-")[1]+"주차";}).join(", ")+")의 공고입니다. 다음 방문부터는 표시되지 않습니다.";
+        cnt.parentNode.insertBefore(note,cnt);
+      }
+    }
+    if(last!==latest){seen[sect]=latest;try{localStorage.setItem(SKEY,JSON.stringify(seen));}catch(e){}}
+  }
   function paint(j){
     var on=!!marks[j.getAttribute("data-id")];
     j._s.textContent=on?"★":"☆"; j._s.setAttribute("aria-pressed",on?"true":"false");
