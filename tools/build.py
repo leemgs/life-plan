@@ -9,7 +9,7 @@ import subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-STEPS = ["build_home.py", "build_work.py", "build_areas.py", "build_program.py", "build_checklist.py", "build_fcalc.py"]
+STEPS = ["build_home.py", "build_work.py", "build_areas.py", "build_program.py", "build_checklist.py", "build_fcalc.py", "build_plan.py"]
 
 for step in STEPS:
     print("->", step)

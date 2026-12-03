@@ -77,6 +77,7 @@
 
     var r = sim(p, 0, 1), need = required(p, 1), have = r.atRetire, gap = need - have, n = Math.max(0, p.retire - p.age);
     var ok = r.dep === null, h = "";
+    try { localStorage.setItem("life-plan-fsummary-v1", JSON.stringify({ age: p.age, retire: p.retire, end: p.end, spend: p.spend, have: have, need: need, gap: gap, ok: ok, dep: r.dep, endBal: r.endBal, date: new Date().toLocaleDateString("ko-KR") })); } catch (e) {} // 생애설계서에서 사용
     h += '<h2>계산 결과</h2><div class="card fc-verdict ' + (ok ? "fc-ok" : "fc-bad") + '"><p class="fc-big">' +
       (ok ? "✅ 만 " + p.end + "세까지 자산이 유지됩니다" : "⚠️ 만 " + r.dep + "세 무렵 자산이 소진될 것으로 예상됩니다") + '</p><p>' +
       (ok ? "계획 종료 시점 예상 잔액 <b>" + fmt(r.endBal) + "</b> (오늘 가치)" : "그 이후 계획 종료까지 부족 총액 <b>" + fmt(r.short) + "</b> (오늘 가치, 연도별 부족분 합계)") + '</p></div>';

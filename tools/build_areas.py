@@ -93,5 +93,6 @@ for i,(k,n,no,sub,items) in enumerate(M):
 open("check.html","w").write(head("자가진단","check")+'''<h1>인생 6영역 자가진단</h1>
 <p class="lead">일·건강·재무·가족·관계·여가의 현재 준비상태를 점검하고, 정년퇴직 전까지의 영역별 목표와 계획을 적어 보세요.</p>
 <div id="check"></div><noscript><p>이 페이지는 JavaScript가 필요합니다.</p></noscript>
+<p><a class="btn primary" href="plan.html">📄 나의 생애설계서(A4 한 장) 만들기</a></p>
 <div class="pager"><a href="leisure.html">← 여가</a><a href="index.html">홈 →</a></div>
 <script src="assets/check.js"></script>'''+FOOT)

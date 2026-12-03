@@ -39,6 +39,7 @@
 | ⑥ 여가 | `leisure.html` | 여행 · 문화 · 체력 참고 기관 |
 | 프로그램 | `program.html` | 퇴직(확정)자 / 재직자 대상 생애설계 과정 안내 |
 | 자가진단 | `check.html` | 6영역 30문항 자가진단, 목표 · 실천 계획 작성 |
+| 생애설계서 | `plan.html` | 자가진단 · 목표 · 체크리스트 · 재무 결과를 A4 한 장으로 요약, PDF 저장/인쇄 |
 | 체크리스트 | `checklist.html` | 퇴직 전 시기별(4단계 · 32항목) 준비 체크리스트, 영역 필터 · 진행률 · 인쇄 |
 
 `work-sme.html`, `work-professor.html`은 이전 주소를 위한 이동(redirect) 페이지입니다.
@@ -52,7 +53,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
@@ -65,6 +66,7 @@
         ├── ui.js           # 모바일 메뉴, 페이지 목차, 표 라벨, 맨 위로
         ├── jobs.js         # 채용 공고 주차 탭 · 검색 · 마감 숨기기
         ├── check.js        # 자가진단 (결과는 브라우저 localStorage에만 저장)
+        ├── plan.js         # 나의 생애설계서 (다른 메뉴의 저장값을 모아 A4 한 장으로)
         ├── fcalc.js        # 재무 계산기 (입력값은 localStorage에만 저장)
         ├── checklist.js    # 퇴직 전 체크리스트 (체크 상태는 localStorage에만 저장)
         ├── icon.svg        # 대표 아이콘 (원본)
