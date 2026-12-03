@@ -375,3 +375,15 @@ tr.bestrow td{background:var(--soft);font-weight:700}
 /* NEW badge */
 .newb{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#e8590c;color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.3px;vertical-align:2px;flex:none}
 .jtop .newb{margin-left:0}
+
+/* health tracker */
+.ht input[type=date]{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;max-width:160px}
+.ht .hl-m{max-width:70px}.ht tr.na{opacity:.5}.ht small.ft{display:block;font-weight:400}
+.hs{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap;background:var(--soft);color:var(--sub)}
+.hs.over{background:var(--bad);color:#fff}.hs.soon{background:#fdf0d5;color:#8a5a00}.hs.ok{background:#e0f3e6;color:#1e6e35}.hs.none{background:var(--soft);color:var(--sub)}
+@media (prefers-color-scheme:dark){.hs.soon{background:#3a2e12;color:#f0c75e}.hs.ok{background:#17301f;color:#7fd39a}}
+.hl-del{margin-left:8px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--sub);font:inherit;font-size:.75rem;cursor:pointer}
+#hl-add{margin-top:12px}#hl-add input[type=text]{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;margin-left:6px}
+#hl-add input[type=number]{padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+#hl-add .btn{cursor:pointer;font:inherit;padding:7px 16px}
+.fc select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
