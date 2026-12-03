@@ -460,3 +460,6 @@ html[data-fs="l"]{font-size:118%}html[data-fs="xl"]{font-size:136%}
 .ob fieldset{border:0;margin:12px 0;padding:0}.ob legend{font-weight:700;padding:0;margin-bottom:6px}.ob input[type=date]{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 .ob .uic{display:flex;align-items:center;gap:8px;margin:4px 0;cursor:pointer}.ob .uic input{width:20px;height:20px;accent-color:var(--primary)}
 .ob .btn{cursor:pointer;font:inherit}
+
+.bkin{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:4px 0}
+.bkr{margin-bottom:12px}

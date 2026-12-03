@@ -73,7 +73,11 @@
     if (fm.parent && !Object.keys(fam.done || {}).length) todo.push(["부모님 돌봄 준비 체크리스트 시작하기", "family-tools.html#care"]);
     focus.forEach(function (k) { var ar = AREAS.filter(function (x) { return x[0] === k; })[0]; if (ar && !(G[k] || "").trim() && todo.length < 7) todo.push([ar[1] + " 영역 목표 적어 보기 (자가진단)", "check.html"]); });
 
-    var h = '<div class="dh"><h2 class="sec" style="margin:0">나의 현황</h2><span class="note"><a href="#" id="ob-redo">맞춤 설정 다시 하기</a> · <a href="plan.html">나의 생애설계서 →</a></span></div>';
+    var lb = null; try { lb = localStorage.getItem("life-plan-lastbackup"); } catch (e) {}
+    var hasData = false; try { for (var i = 0; i < localStorage.length; i++) { var kk = localStorage.key(i); if (kk && kk.indexOf("life-plan-") === 0 && !/lastbackup|ui-v1|profile-v1|jobs-(seen|filter)/.test(kk)) { hasData = true; break; } } } catch (e) {}
+    var bAge = lb ? -days(new Date(lb)) : null, remind = "";
+    if (hasData && (lb === null || bAge >= 30)) { remind = '<div class="callout bkr" role="status"><b>💾 백업 알림</b> ' + (lb === null ? "아직 백업한 적이 없습니다." : "마지막 백업이 " + bAge + "일 전입니다.") + ' 브라우저 데이터가 지워지면 입력한 내용이 사라집니다. <a href="backup.html">지금 백업하기 →</a></div>'; todo.push(["내 데이터 백업하기" + (lb ? " (마지막 " + bAge + "일 전)" : ""), "backup.html"]); }
+    var h = remind + '<div class="dh"><h2 class="sec" style="margin:0">나의 현황</h2><span class="note"><a href="#" id="ob-redo">맞춤 설정 다시 하기</a> · <a href="plan.html">나의 생애설계서 →</a></span></div>';
     h += '<div class="dgrid">' + cards + "</div>";
     h += '<div class="card dnext"><h3 style="margin-top:0">오늘 해 볼 일</h3>' + (todo.length ? "<ol>" + todo.slice(0, 5).map(function (t) { return '<li><a href="' + esc(t[1]) + '">' + esc(t[0]) + "</a></li>"; }).join("") + "</ol>" : "<p>지금 챙길 항목이 없습니다. 👍</p>") + "</div>";
     return h;
