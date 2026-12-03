@@ -362,3 +362,12 @@ tr.bestrow td{background:var(--soft);font-weight:700}
 .bt th[scope=row]{font-weight:600;text-align:left}.bt .ess{font-size:.7rem;background:var(--soft);color:var(--accent);border-radius:999px;padding:0 7px;margin-left:4px;font-weight:700}
 .bt tfoot th,.bt tfoot td{font-weight:700;border-top:2px solid var(--line)}.bt .bshare{color:var(--sub);white-space:nowrap}
 .bt small.ft{display:block;font-weight:400}
+
+/* retirement D-day */
+.dday-card{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.dd-main{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.dd-l{font-weight:700;color:var(--sub)}
+.dd-n{font-size:2rem;color:var(--sub);letter-spacing:-.5px}.dday-card.has .dd-n{color:var(--accent)}.dd-s{color:var(--sub)}
+.dd-side{flex:1 1 280px}.dd-side .note{margin:6px 0 0}
+.dd-side input[type=date]{margin-left:6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.ck-now{margin-left:10px;padding:1px 10px;border-radius:999px;background:var(--primary);color:var(--primary-ink);font-size:.72rem;font-weight:700;vertical-align:3px}
+.ck-phase.now{border-color:var(--primary);border-width:2px}

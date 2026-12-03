@@ -24,5 +24,5 @@ for pid,title,desc,items in PHASES:
 body+='''</div>
 <div class="tools"><button type="button" id="ck-print">인쇄 / PDF 저장</button> <button type="button" id="ck-reset" class="ghost">체크 모두 지우기</button></div>
 <div class="pager"><a href="check.html">← 자가진단</a><a href="plan.html">나의 생애설계서 →</a></div>
-<script src="assets/checklist.js"></script>'''
+<script src="assets/checklist.js"></script><script src="assets/dday.js"></script>'''
 open("checklist.html","w").write(head("퇴직 전 체크리스트","checklist")+body+FOOT)

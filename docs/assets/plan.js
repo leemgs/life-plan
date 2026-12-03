@@ -28,6 +28,11 @@
     return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="6영역 점수 레이더 차트">' + g + '</svg>';
   }
 
+  function retireLine() { // 홈에서 입력한 퇴직 예정일이 있으면 D-day 표시
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(load("life-plan-profile-v1").retireDate || ""); if (!m) return "";
+    var t = new Date(), d = Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+    return "<span>퇴직 예정 " + m[1] + "." + m[2] + "." + m[3] + " (" + (d === 0 ? "D-day" : d > 0 ? "D-" + d : "D+" + (-d)) + ")</span>";
+  }
   function render() {
     var chk = load("life-plan-check-v1"), a = chk.a || {}, G = chk.g || {}, P = chk.p || {};
     var ck = load("life-plan-checklist-v1"), phases = JSON.parse(document.getElementById("plan-ck").textContent);
@@ -41,7 +46,7 @@
     sc.forEach(function (x) { if (x.full && (!low || x.sum < low.sum)) low = x; });
     function lv(x) { return !x.full ? ["미완료", "none"] : x.sum >= 20 ? ["양호", "ok"] : x.sum >= 14 ? ["보완 필요", "mid"] : ["우선 준비", "low"]; }
 
-    var h = '<header class="sh-head"><div><h2>나의 생애설계서</h2><p>55세 생애설계과정 · DX부문</p></div><div class="sh-who"><b>' + (me.name ? esc(me.name) : "&nbsp;") + '</b><span>작성일 ' + new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }) + '</span></div></header>';
+    var h = '<header class="sh-head"><div><h2>나의 생애설계서</h2><p>55세 생애설계과정 · DX부문</p></div><div class="sh-who"><b>' + (me.name ? esc(me.name) : "&nbsp;") + '</b><span>작성일 ' + new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }) + '</span>' + retireLine() + '</div></header>';
 
     // 1. 자가진단
     h += '<section class="sh-sec"><h3>1. 6영역 자가진단</h3><div class="sh-row"><div class="sh-radar">' + radar(sc) + '<small>— 현재 · ··· 양호 기준(20점)</small></div><div class="sh-scores">' +
