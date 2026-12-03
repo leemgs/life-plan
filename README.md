@@ -24,6 +24,7 @@
 
 | 메뉴 | 페이지 | 내용 |
 | --- | --- | --- |
+| 검색 | `search.html` | 전체 페이지 · 채용 공고 통합 검색, 영역별 필터(결과 수 표시), 검색어가 주소에 반영 |
 | 홈 | `index.html` | 과정 개요, **퇴직 D-day**(예정일 입력 → 지금 권장 체크리스트 단계), 6영역 카드, 채용 공고 현황 |
 | ① 일 | `work.html` | 영역 소개, **Job 매칭**(전직 네트워크·전직대안) |
 | └ 기업 | `work-company.html` | 기업 경력 채용 공고(주차별) + 재취업 정보 채널 |
@@ -61,7 +62,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_pwa.py · check_links.py(링크 점검)
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_search.py · build_pwa.py · check_links.py(링크 점검)
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
@@ -76,6 +77,7 @@
         ├── check.js        # 자가진단 (결과는 브라우저 localStorage에만 저장)
         ├── plan.js         # 나의 생애설계서 (다른 메뉴의 저장값을 모아 A4 한 장으로)
         ├── dday.js         # 퇴직 D-day 카운터 · 체크리스트 권장 단계 (예정일은 localStorage에만 저장)
+        ├── search.js · search-index.js   # 사이트 검색 (색인은 빌드 시 자동 생성)
         ├── fcalc.js        # 재무 계산기 (입력값은 localStorage에만 저장)
         ├── checklist.js    # 퇴직 전 체크리스트 (체크 상태는 localStorage에만 저장)
         ├── icon.svg        # 대표 아이콘 (원본)

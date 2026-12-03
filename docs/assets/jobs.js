@@ -213,4 +213,13 @@
   if(saved&&sortSel){sortSel.value="due";order();} // 모아보기는 기본이 마감 임박순
   window.addEventListener("storage",function(e){if(e.key===KEY){marks=load();jobs.forEach(paint);apply();}});
   apply();
+  try{ // 사이트 검색에서 넘어온 검색어(?q=): 검색어를 채우고, 일치하는 공고가 있는 가장 최근 주차 탭을 연다
+    var pq=new URLSearchParams(location.search).get("q");
+    if(pq&&!saved){
+      q.value=pq; if(cb)cb.checked=false;
+      var hit=null; Array.prototype.forEach.call(weeks,function(w){ if(!hit&&Array.prototype.some.call(w.querySelectorAll(".job"),function(j){return j._t.indexOf(pq.toLowerCase())>=0;})) hit=w; });
+      if(hit){ var t=Array.prototype.filter.call(tabs,function(x){return x.getAttribute("data-w")===hit.getAttribute("data-w");})[0]; if(t) t.click(); }
+      apply();
+    }
+  }catch(e){}
 })();
