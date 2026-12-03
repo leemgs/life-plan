@@ -126,7 +126,7 @@ def render_saved():
         ids=dict(zip((id(e) for e in D[w]),_ids(D[w],w)))
         cards+=''.join(card(e,w,ids[id(e)]) for e in D[w])
     return (f'<div id="jobs" data-mode="saved">'+_tools()+
-      '<p id="jcount" aria-live="polite"></p><p class="note" id="jnone" hidden>아직 관심 공고가 없습니다. 기업 · 공공기관 · 학교 공고 카드의 ☆ 버튼을 눌러 담아 보세요.</p>'
+      '<p class="icsrow"><button type="button" id="icsall" class="btn" disabled>📅 관심 공고 마감일 .ics 받기</button> <span class="note">구글·애플·아웃룩 캘린더에서 열 수 있습니다. 마감 3일 전 · 하루 전 오전 9시 알림이 포함됩니다. 마감이 지난 공고와 마감일이 없는 공고는 제외됩니다.</span></p><p id="jcount" aria-live="polite"></p><p class="note" id="jnone" hidden>아직 관심 공고가 없습니다. 기업 · 공공기관 · 학교 공고 카드의 ☆ 버튼을 눌러 담아 보세요.</p>'
       f'<section class="week" data-w="saved"><div class="jobs">{cards}</div></section></div><script src="assets/jobs.js"></script>')
 if __name__=="__main__":
     D=load()
