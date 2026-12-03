@@ -350,3 +350,10 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
 .bk{margin:.4em 0;padding-left:20px}.bk li{margin:3px 0}
 #bk-file{max-width:100%}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* pension compare */
+.fchart .pl{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.fchart .cl0,.lc.cl0{stroke:#c27c00;border-color:#c27c00}.fchart .cl1,.lc.cl1{stroke:var(--primary);border-color:var(--primary)}.fchart .cl2,.lc.cl2{stroke:var(--ok);border-color:var(--ok)}
+.pleg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--sub);margin-top:4px}
+.pleg .lc{display:inline-block;width:18px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
+tr.bestrow td{background:var(--soft);font-weight:700}

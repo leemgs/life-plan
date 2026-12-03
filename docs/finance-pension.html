@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="55세 재직자를 위한 생애설계 자문 포털: 일·건강·재무·가족·관계·여가 정보와 전직·재취업 지원">
+<meta name="theme-color" content="#1b4f8a"><meta name="robots" content="noindex">
+<title>연금 수령 시기 비교 | 생애설계 자문 포털</title>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css"><script src="assets/site.js"></script><script src="assets/ui.js" defer></script></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="index.html"><img class="logo" src="assets/icon.svg" alt="" width="42" height="42"><span class="bt"><b>생애설계 자문 포털</b><small>55세 생애설계과정 · DX부문</small></span></a>
+<button class="navtoggle" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav id="nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="work.html"><span aria-hidden="true">💼</span> 일</a><a href="health.html"><span aria-hidden="true">🩺</span> 건강</a><a href="finance.html" aria-current="page"><span aria-hidden="true">💰</span> 재무</a><a href="family.html"><span aria-hidden="true">👪</span> 가족</a><a href="relationship.html"><span aria-hidden="true">🤝</span> 관계</a><a href="leisure.html"><span aria-hidden="true">🌿</span> 여가</a><span class="sep" aria-hidden="true"></span><a class="extra" href="program.html">프로그램</a><a class="extra" href="check.html">자가진단</a><a class="extra" href="checklist.html">체크리스트</a></nav></div></header>
+<main id="main" class="wrap">
+<p class="note"><a href="finance.html">재무</a> › 연금 수령 시기 비교</p>
+<h1>국민연금 수령 시기 비교</h1>
+<p class="lead">노령연금을 빨리(조기) 또는 늦게(연기) 받을 때 월 수령액과 누적 수령액, 손익분기 나이를 비교합니다.</p>
+<div class="callout"><ul><li>계산 규칙: 정상 수급 개시 연령보다 <b>1년 앞당길 때마다 6%(월 0.5%) 감액</b>, <b>1년 늦출 때마다 7.2%(월 0.6%) 증액</b>, 최대 5년까지. 정상 수급 개시 연령은 1961~64년생 63세, 65~68년생 64세, 69년생 이후 65세입니다(1953~60년생은 61~62세).</li>
+<li>조기 수령은 소득이 있으면 연금이 추가로 감액·정지될 수 있고, 연기 수령은 그 기간 다른 소득으로 생활할 수 있어야 합니다. 이 계산기는 이를 반영하지 않습니다.</li>
+<li>제도는 개정될 수 있습니다. 실제 수령액과 조건은 <b>국민연금공단</b>에서 확인하세요. 금액은 오늘 가치(물가 연동 가정) 기준입니다.</li></ul></div>
+<form id="pn" class="fc" onsubmit="return false"><section class="card"><h2>입력</h2><div class="fgrid2"><label class="ff"><span class="fl">출생연도</span><span class="fi"><input type="number" id="by" inputmode="decimal" value="1971" min="1950" max="1990" step="1"><em>년</em></span><small class="ft">정상 수급 개시 연령이 출생연도로 정해집니다.</small></label><label class="ff"><span class="fl">정상 수령 시 예상 월액</span><span class="fi"><input type="number" id="m" inputmode="decimal" value="120" min="10" max="500" step="5"><em>만원</em></span><small class="ft">오늘 가치 기준. 국민연금공단 &quot;내 연금&quot; 조회 값을 입력하세요.</small></label><label class="ff"><span class="fl">기대수명(비교 기준)</span><span class="fi"><input type="number" id="life" inputmode="decimal" value="88" min="70" max="110" step="1"><em>세</em></span><small class="ft">누적 수령액을 이 나이까지 계산합니다.</small></label><label class="ff"><span class="fl">할인율(선택)</span><span class="fi"><input type="number" id="disc" inputmode="decimal" value="0" min="0" max="5" step="0.5"><em>% / 년</em></span><small class="ft">먼저 받는 돈의 가치를 더 크게 보고 싶을 때. 0이면 단순 합계.</small></label></div></section></form>
+<div id="pn-out" aria-live="polite"></div>
+<div class="pager"><a href="finance-calc.html">← 재무 계산기</a><a href="finance.html">재무 →</a></div>
+<script src="assets/pension.js"></script></main>
+<footer class="site-footer"><div class="wrap fgrid">
+<div><b>생애설계 자문 포털</b><p>55세 재직자를 위한 생애설계 · 전직 · 재취업 정보 공간입니다. 초대받은 분들을 위한 안내 자료이며 일반 공개용이 아닙니다.</p></div>
+<div><b>인생 6영역</b><div class="flinks"><a href="work.html">일</a><a href="health.html">건강</a><a href="finance.html">재무</a><a href="family.html">가족</a><a href="relationship.html">관계</a><a href="leisure.html">여가</a></div></div>
+<div><b>바로가기</b><div class="flinks"><a href="program.html">프로그램 안내</a><a href="check.html">자가진단</a><a href="checklist.html">퇴직 전 체크리스트</a><a href="finance-calc.html">재무 계산기</a><a href="finance-pension.html">연금 수령 시기 비교</a><a href="plan.html">나의 생애설계서</a><a href="backup.html">데이터 백업·복구</a><a href="work-company.html">기업 채용</a><a href="work-public.html">공공기관 채용</a><a href="work-school.html">학교 채용</a></div></div>
+</div><div class="wrap fine">본 포털의 정보는 참고용입니다. 공고·제도·연락처는 변경될 수 있으니 각 기관의 최신 공고와 공식 안내를 확인하시기 바랍니다.</div></footer>
+</body></html>
