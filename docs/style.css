@@ -450,3 +450,13 @@ html[data-fs="l"]{font-size:118%}html[data-fs="xl"]{font-size:136%}
   .uibtn,.hsearch,.navtoggle{flex:none;margin:0!important}.uibtn{padding:6px 10px}.hsearch{padding:6px 9px}.navtoggle{padding:8px 12px}
 }
 @media (max-width:520px){.bt small{display:none}}
+
+/* home dashboard + onboarding */
+#dash{margin:18px 0}.dh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:8px 0 10px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.dc{display:flex;flex-direction:column;gap:3px;margin:0!important;text-decoration:none;color:inherit;transition:transform .12s,border-color .12s}.dc:hover{border-color:var(--primary);transform:translateY(-2px)}
+.dc .dl{font-size:.82rem;font-weight:700;color:var(--sub)}.dc b{font-size:1.2rem}.dc small{color:var(--sub);font-size:.84rem;line-height:1.45}.dc .track{margin:4px 0}
+.dnext{margin-top:12px}.dnext ol{margin:.2em 0;padding-left:22px}.dnext li{margin:4px 0}
+.ob fieldset{border:0;margin:12px 0;padding:0}.ob legend{font-weight:700;padding:0;margin-bottom:6px}.ob input[type=date]{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.ob .uic{display:flex;align-items:center;gap:8px;margin:4px 0;cursor:pointer}.ob .uic input{width:20px;height:20px;accent-color:var(--primary)}
+.ob .btn{cursor:pointer;font:inherit}

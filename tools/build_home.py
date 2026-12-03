@@ -4,6 +4,7 @@ from paths import DOCS
 from shell import M, ICON, head, FOOT
 from jobs import load
 from checklist_data import PHASES
+from health_data import ITEMS as HITEMS
 import json
 os.chdir(DOCS)
 
@@ -19,7 +20,9 @@ open("index.html","w").write(head("홈","index")+f"""<section class="hero">
 <section class="facts" aria-label="과정 개요"><div><span>대상</span><b>DX부문 55세 재직자</b><small>당해년 기준</small></div><div><span>방식</span><b>집합교육 1일</b><small>8시간</small></div><div><span>목표</span><b>6영역 준비 점검 · 계획 수립</b><small>정년퇴직 전까지</small></div></section>
 <section class="dday-card card" id="dday" aria-label="퇴직 D-day"><div class="dd-main"><span class="dd-l">퇴직 D-day</span><b class="dd-n" id="dd-n">—</b><span class="dd-s" id="dd-s"></span></div>
 <div class="dd-side"><label class="pn">퇴직 예정일 <input type="date" id="dd-date"></label><p class="note" id="dd-p"></p></div></section>
-<script type="application/json" id="dd-phases">{json.dumps([{'id':a,'title':b,'n':len(d)} for a,b,c,d in PHASES],ensure_ascii=False)}</script>
+<script type="application/json" id="dd-phases">{json.dumps([{'id':a,'title':b,'n':len(d),'items':[{'id':a+'-'+i[0],'text':i[2]} for i in d]} for a,b,c,d in PHASES],ensure_ascii=False)}</script>
+<section id="dash" aria-label="나의 현황"></section>
+<script type="application/json" id="dash-health">{json.dumps([{"id":i[0],"months":i[2]} for i in HITEMS])}</script>
 <h2 class="sec">인생 6영역</h2><p class="sec-sub">영역별로 핵심 내용과 참고 기관·정보 채널을 확인하세요.</p>
 <div class="agrid">{areas}</div>
 <h2 class="sec">전직 · 재취업 정보</h2><p class="sec-sub">최신 {_w.split('-')[1]}주차 공고 기준 · 주차별로 지난 공고도 볼 수 있습니다.</p>
@@ -30,7 +33,7 @@ open("index.html","w").write(head("홈","index")+f"""<section class="hero">
 </div>
 <h2 class="sec">이용 안내</h2>
 <div class="callout"><ul><li>이 포털은 초대받은 분들을 위한 정보 공간입니다. 접속 코드는 안내받은 분께만 공유해 주세요.</li><li>정보는 참고용이며, 공고·지원 요건·연락처는 변경될 수 있으니 반드시 각 기관의 최신 공고를 확인하세요.</li><li>자가진단 입력 내용은 사용 중인 브라우저에만 저장되고 서버로 전송되지 않습니다.</li></ul></div>
-<script src="assets/dday.js"></script>"""+FOOT)
+<script src="assets/dday.js"></script><script src="assets/dashboard.js"></script>"""+FOOT)
 for i,(k,n,no,sub,items) in enumerate(M):
     li=''.join(f'<li>{html.escape(x)}</li>' for x in items)
     p=f'<a href="{M[i-1][0]}.html">← {M[i-1][1]}</a>' if i>0 else '<a href="index.html">← 홈</a>'

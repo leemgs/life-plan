@@ -72,7 +72,7 @@
     var s=document.createElement("button"); s.type="button"; s.className="star";
     s.addEventListener("click",function(){
       var id=j.getAttribute("data-id");
-      if(marks[id]) delete marks[id]; else marks[id]=1;
+      if(marks[id]) delete marks[id]; else marks[id]=j.getAttribute("data-due")||1;
       store(marks); paint(j); apply();
     });
     j._s=s; j._n=name; top.appendChild(s); paint(j);
@@ -178,6 +178,7 @@
     });
   }
 
+  (function(){var up=false;jobs.forEach(function(j){var id=j.getAttribute("data-id"),d=j.getAttribute("data-due");if(marks[id]===1&&d){marks[id]=d;up=true;}});if(up)store(marks);})(); // 예전 북마크(값 1)에 마감일 기록 → 홈 대시보드에서 마감 임박 계산
   function apply(){
     var term=(q.value||"").trim().toLowerCase(), shown=0, total=0, soon=0;
     weeks.forEach(function(w){
