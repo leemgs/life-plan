@@ -263,3 +263,19 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
 .icsrow{margin:8px 0 2px}.icsrow .btn{cursor:pointer;font:inherit;font-size:.95rem;padding:9px 16px}
 .icsrow .btn:disabled{opacity:.5;cursor:not-allowed}
 @media print{.cal,.icsrow{display:none!important}}
+
+/* job filters */
+.jfilter{margin:6px 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.jfilter summary{cursor:pointer;padding:10px 16px;font-weight:600;list-style:none}
+.jfilter summary::-webkit-details-marker{display:none}
+.jfilter summary::after{content:"▾";float:right;color:var(--sub)}
+.jfilter[open] summary::after{content:"▴"}
+.jfn{color:var(--accent);font-weight:700;font-size:.9rem}
+.fbody{padding:2px 16px 14px}
+.fbody fieldset{border:0;margin:8px 0;padding:0}.fbody legend{font-size:.85rem;font-weight:700;color:var(--sub);padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:10px 0 4px}
+.frow label{font-size:.92rem;color:var(--sub)}
+.frow select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin-left:4px}
+.frow .ghost{margin-left:auto;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--sub);font:inherit;cursor:pointer}
+@media print{.jfilter{display:none!important}}

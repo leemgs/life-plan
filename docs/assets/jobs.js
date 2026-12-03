@@ -108,6 +108,58 @@
       list.forEach(function(j){box.appendChild(j);});
     });
   }
+
+  // ---- 상세 필터: 지역 · 직급 · 내 나이 · 마감 (설정은 이 브라우저에 기억) ----
+  var FKEY="life-plan-jobs-filter-v1";
+  var ORD={reg:["서울","경기","인천","충청·세종·대전","강원","영남","호남·제주","해외","전국","기타"],
+           rk:["임원급","부장급","차장·과장급","팀장급","교수","계약·정규직","공공 직급","직급 미표기"]};
+  var fSel={reg:{},rk:{}}, fAge="", fDue="";
+  var fBox=document.getElementById("jfilter"), fAgeEl=document.getElementById("f-age"), fDueEl=document.getElementById("f-due");
+  function fLoad(){try{var o=JSON.parse(localStorage.getItem(FKEY))||{};fSel.reg=o.reg||{};fSel.rk=o.rk||{};fAge=o.age||"";fDue=o.due||"";}catch(e){}}
+  function fSave(){try{localStorage.setItem(FKEY,JSON.stringify({reg:fSel.reg,rk:fSel.rk,age:fAge,due:fDue}));}catch(e){}}
+  function fCount(){return Object.keys(fSel.reg).length+Object.keys(fSel.rk).length+(fAge?1:0)+(fDue?1:0);}
+  function fMatch(j){
+    var m=true;
+    ["reg","rk"].forEach(function(k){
+      var on=Object.keys(fSel[k]); if(!on.length) return;
+      var have=(j.getAttribute("data-"+k)||"").split("|");
+      if(!on.some(function(x){return have.indexOf(x)>=0;})) m=false;
+    });
+    if(fAge&&+j.getAttribute("data-age")<+fAge) m=false;
+    if(fDue&&!(j._d!==null&&j._d>=0&&j._d<=+fDue)) m=false;
+    return m;
+  }
+  function buildChips(kind,box){
+    var n={}; jobs.forEach(function(j){(j.getAttribute("data-"+kind)||"").split("|").forEach(function(x){if(x)n[x]=(n[x]||0)+1;});});
+    ORD[kind].forEach(function(name){
+      if(!n[name]) return;
+      var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=name+" "+n[name];
+      b.setAttribute("data-v",name);
+      b.addEventListener("click",function(){
+        if(fSel[kind][name]) delete fSel[kind][name]; else fSel[kind][name]=1;
+        chipPaint(); fSave(); apply();
+      });
+      box.appendChild(b);
+    });
+  }
+  function chipPaint(){
+    [["reg","f-reg"],["rk","f-rk"]].forEach(function(p){
+      document.querySelectorAll("#"+p[1]+" .chip").forEach(function(b){
+        var on=!!fSel[p[0]][b.getAttribute("data-v")]; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+      });
+    });
+    var n=fCount(), el=document.getElementById("jfn"); if(el) el.textContent=n?"(적용 "+n+"개)":"";
+  }
+  if(fBox){
+    fLoad(); buildChips("reg",document.getElementById("f-reg")); buildChips("rk",document.getElementById("f-rk"));
+    fAgeEl.value=fAge; fDueEl.value=fDue; fBox.open=fCount()>0; chipPaint();
+    fAgeEl.addEventListener("change",function(){fAge=fAgeEl.value;fSave();chipPaint();apply();});
+    fDueEl.addEventListener("change",function(){fDue=fDueEl.value;fSave();chipPaint();apply();});
+    document.getElementById("f-reset").addEventListener("click",function(){
+      fSel={reg:{},rk:{}};fAge="";fDue="";fAgeEl.value="";fDueEl.value="";q.value="";fSave();chipPaint();apply();
+    });
+  }
+
   function apply(){
     var term=(q.value||"").trim().toLowerCase(), shown=0, total=0, soon=0;
     weeks.forEach(function(w){
@@ -115,7 +167,7 @@
       w.querySelectorAll(".job").forEach(function(j){
         var mk=!!marks[j.getAttribute("data-id")];
         var hide=(cb&&cb.checked&&j.classList.contains("expired"))||(term&&j._t.indexOf(term)<0)
-                 ||(saved&&!mk)||(!saved&&only&&only.checked&&!mk);
+                 ||(saved&&!mk)||(!saved&&only&&only.checked&&!mk)||!fMatch(j);
         j.hidden=hide; if(!hide){vis++; if(j._d!==null&&j._d>=0&&j._d<=3)soon++;}
         if(!saved||mk) tot++;
       });
@@ -129,7 +181,7 @@
     if(saved){
       if(none) none.hidden=count()>0;
       cnt.textContent=count()?"관심 공고 "+total+"건 중 "+shown+"건 표시 · 마감 D-3 이내 "+soon+"건":"";
-    } else cnt.textContent="이번 주차 공고 "+total+"건 중 "+shown+"건 표시";
+    } else cnt.textContent="이번 주차 공고 "+total+"건 중 "+shown+"건 표시"+(fCount()?" · 필터 "+fCount()+"개 적용":"");
   }
   tabs.forEach(function(b){b.addEventListener("click",function(){
     tabs.forEach(function(x){x.classList.toggle("on",x===b)});
