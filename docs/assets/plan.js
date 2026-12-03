@@ -89,6 +89,34 @@
     vow.addEventListener("input", function () { me.vow = vow.value; savePk(); vsync(); }); vsync();
   }
   nameEl.addEventListener("input", function () { me.name = nameEl.value; savePk(); var b = sheet.querySelector(".sh-who b"); if (b) b.textContent = me.name || " "; });
+
+  // ---- 이미지(PNG) 저장: 설계서 DOM을 계산된 스타일과 함께 SVG foreignObject로 직렬화 → canvas → PNG (외부 라이브러리 없음) ----
+  function toPng() {
+    var msg = document.getElementById("pl-png-msg"); msg.textContent = "이미지를 만드는 중…";
+    var cs0 = getComputedStyle(sheet), w = Math.ceil(parseFloat(cs0.width) + parseFloat(cs0.paddingLeft) + parseFloat(cs0.paddingRight)), h = Math.ceil(sheet.scrollHeight);
+    var clone = sheet.cloneNode(true), src = [sheet].concat(Array.prototype.slice.call(sheet.querySelectorAll("*"))), dst = [clone].concat(Array.prototype.slice.call(clone.querySelectorAll("*")));
+    src.forEach(function (n, i) { var cs = getComputedStyle(n), css = ""; for (var k = 0; k < cs.length; k++) css += cs[k] + ":" + cs.getPropertyValue(cs[k]) + ";"; dst[i].setAttribute("style", css); });
+    clone.style.zoom = "1"; clone.style.width = cs0.width; clone.style.margin = "0"; clone.style.boxShadow = "none";
+    var ta = clone.querySelector("#pl-vow"), vp = clone.querySelector("#pl-vowp");
+    if (ta && vp) { ta.style.display = "none"; vp.style.display = "block"; vp.style.border = "1px dashed #d5dce5"; vp.style.borderRadius = "8px"; vp.style.padding = "6px 8px"; vp.style.minHeight = "40px"; vp.style.whiteSpace = "pre-wrap"; }
+    clone.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+    var xml = new XMLSerializer().serializeToString(clone);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><foreignObject width="100%" height="100%">' + xml + "</foreignObject></svg>";
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var c = document.createElement("canvas"), sc = 2; c.width = w * sc; c.height = h * sc; var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.scale(sc, sc); g.drawImage(img, 0, 0);
+        c.toBlob(function (b) {
+          if (!b) { msg.textContent = "이 브라우저에서는 이미지 저장을 지원하지 않습니다. PDF 저장을 이용하세요."; return; }
+          var a = document.createElement("a"), u = URL.createObjectURL(b), t = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; };
+          a.href = u; a.download = "나의-생애설계서-" + t.getFullYear() + z(t.getMonth() + 1) + z(t.getDate()) + ".png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); msg.textContent = "저장했습니다.";
+        }, "image/png");
+      } catch (e) { msg.textContent = "이 브라우저에서는 이미지 저장을 지원하지 않습니다. PDF 저장을 이용하세요."; }
+    };
+    img.onerror = function () { msg.textContent = "이미지를 만들지 못했습니다. PDF 저장을 이용하세요."; };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+  document.getElementById("pl-png").addEventListener("click", toPng);
   document.getElementById("pl-print").addEventListener("click", function () { window.print(); });
   render();
 })();

@@ -325,7 +325,7 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
 .sh-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.5pt}
 .sh-t th,.sh-t td{border:1px solid var(--line);padding:2px 5px;vertical-align:top;text-align:left}
 .sh-t thead th{background:var(--soft);color:var(--primary);font-size:8.5pt}.sh-t tbody th{width:13mm;background:var(--bg)}
-.sh-t td{width:auto}
+.sh-t thead th:first-child{width:13mm}.sh-t td{width:auto}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .sheet .empty{color:#8a96a5;font-size:8.5pt}
 .sh-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
