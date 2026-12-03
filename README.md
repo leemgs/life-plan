@@ -40,6 +40,7 @@
 | ④ 가족 | `family.html` | 가족 관계 · 상담 · 법률 참고 기관 |
 | └ 가족 도구 | `family-tools.html` | 배우자와 은퇴 후 삶 대화 질문지(비교·조율 질문 정리), 부모님 돌봄 계획표 |
 | ⑤ 관계 | `relationship.html` | 관계 맺기 · 봉사 · 학습 참고 기관 |
+| └ 인간관계 지도 | `relationship-map.html` | 가까운 사람을 동심원에 배치, 퇴직 후 이어갈·새로 만들 관계 요약 |
 | ⑥ 여가 | `leisure.html` | 여행 · 문화 · 체력 참고 기관 |
 | 프로그램 | `program.html` | 퇴직(확정)자 / 재직자 대상 생애설계 과정 안내 |
 | 자가진단 | `check.html` | 6영역 30문항 자가진단, 목표 · 실천 계획 작성 |
@@ -58,7 +59,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더

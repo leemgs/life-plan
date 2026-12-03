@@ -81,6 +81,7 @@ def tbl(rows):
 NOTE='<div class="card"><p class="note" style="margin:0">본 정리는 참고용입니다. 기관명·주소·제공 서비스·지원 요건은 변경될 수 있으므로 이용 전 각 기관의 공식 홈페이지에서 최신 내용을 확인하시기 바랍니다.</p></div>'
 HC='<div class="card"><h2 style="margin-top:0">🩺 건강 검진 기록기</h2><p>검진·접종을 마지막으로 받은 날을 기록하고 다음 예정일을 확인하세요. BMI·운동량 점검도 있습니다. <a href="health-tracker.html">검진 기록기 열기 →</a></p></div>'
 FMC='<div class="card"><h2 style="margin-top:0">👪 가족 도구</h2><p>배우자와 은퇴 후 삶을 이야기해 보는 질문지와 부모님 돌봄 계획표입니다. <a href="family-tools.html">가족 도구 열기 →</a></p></div>'
+NWC='<div class="card"><h2 style="margin-top:0">🕸 인간관계 지도</h2><p>가까운 사람들을 원 위에 놓고 퇴직 후에도 이어갈 관계와 새로 만들 관계를 확인하세요. <a href="relationship-map.html">인간관계 지도 열기 →</a></p></div>'
 FC='<div class="card"><h2 style="margin-top:0">🧮 재무 계산기</h2><p>은퇴 후 자산이 계획 종료 나이까지 유지되는지 시뮬레이션하고, 부족분을 메우는 방법을 확인해 보세요. <a href="finance-calc.html">재무 계산기 열기 →</a> · <a href=\"finance-pension.html\">국민연금 수령 시기 비교 →</a> · <a href=\"finance-budget.html\">월 지출 예산표 →</a></p></div>'
 for i,(k,n,no,sub,items) in enumerate(M):
     if k not in R: continue
@@ -90,7 +91,7 @@ for i,(k,n,no,sub,items) in enumerate(M):
     open(k+".html","w").write(head(n,k)+f'''<h1>{no} {n}</h1><p class="lead">{sub}</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul>{li}</ul></div>
 {health_topics() if k=='health' else ''}<h2>참고 기관·정보 채널</h2><p class="note">※ 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p>{tbl(R[k])}
-{FC if k=='finance' else ''}{HC if k=='health' else ''}{FMC if k=='family' else ''}<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 정년퇴직 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
+{FC if k=='finance' else ''}{HC if k=='health' else ''}{FMC if k=='family' else ''}{NWC if k=='relationship' else ''}<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 정년퇴직 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
 <div class="pager">{p}{nx}</div>'''+FOOT)
 open("check.html","w").write(head("자가진단","check")+'''<h1>인생 6영역 자가진단</h1>
 <p class="lead">일·건강·재무·가족·관계·여가의 현재 준비상태를 점검하고, 정년퇴직 전까지의 영역별 목표와 계획을 적어 보세요.</p>
