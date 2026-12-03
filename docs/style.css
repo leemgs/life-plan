@@ -410,3 +410,8 @@ tr.bestrow td{background:var(--soft);font-weight:700}
 .nwl{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}.nwl.new{background:var(--card);border:2px dashed var(--primary)}
 .nws{font-size:.8rem;font-weight:700}.nws.keep{color:var(--ok)}.nws.fade{color:#b7791f}.nws.new{color:var(--accent)}
 #nw-form input[type=text]{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;width:100%}
+
+/* leisure test */
+.lz-q{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}.lz-q legend{padding:0;font-weight:600;font-size:.97rem}
+.lz-c{margin:10px 0}.lz-a .star{float:right}.lzl{display:flex;flex-wrap:wrap;gap:8px}.lzl a.chip{text-decoration:none}
+#lz-region{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin-left:6px}
