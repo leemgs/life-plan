@@ -279,3 +279,23 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
 .frow select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin-left:4px}
 .frow .ghost{margin-left:auto;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--sub);font:inherit;cursor:pointer}
 @media print{.jfilter{display:none!important}}
+
+/* finance calculator */
+.fgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 18px}
+.ff{display:flex;flex-direction:column;gap:4px}.fl{font-size:.9rem;font-weight:600}
+.fi{display:flex;align-items:center;gap:8px}.fi em{font-style:normal;color:var(--sub);font-size:.85rem;white-space:nowrap}
+.ft{color:var(--sub);font-size:.8rem;line-height:1.4}
+.fc input[type=number]{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.fc input[type=number]:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.fct input{max-width:130px}.fct th[scope=row]{text-align:left;font-weight:600}
+.fc-verdict{border-width:2px}.fc-ok{border-color:var(--ok)}.fc-bad{border-color:var(--bad)}
+.fc-big{font-size:1.25rem;font-weight:700;margin:0 0 6px}.fc-verdict p{margin:.3em 0}
+.fc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.fc-cards .card{margin:0;display:flex;flex-direction:column;gap:2px}
+.fc-cards span{font-size:.85rem;color:var(--sub)}.fc-cards b{font-size:1.25rem}.fc-cards small{color:var(--sub);font-size:.8rem}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+.fchart{width:100%;height:auto}
+.fchart .cg{stroke:var(--line);stroke-width:1}.fchart .ct{fill:var(--sub);font-size:11px}.fchart .ctd{fill:var(--bad);font-size:12px;font-weight:700}
+.fchart .cline{fill:none;stroke:var(--primary);stroke-width:3;stroke-linejoin:round}.fchart .carea{fill:var(--primary);fill-opacity:.15}
+.fchart .cret{stroke:var(--sub);stroke-width:1.5;stroke-dasharray:5 4}.fchart .cdep{fill:var(--bad)}
+@media print{.fc .tools{display:none!important}}

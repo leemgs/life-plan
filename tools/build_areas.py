@@ -79,6 +79,7 @@ def tbl(rows):
     tr=''.join(f'<tr><td><a href="{u}" target="_blank" rel="noopener">{E(n)}</a></td><td>{E(o)}</td><td>{ul(a)}</td><td>{ul(b)}</td></tr>' for n,u,o,a,b in rows)
     return f'<div class="tw"><table><thead><tr><th>기관명</th><th>주관처</th><th>주요 제공정보</th><th>활용 포인트</th></tr></thead><tbody>{tr}</tbody></table></div>'
 NOTE='<div class="card"><p class="note" style="margin:0">본 정리는 참고용입니다. 기관명·주소·제공 서비스·지원 요건은 변경될 수 있으므로 이용 전 각 기관의 공식 홈페이지에서 최신 내용을 확인하시기 바랍니다.</p></div>'
+FC='<div class="card"><h2 style="margin-top:0">🧮 재무 계산기</h2><p>은퇴 후 자산이 계획 종료 나이까지 유지되는지 시뮬레이션하고, 부족분을 메우는 방법을 확인해 보세요. <a href="finance-calc.html">재무 계산기 열기 →</a></p></div>'
 for i,(k,n,no,sub,items) in enumerate(M):
     if k not in R: continue
     li=''.join(f'<li>{E(x)}</li>' for x in items)
@@ -87,7 +88,7 @@ for i,(k,n,no,sub,items) in enumerate(M):
     open(k+".html","w").write(head(n,k)+f'''<h1>{no} {n}</h1><p class="lead">{sub}</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul>{li}</ul></div>
 {health_topics() if k=='health' else ''}<h2>참고 기관·정보 채널</h2><p class="note">※ 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p>{tbl(R[k])}
-<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 정년퇴직 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
+{FC if k=='finance' else ''}<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 정년퇴직 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
 <div class="pager">{p}{nx}</div>'''+FOOT)
 open("check.html","w").write(head("자가진단","check")+'''<h1>인생 6영역 자가진단</h1>
 <p class="lead">일·건강·재무·가족·관계·여가의 현재 준비상태를 점검하고, 정년퇴직 전까지의 영역별 목표와 계획을 적어 보세요.</p>

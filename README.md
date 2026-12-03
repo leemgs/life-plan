@@ -33,6 +33,7 @@
 | └ 귀촌 | `work-rural.html` | 귀농 · 귀촌 · 귀어 정책, 교육기관, 준비 안내 |
 | ② 건강 | `health.html` | 건강 주제 14선, 참고 기관 |
 | ③ 재무 | `finance.html` | 연금 · 재무 관련 참고 기관 |
+| └ 계산기 | `finance-calc.html` | 은퇴 후 자산 유지 시뮬레이션(오늘 가치 기준), 부족분 해소 방법 제안 |
 | ④ 가족 | `family.html` | 가족 관계 · 상담 · 법률 참고 기관 |
 | ⑤ 관계 | `relationship.html` | 관계 맺기 · 봉사 · 학습 참고 기관 |
 | ⑥ 여가 | `leisure.html` | 여행 · 문화 · 체력 참고 기관 |
@@ -51,7 +52,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
@@ -64,6 +65,7 @@
         ├── ui.js           # 모바일 메뉴, 페이지 목차, 표 라벨, 맨 위로
         ├── jobs.js         # 채용 공고 주차 탭 · 검색 · 마감 숨기기
         ├── check.js        # 자가진단 (결과는 브라우저 localStorage에만 저장)
+        ├── fcalc.js        # 재무 계산기 (입력값은 localStorage에만 저장)
         ├── checklist.js    # 퇴직 전 체크리스트 (체크 상태는 localStorage에만 저장)
         ├── icon.svg        # 대표 아이콘 (원본)
         └── icon-{32,180,512}.png
