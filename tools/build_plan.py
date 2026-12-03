@@ -17,6 +17,6 @@ body=f'''<p class="note"><a href="check.html">자가진단</a> › 나의 생애
 <button type="button" id="pl-print">PDF 저장 / 인쇄</button></div>
 <div class="sheet-wrap"><article class="sheet" id="sheet" aria-label="나의 생애설계서 미리보기"><noscript>이 페이지는 JavaScript가 필요합니다.</noscript></article></div>
 <script type="application/json" id="plan-ck">{data}</script>
-<div class="pager"><a href="finance-calc.html">← 재무 계산기</a><a href="index.html">홈 →</a></div>
+<div class="pager"><a href="finance-calc.html">← 재무 계산기</a><a href="backup.html">데이터 백업·복구 →</a></div>
 <script src="assets/plan.js"></script>'''
 open("plan.html","w").write(head("나의 생애설계서","check")+body+FOOT)

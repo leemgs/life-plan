@@ -345,3 +345,8 @@ fieldset.card{margin:16px 0}legend{padding:0 8px;font-size:1.1rem}
   .sh-vow textarea{display:none}.vowp{display:block;border:1px dashed var(--line);border-radius:8px;padding:6px 8px;min-height:11mm;white-space:pre-wrap}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* backup page */
+.bk{margin:.4em 0;padding-left:20px}.bk li{margin:3px 0}
+#bk-file{max-width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
