@@ -45,7 +45,7 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   var state = load();
-  state.a = state.a || {}; state.g = state.g || {}; state.p = state.p || {};
+  state.a = state.a || {}; state.g = state.g || {}; state.p = state.p || {}; state.h = state.h || [];  // h: 저장한 진단 기록 [{d:"YYYY-MM-DD", s:{영역키:점수}}]
 
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
@@ -90,11 +90,44 @@
     '<button type="button" id="print">인쇄 / PDF 저장</button> <button type="button" id="reset" class="ghost">모두 지우기</button>');
   root.appendChild(tools);
 
+
+  // ---- 레이더 차트 (인라인 SVG, 점수 0~25) ----
+  function pt(i, r, cx, cy) { var t = -Math.PI / 2 + i * 2 * Math.PI / AREAS.length; return [cx + r * Math.cos(t), cy + r * Math.sin(t)]; }
+  function poly(vals, R, cx, cy) {
+    return vals.map(function (v, i) { var p = pt(i, R * Math.max(0, Math.min(25, v)) / 25, cx, cy); return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+  }
+  function radar(cur, prev, prevDate) {
+    var W = 380, H = 330, cx = W / 2, cy = 165, R = 108, g = "";
+    [5, 10, 15, 20, 25].forEach(function (r) {
+      g += '<polygon class="rg" points="' + poly(AREAS.map(function () { return r; }), R, cx, cy) + '"/>';
+      var p = pt(0, R * r / 25, cx, cy); g += '<text class="rt" x="' + (cx + 4) + '" y="' + (p[1] + 3).toFixed(1) + '">' + r + '</text>';
+    });
+    AREAS.forEach(function (a, i) {
+      var e = pt(i, R, cx, cy), l = pt(i, R + 20, cx, cy);
+      g += '<line class="rg" x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '"/>';
+      g += '<text class="rl" x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" text-anchor="' + (Math.abs(l[0] - cx) < 4 ? "middle" : l[0] > cx ? "start" : "end") + '">' + a.n + '</text>';
+    });
+    g += '<polygon class="rgood" points="' + poly(AREAS.map(function () { return 20; }), R, cx, cy) + '"/>';
+    if (prev) g += '<polygon class="rprev" points="' + poly(prev, R, cx, cy) + '"/>';
+    g += '<polygon class="rcur" points="' + poly(cur, R, cx, cy) + '"/>';
+    cur.forEach(function (v, i) { var p = pt(i, R * v / 25, cx, cy); g += '<circle class="rdot" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5"/>'; });
+    var label = "6영역 점수 레이더 차트: " + AREAS.map(function (a, i) { return a.n + " " + cur[i] + "점"; }).join(", ");
+    var leg = '<span><i class="lc cur"></i>현재</span><span><i class="lc good"></i>양호 기준(20점)</span>' + (prev ? '<span><i class="lc prev"></i>이전 기록 (' + prevDate + ')</span>' : "");
+    return '<figure class="radar"><svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + label + '">' + g + '</svg><figcaption>' + leg + '</figcaption></figure>';
+  }
+  function today() { var t = new Date(), z = function (n) { return (n < 10 ? "0" : "") + n; }; return t.getFullYear() + "-" + z(t.getMonth() + 1) + "-" + z(t.getDate()); }
+  function scores() {
+    return AREAS.map(function (a) { var sum = 0; a.q.forEach(function (q, qi) { sum += state.a[a.k + qi] || 0; }); return sum; });
+  }
+
   function level(s) { return s >= 20 ? ["양호", "ok"] : s >= 14 ? ["보완 필요", "mid"] : ["우선 준비", "low"]; }
 
   function render() {
     var html = "<h2 style=\"margin-top:0\">진단 결과</h2>", done = 0, low = null;
-    AREAS.forEach(function (a) {
+    var cur = scores(), hist = state.h, last = hist.length ? hist[hist.length - 1] : null;
+    var prev = last ? AREAS.map(function (a) { return last.s[a.k] || 0; }) : null;
+    html += radar(cur, prev, last ? last.d.replace(/-/g, ".") : "");
+    AREAS.forEach(function (a, ai) {
       var sum = 0, ans = 0;
       a.q.forEach(function (q, qi) { var v = state.a[a.k + qi]; if (v) { sum += v; ans++; } });
       done += ans;
@@ -102,14 +135,35 @@
       if (ans === a.q.length && (!low || sum < low.s)) low = { n: a.n, s: sum };
       html += '<div class="bar-row"><span class="bl">' + a.n + '</span>' +
         '<div class="track"><div class="fill ' + lv[1] + '" style="width:' + (sum / 25 * 100) + '%"></div></div>' +
-        '<span class="bv">' + sum + ' / 25 · ' + lv[0] + '</span></div>';
+        '<span class="bv">' + sum + ' / 25 · ' + lv[0] + (prev && ans === a.q.length ? ' · 이전 대비 ' + (sum - prev[ai] > 0 ? "+" : "") + (sum - prev[ai]) : "") + '</span></div>';
     });
     html += done === 30 && low
       ? '<p>가장 먼저 살펴볼 영역은 <b>' + low.n + '</b>입니다. 아래에 정년퇴직 전까지의 목표와 실천 계획을 적어 보세요.</p>'
       : '<p class="note">30문항 모두 답하면 종합 결과가 표시됩니다. (현재 ' + done + '/30)</p>';
     html += '<p class="note">20점 이상 양호 · 14~19점 보완 필요 · 13점 이하 우선 준비 (영역별 25점 만점). 참고용 자가점검이며 전문적 진단이 아닙니다.</p>';
+    html += '<div class="snap"><button type="button" id="snap" class="btn"' + (done === 30 ? "" : " disabled") + '>📌 오늘 결과 기록하기</button>' +
+      '<span class="note"> ' + (done === 30 ? "기록하면 다음 진단 때 레이더 차트에 겹쳐 비교됩니다." : "30문항을 모두 답하면 기록할 수 있습니다.") + '</span>';
+    if (hist.length) {
+      html += '<ul class="hist">' + hist.slice().reverse().map(function (h, i) {
+        return '<li>' + h.d.replace(/-/g, ".") + ' · ' + AREAS.map(function (a) { return a.n + " " + (h.s[a.k] || 0); }).join(" / ") +
+          ' <button type="button" class="ghost" data-del="' + (hist.length - 1 - i) + '" aria-label="' + h.d + ' 기록 삭제">삭제</button></li>';
+      }).join("") + '</ul>';
+    }
+    html += '</div>';
     result.innerHTML = html;
   }
+
+  result.addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.id === "snap") {
+      var rec = { d: today(), s: {} }; AREAS.forEach(function (a, i) { rec.s[a.k] = scores()[i]; });
+      state.h = state.h.filter(function (h) { return h.d !== rec.d; }); state.h.push(rec);
+      state.h.sort(function (x, y) { return x.d < y.d ? -1 : 1; }); state.h = state.h.slice(-10);
+      save(state); render();
+    } else if (t.getAttribute && t.getAttribute("data-del") !== null) {
+      state.h.splice(+t.getAttribute("data-del"), 1); save(state); render();
+    }
+  });
 
   plan.appendChild(el("h2", null, "영역별 목표와 실천 계획"));
   AREAS.forEach(function (a) {
