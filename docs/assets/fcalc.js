@@ -69,6 +69,49 @@
     return '<svg class="fchart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="나이별 금융자산 추이 차트. ' + (r.dep === null ? "계획 종료 나이까지 유지됩니다." : r.dep + "세 무렵 자산이 소진됩니다.") + '">' + g + '</svg>';
   }
 
+  // 시나리오 비교: 낙관·기준·비관 (수익률·물가·생활비를 함께 조정)
+  var SC = [
+    { n: "낙관", dr: 1.5, di: -0.5, sc: 0.95, c: "#2e9d5f", d: "" },
+    { n: "기준", dr: 0, di: 0, sc: 1, c: "#3a6fd8", d: "" },
+    { n: "비관", dr: -1.5, di: 1, sc: 1.1, c: "#d64545", d: "6 4" }
+  ];
+  function scen(p) {
+    return SC.map(function (s) {
+      var q = {}; for (var k in p) q[k] = p[k]; q.rpre = p.rpre + s.dr; q.rpost = p.rpost + s.dr; q.inf = Math.max(0, p.inf + s.di);
+      var r = sim(q, 0, s.sc), need = required(q, s.sc);
+      return { s: s, r: r, need: need, have: r.atRetire, gap: need - r.atRetire };
+    });
+  }
+  function scChart(p, L) {
+    var W = 640, H = 260, Lm = 56, R = 16, T = 14, B = 34, max = 1;
+    L.forEach(function (x) { x.r.rows.forEach(function (w) { if (w.bal > max) max = w.bal; }); }); max *= 1.1;
+    var X = function (a) { return Lm + (W - Lm - R) * (a - p.age) / (p.end - p.age); }, Y = function (v) { return T + (H - T - B) * (1 - v / max); };
+    var g = "";
+    for (var i = 0; i <= 4; i++) { var v = max * i / 4, y = Y(v); g += '<line x1="' + Lm + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" opacity=".12"/><text x="' + (Lm - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">' + fmt(v).replace(/ .*$/, "") + "</text>"; }
+    for (var a = Math.ceil(p.age / 5) * 5; a <= p.end; a += 5) g += '<text x="' + X(a).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">' + a + "</text>";
+    g += '<line x1="' + X(p.retire).toFixed(1) + '" x2="' + X(p.retire).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '" stroke="currentColor" opacity=".35" stroke-dasharray="2 3"/><text x="' + (X(p.retire) + 4).toFixed(1) + '" y="' + (T + 10) + '" font-size="11" fill="currentColor" opacity=".7">퇴직</text>';
+    L.forEach(function (x) {
+      var pts = [{ a: p.age, v: p.assets }].concat(x.r.rows.map(function (w) { return { a: w.age + 1, v: w.bal }; }));
+      g += '<path d="' + pts.map(function (q, i) { return (i ? "L" : "M") + X(q.a).toFixed(1) + " " + Y(q.v).toFixed(1); }).join(" ") + '" fill="none" stroke="' + x.s.c + '" stroke-width="2.4"' + (x.s.d ? ' stroke-dasharray="' + x.s.d + '"' : "") + "/>";
+    });
+    return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="시나리오별 나이별 금융자산 추이" style="width:100%;height:auto;color:inherit">' + g + "</svg>" +
+      '<p class="fc-legend">' + L.map(function (x) { return '<span><i style="background:' + x.s.c + '"></i>' + x.s.n + "</span>"; }).join("") + "</p>";
+  }
+  function scenCard(p) {
+    var L = scen(p);
+    var h = '<div class="card"><h3 style="margin-top:0">시나리오 비교 (낙관 · 기준 · 비관)</h3><p class="note">입력값을 기준으로 수익률·물가상승률·생활비를 함께 바꿔 본 단순 비교입니다. 낙관: 수익률 +1.5%p · 물가 −0.5%p · 생활비 95% / 비관: 수익률 −1.5%p · 물가 +1.0%p · 생활비 110%</p>' + scChart(p, L);
+    h += '<div class="tw"><table class="fct"><thead><tr><th>구분</th>' + L.map(function (x) { return "<th>" + x.s.n + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      "<tr><th scope=\"row\">수익률 (퇴직 전/후)</th>" + L.map(function (x) { return "<td>" + (p.rpre + x.s.dr).toFixed(1) + "% / " + (p.rpost + x.s.dr).toFixed(1) + "%</td>"; }).join("") + "</tr>" +
+      "<tr><th scope=\"row\">물가상승률</th>" + L.map(function (x) { return "<td>" + Math.max(0, p.inf + x.s.di).toFixed(1) + "%</td>"; }).join("") + "</tr>" +
+      "<tr><th scope=\"row\">은퇴 후 월 생활비</th>" + L.map(function (x) { return "<td>" + fmt(p.spend * x.s.sc) + "</td>"; }).join("") + "</tr>" +
+      "<tr><th scope=\"row\">은퇴 시점 예상 자산</th>" + L.map(function (x) { return "<td>" + fmt(x.have) + "</td>"; }).join("") + "</tr>" +
+      "<tr><th scope=\"row\">은퇴 시점 필요 자산</th>" + L.map(function (x) { return "<td>" + fmt(x.need) + "</td>"; }).join("") + "</tr>" +
+      "<tr><th scope=\"row\">자산 소진 나이</th>" + L.map(function (x) { return "<td class=\"" + (x.r.dep === null ? "pos" : "neg") + "\"><b>" + (x.r.dep === null ? "소진 없음 (" + p.end + "세까지)" : "만 " + x.r.dep + "세") + "</b></td>"; }).join("") + "</tr>" +
+      "<tr><th scope=\"row\">종료 시점 잔액</th>" + L.map(function (x) { return "<td>" + fmt(x.r.endBal) + "</td>"; }).join("") + "</tr></tbody></table></div>";
+    var b = L[2], m = L[1];
+    h += '<p class="note">' + (b.r.dep === null ? "비관 시나리오에서도 계획 종료 나이까지 자산이 유지됩니다." : m.r.dep === null ? "기준에서는 유지되지만 비관 시나리오에서는 만 " + b.r.dep + "세 무렵 소진됩니다. 비관 상황에 대비한 여유(추가 저축·생활비 조정)를 검토해 보세요." : "기준 시나리오에서도 자산이 소진됩니다. 아래 개선 방법을 먼저 확인하세요.") + "</p></div>";
+    return h;
+  }
   function render() {
     var p = read(), err = "";
     if (p.retire >= p.end) err = "퇴직 나이는 계획 종료 나이보다 작아야 합니다.";
@@ -88,6 +131,8 @@
       '<div class="card"><span>퇴직 직후 소득 충당률</span><b>' + (p.spend ? Math.round(inc0 / p.spend * 100) : 0) + '%</b><small>월 소득 ' + fmt(inc0) + ' / 월 지출 ' + fmt(p.spend) + '</small></div></div>';
     h += '<p class="note">참고: 물가상승률 ' + p.inf + '%를 반영하면 퇴직 시점(' + p.retire + '세)의 월 생활비 ' + fmt(p.spend) + '은 약 <b>' + fmt(nominal) + '</b>(명목)에 해당합니다.</p>';
     h += '<div class="card"><h3 style="margin-top:0">나이별 금융자산 추이</h3>' + chart(p, r) + '</div>';
+
+    h += scenCard(p);
 
     // 개선 제안
     var sug = [];

@@ -471,3 +471,5 @@ html[data-fs="l"]{font-size:118%}html[data-fs="xl"]{font-size:136%}
 .bcard{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;background:var(--bg)}.bcard .bl{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:.85rem}
 .bcard input,.bcard select,.bcard textarea{font:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:4px 8px;max-width:100%}.bcard textarea{width:100%;box-sizing:border-box;margin-top:4px}
 .bbtn{display:flex;gap:6px;margin-top:6px}.bbtn button{flex:1;cursor:pointer}.bbtn button:disabled{opacity:.35;cursor:default}
+
+.fc-legend{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 10px;font-size:.88rem}.fc-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
