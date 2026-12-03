@@ -60,7 +60,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_pwa.py
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
@@ -86,6 +86,7 @@
 - **접속 코드 게이트**: 모든 페이지에서 `assets/site.js`가 코드를 입력받아 브라우저에서 SHA-256으로 해시한 뒤 `config/access.json`의 `digests`와 비교합니다. 일치하면 `sessionStorage`에 허용 상태를 기록합니다(탭을 닫으면 해제).
 - **채용 공고**: 주차별 탭, 키워드 검색, **상세 필터**(지역 · 직급 · 내 나이 · 마감 임박), 마감된 공고 자동 표시 · 숨기기, **D-day 배지**(D-3 이내 강조), **마감 임박순 정렬**, **관심 공고 북마크**(☆, 브라우저 localStorage에만 저장), **새 주차 NEW 배지**, **마감일 `.ics` 내려받기**(공고별 📅 · 관심 공고 일괄, 3일 전·하루 전 알림).
 - **자가진단**: 영역별 5문항(1~5점) 합산, **6영역 레이더 차트**(양호 기준선 · 이전 기록 겹쳐 비교), 영역별 목표 · 실천 계획 작성, 인쇄/PDF 저장. 입력값은 서버로 전송되지 않습니다.
+- **오프라인 · 설치(PWA)**: `manifest.webmanifest` + `sw.js`(빌드 시 자동 생성). 방문 후에는 인터넷이 없어도 열리고, 홈 화면에 설치할 수 있습니다(https 필요). 온라인에서는 항상 최신 내용을 받습니다.
 - **반응형 · 접근성**: 모바일 메뉴, 표의 카드형 전환, 다크 모드, 키보드 포커스 표시, 본문 바로가기.
 
 ## 로컬에서 실행

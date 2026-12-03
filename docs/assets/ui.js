@@ -1,6 +1,8 @@
 /* 공통 UI: 모바일 메뉴, 페이지 목차, 표 라벨, 맨 위로 */
 (function () {
   function ready(fn) { if (document.readyState !== "loading") fn(); else document.addEventListener("DOMContentLoaded", fn); }
+  // PWA: 서비스 워커 등록(https 또는 localhost 에서만 동작, 실패해도 사이트는 정상 동작)
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   ready(function () {
     // mobile nav
     var t = document.querySelector(".navtoggle"), nav = document.getElementById("nav");
