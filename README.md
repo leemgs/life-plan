@@ -57,10 +57,11 @@
 .
 ├── README.md
 ├── backup/                 # 주차별 채용 공고 원본 텍스트 (2026-45 ~ 2026-49)
+├── .github/workflows/      # linkcheck.yml(주간 외부 링크 점검) · build-docs.yml(backup/tools 변경 시 docs 자동 재생성)
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_pwa.py
+│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_pwa.py · check_links.py(링크 점검)
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
