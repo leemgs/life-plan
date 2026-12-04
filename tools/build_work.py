@@ -100,7 +100,7 @@ for old,new in (("work-professor","work-school"),("work-sme","work-company")):
 # ---- work.html 개편
 desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
 cards=''.join(f'<a class="card" href="{k}.html"><h3>{n}</h3><p>{desc[k]}</p></a>' for k,n in SUBS)
-open("work.html","w").write(head("일","work")+f'''<h1>① 일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법</p>
+open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul><li>조직 내 나의 역할과 책임 재정립</li><li>50대 후반 재직자에게 요구되는 업무 태도</li><li>경험과 전문성을 후배에게 전수하는 방법</li><li>업무의 가치를 높이는 실천 아이디어</li><li>정년퇴직 이후를 고려한 직무 역량 점검</li></ul></div>
 <h2>세부 카테고리</h2><div class="grid">{cards}</div><h2>Job 매칭</h2>
 <p class="lead">국내외 유수기업, (대)학교, 중앙정부/지자체, 서치펌 등 경력컨설팅센터가 보유한 광범위한 전직 네트워크를 통해 경력자산에 맞는 다양한 대안을 제시해 드립니다.</p>

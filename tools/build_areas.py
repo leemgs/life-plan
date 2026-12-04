@@ -89,7 +89,7 @@ for i,(k,n,no,sub,items) in enumerate(M):
     li=''.join(f'<li>{E(x)}</li>' for x in items)
     p=f'<a href="{M[i-1][0]}.html">← {M[i-1][1]}</a>'
     nx=f'<a href="{M[i+1][0]}.html">{M[i+1][1]} →</a>' if i<5 else '<a href="check.html">자가진단 →</a>'
-    open(k+".html","w").write(head(n,k)+f'''<h1>{no} {n}</h1><p class="lead">{sub}</p>
+    open(k+".html","w").write(head(n,k)+f'''<h1>{n}</h1><p class="lead">{sub}</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul>{li}</ul></div>
 {health_topics() if k=='health' else ''}<h2>참고 기관·정보 채널</h2><p class="note">※ 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p>{tbl(R[k])}
 {FC if k=='finance' else ''}{HC if k=='health' else ''}{FMC if k=='family' else ''}{NWC if k=='relationship' else ''}{LZC if k=='leisure' else ''}<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 정년퇴직 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
