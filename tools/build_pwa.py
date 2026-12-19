@@ -8,7 +8,7 @@ files=[f for f in files if not f.startswith(".")]
 h=hashlib.sha256()
 for f in files: h.update(f.encode()); h.update(open(f,"rb").read())
 ver=h.hexdigest()[:10]
-json.dump({"name":"생애설계 자문 포털","short_name":"생애설계","description":"55세 재직자를 위한 생애설계 · 전직 · 재취업 정보 포털","lang":"ko","start_url":"index.html","scope":"./",
+json.dump({"name":"생애설계 자문 포털","short_name":"생애설계","description":"56세 희망퇴직(2031년)을 준비하는 재직자를 위한 생애설계 · 전직 · 재취업 정보 포털","lang":"ko","start_url":"index.html","scope":"./",
  "display":"standalone","background_color":"#f4f6f9","theme_color":"#1b4f8a",
  "icons":[{"src":"assets/icon-180.png","sizes":"180x180","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml"}]},
  open("manifest.webmanifest","w"),ensure_ascii=False,indent=1)

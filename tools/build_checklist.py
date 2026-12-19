@@ -8,8 +8,8 @@ E=html.escape
 from checklist_data import PHASES, AREA_NAME
 
 body='''<h1>퇴직 전 체크리스트</h1>
-<p class="lead">정년퇴직까지 시기별로 준비할 일을 점검합니다. 체크 표시는 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
-<div class="callout"><ul><li>연령 구분은 정년 60세 기준의 대략적인 안내입니다. 본인의 퇴직 시점에 맞춰 단계를 앞당기거나 늦춰 활용하세요.</li><li>제도 · 요건 · 기한은 변경될 수 있으니 각 기관의 최신 안내를 확인하세요.</li></ul></div>
+<p class="lead">1975년생 · 2031년 만 56세 희망퇴직을 기준으로 5개년(2027~2031) 준비할 일을 시기별로 점검합니다. 체크 표시는 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>
+<div class="callout"><ul><li>단계 구분은 1975년생 · 2031년 만 56세 희망퇴직(4~5년 준비) 기준의 대략적인 안내입니다. 본인의 퇴직 시점에 맞춰 단계를 앞당기거나 늦춰 활용하세요.</li><li>국민연금 정상 수급(65세)까지 9년 공백, 희망퇴직금·IRP 이전, 건강보험 임의계속가입·지역가입 전환처럼 시점이 중요한 절차는 퇴직 전에 미리 확인하세요.</li><li>제도 · 요건 · 기한은 변경될 수 있으니 각 기관의 최신 안내를 확인하세요.</li></ul></div>
 <div class="card ck-total" id="ck-total" aria-live="polite"><h2>전체 진행률</h2><div class="track"><div class="fill" id="ck-total-fill" style="width:0"></div></div><p class="bv" id="ck-total-txt">0 / 0 완료</p>
 <div class="ck-filter" role="group" aria-label="영역 필터"><button type="button" class="chip on" data-area="all">전체</button>'''
 for k,n in AREA_NAME.items():

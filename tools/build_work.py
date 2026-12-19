@@ -74,7 +74,7 @@ body+=tbl(["기관명","주관처","주요 업무·제공정보","특징"],sme)
 body+='<h2>재취업 준비와 정보 활용 안내</h2><div class="card"><ul>'+''.join(f'<li>{x}</li>' for x in [
 "대기업과 다른 조직문화·역할 범위·보상 체계를 이해하고, 나의 경험이 중소기업에서 어떤 가치를 줄 수 있는지 정리해 두시기 바랍니다.",
 "근무 지역·근로조건·급여·4대 보험·퇴직금 등 계약 조건을 사전에 꼼꼼히 확인하시기 바랍니다.",
-"재직 중에 자격·훈련·경력 정리를 미리 시작하면 퇴직 후 공백을 줄일 수 있습니다.",
+"재직 중에 자격·훈련·경력 정리를 미리 시작하면 56세 희망퇴직 후 공백을 줄일 수 있습니다.",
 "지원사업의 대상·연령·요건은 사업별로 다르므로 각 기관의 최신 공고를 반드시 확인하시기 바랍니다.",
 "본 게시물은 참고용 정리이며, 기관명·주소·제공 서비스는 변경될 수 있습니다. 실제 이용 전 공식 홈페이지에서 확인하시기 바랍니다."])+'</ul></div>'
 page("work-company","기업",body,"work-company")
@@ -95,10 +95,10 @@ for old,new in (("work-professor","work-school"),("work-sme","work-company")):
     open(old+".html","w").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s.html"><a href="%s.html">이동</a>'%(new,new))
 
 # ---- work.html 개편
-desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-future":"8종 미래직업 팩트체크 교차 분석과 세 갈래 인생 2막 로드맵","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
+desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-future":"8종 미래직업 팩트체크 분석 · 3트랙 로드맵 · 56세 AI×나무의사 마스터플랜","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
 cards=''.join(f'<a class="card" href="{k}.html"><h3>{n}</h3><p>{desc[k]}</p></a>' for k,n in SUBS)
 open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법</p>
-<div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul><li>조직 내 나의 역할과 책임 재정립</li><li>50대 후반 재직자에게 요구되는 업무 태도</li><li>경험과 전문성을 후배에게 전수하는 방법</li><li>업무의 가치를 높이는 실천 아이디어</li><li>정년퇴직 이후를 고려한 직무 역량 점검</li></ul></div>
+<div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul><li>조직 내 나의 역할과 책임 재정립</li><li>희망퇴직을 앞둔 50대 재직자에게 요구되는 업무 태도</li><li>경험과 전문성을 후배에게 전수하는 방법</li><li>업무의 가치를 높이는 실천 아이디어</li><li>56세 희망퇴직 이후를 고려한 직무 역량 점검</li></ul></div>
 <h2>세부 카테고리</h2><div class="grid">{cards}</div><h2>Job 매칭</h2>
 <p class="lead">국내외 유수기업, (대)학교, 중앙정부/지자체, 서치펌 등 경력컨설팅센터가 보유한 광범위한 전직 네트워크를 통해 경력자산에 맞는 다양한 대안을 제시해 드립니다.</p>
 <div class="card"><h3 style="margin-top:0">전직 네트워크 <span class="note">개인별 역량분석 + 안정적 포지션 발굴</span></h3><dl>

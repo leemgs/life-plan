@@ -16,6 +16,7 @@ R={
 ],
 "finance":[
 ("국민연금공단","https://www.nps.or.kr/","국민연금공단","국민연금 예상 수령액·납부 내역 조회|노후준비서비스(재무·건강·여가 진단) 안내|수령 시기·연기연금 등 제도 안내","내 연금 예상액부터 확인|지사 방문·전화 상담 안내 확인"),
+("국민건강보험공단 (자격 · 보험료)","https://www.nhis.or.kr/","국민건강보험공단","퇴직 후 건강보험 자격 변동 안내|피부양자 · 지역가입 · 임의계속가입 제도 안내|보험료 조회·상담","56세 희망퇴직 전 피부양자 가능 여부 확인|임의계속가입은 퇴직 후 2개월 내 신청 기한·최대 36개월, 공단 확인"),
 ("금융감독원 통합연금포털","https://100lifeplan.fss.or.kr/","금융감독원","국민·퇴직·개인연금 가입내역 통합 조회|연금 예상 수령액 확인|노후 재무 설계 정보","3층 연금을 한 번에 점검|본인 인증 후 이용"),
 ("금융감독원 금융소비자 정보 파인","https://fine.fss.or.kr/","금융감독원","금융상품 비교·금융 사기 예방 정보|금융 교육·분쟁 상담 안내|금융회사 정보 조회","투자·상품 가입 전 정보 확인|금융 사기 예방 수칙 참고"),
 ("한국주택금융공사","https://www.hf.go.kr/","한국주택금융공사","주택연금 가입 조건·예상 수령액 안내|주택연금 상담 안내|주택금융 관련 제도 정보","보유 주택 활용 노후 소득 방안 검토|가입 요건은 상품별 확인"),
@@ -83,6 +84,11 @@ HC='<div class="card"><h2 style="margin-top:0">🩺 건강 검진 기록기</h2>
 FMC='<div class="card"><h2 style="margin-top:0">👪 가족 도구</h2><p>배우자와 은퇴 후 삶을 이야기해 보는 질문지와 부모님 돌봄 계획표입니다. <a href="family-tools.html">가족 도구 열기 →</a></p></div>'
 NWC='<div class="card"><h2 style="margin-top:0">🕸 인간관계 지도</h2><p>가까운 사람들을 원 위에 놓고 퇴직 후에도 이어갈 관계와 새로 만들 관계를 확인하세요. <a href="relationship-map.html">인간관계 지도 열기 →</a></p></div>'
 LZC='<div class="card"><h2 style="margin-top:0">🎯 여가 취향 테스트</h2><p>10문항으로 나의 여가 성향을 알아보고 어울리는 활동을 추천받으세요. <a href="leisure-test.html">취향 테스트 하기 →</a></p></div>'
+FINC = ('<div class="card" id="retire56-fin"><h2 style="margin-top:0">💰 56세 희망퇴직(2031년) 재무 3대 관문</h2><ul>'
+ '<li><b>국민연금 공백</b> — 1975년생 정상 수급 개시 연령은 <b>65세</b>(조기 수령 최초 60세, 감액)입니다. 56세 희망퇴직 시 정상 수급까지 <b>9년(108개월)</b>의 공백이 생기므로, IRP·개인연금(55세 이상 연금 수령 가능)·재취업·제2직업 소득으로 메울 계획을 세웁니다. → <a href="finance-calc.html">재무 계산기</a> · <a href="finance-pension.html">연금 수령 시기 비교</a></li>'
+ '<li><b>희망퇴직금 · IRP</b> — 퇴직금을 직접 받을지 <b>IRP로 이전</b>할지 비교합니다. IRP 이전은 과세이연이 되고, 55세 이후 퇴직 후 연금으로 수령하면 퇴직소득세 감면을 받을 수 있습니다(요건·한도는 세무·금융기관 확인). → <a href="checklist.html#p4">체크리스트: 퇴직 직전~직후</a></li>'
+ '<li><b>건강보험 전환</b> — 퇴직 후 <b>피부양자</b> 가능 여부를 먼저 확인하고, 안 되면 <b>지역가입</b> 전환 또는 <b>임의계속가입</b>(퇴직 전 보험료 기준, 최대 36개월, 퇴직 후 2개월 내 신청)을 검토합니다. → <a href="finance-budget.html">월 지출 예산표</a> · 국민건강보험공단 사전 상담</li>'
+ '</ul><p class="note">연도별 재무 체크는 <a href="index.html#roadmap56">56세 희망퇴직 5개년 준비 로드맵(2027~2031)</a>에서 확인할 수 있습니다. 제도·요건은 변경될 수 있으니 최신 공식 안내를 확인하세요.</p></div>')
 FC='<div class="card"><h2 style="margin-top:0">🧮 재무 계산기</h2><p>은퇴 후 자산이 계획 종료 나이까지 유지되는지 시뮬레이션하고, 부족분을 메우는 방법을 확인해 보세요. <a href="finance-calc.html">재무 계산기 열기 →</a> · <a href=\"finance-pension.html\">국민연금 수령 시기 비교 →</a> · <a href=\"finance-budget.html\">월 지출 예산표 →</a></p></div>'
 for i,(k,n,no,sub,items) in enumerate(M):
     if k not in R: continue
@@ -92,10 +98,10 @@ for i,(k,n,no,sub,items) in enumerate(M):
     open(k+".html","w").write(head(n,k)+f'''<h1>{n}</h1><p class="lead">{sub}</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul>{li}</ul></div>
 {health_topics() if k=='health' else ''}<h2>참고 기관·정보 채널</h2><p class="note">※ 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p>{tbl(R[k])}
-{FC if k=='finance' else ''}{HC if k=='health' else ''}{FMC if k=='family' else ''}{NWC if k=='relationship' else ''}{LZC if k=='leisure' else ''}<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 정년퇴직 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
+{FC if k=='finance' else ''}{FINC if k=='finance' else ''}{HC if k=='health' else ''}{FMC if k=='family' else ''}{NWC if k=='relationship' else ''}{LZC if k=='leisure' else ''}<div class="card"><h2 style="margin-top:0">목표</h2><p>{n} 영역의 현재 준비상태를 점검하고, 56세 희망퇴직(2031년) 전까지의 목표와 실천 계획을 수립합니다. <a href="check.html">자가진단 하러 가기 →</a></p></div>{NOTE}
 <div class="pager">{p}{nx}</div>'''+FOOT)
 open("check.html","w").write(head("자가진단","check")+'''<h1>인생 6영역 자가진단</h1>
-<p class="lead">일·건강·재무·가족·관계·여가의 현재 준비상태를 점검하고, 정년퇴직 전까지의 영역별 목표와 계획을 적어 보세요.</p>
+<p class="lead">일·건강·재무·가족·관계·여가의 현재 준비상태를 점검하고, 56세 희망퇴직(2031년) 전까지의 영역별 목표와 계획을 적어 보세요.</p>
 <div id="check"></div><noscript><p>이 페이지는 JavaScript가 필요합니다.</p></noscript>
 <p><a class="btn primary" href="plan.html">📄 나의 생애설계서(A4 한 장) 만들기</a></p>
 <div class="pager"><a href="leisure.html">← 여가</a><a href="index.html">홈 →</a></div>

@@ -14,7 +14,7 @@
   // ---------- 온보딩 ----------
   function onboarding() {
     var s = '<section class="card ob" aria-labelledby="ob-h"><h2 id="ob-h" style="margin-top:0">👋 처음 오셨나요? 3가지만 알려 주세요</h2><p class="note">맞춤 추천을 위한 질문이며 모두 선택입니다. 이 브라우저에만 저장됩니다.</p><form id="ob-f" onsubmit="return false">' +
-      '<fieldset><legend>① 퇴직(정년) 예정일</legend><input type="date" id="ob-date" aria-label="퇴직 예정일"></fieldset>' +
+      '<fieldset><legend>① 희망퇴직 예정일 (1975년생 → 2031년 만 56세)</legend><input type="date" id="ob-date" aria-label="희망퇴직 예정일"></fieldset>' +
       '<fieldset><legend>② 함께 고려할 가족</legend><label class="uic"><input type="checkbox" id="ob-sp"> 배우자</label><label class="uic"><input type="checkbox" id="ob-ch"> 자녀 지원이 필요함</label><label class="uic"><input type="checkbox" id="ob-pa"> 부모님 돌봄이 필요함(또는 예상)</label></fieldset>' +
       '<fieldset><legend>③ 먼저 챙기고 싶은 영역 (복수 선택)</legend><div class="chips" id="ob-focus">' + AREAS.map(function (a) { return '<button type="button" class="chip" data-k="' + a[0] + '" aria-pressed="false">' + a[1] + "</button>"; }).join("") + "</div></fieldset>" +
       '<p><button type="submit" class="btn primary" id="ob-ok">시작하기</button> <button type="button" class="btn" id="ob-skip">나중에 하기</button></p></form></section>';
@@ -45,7 +45,7 @@
 
     // 체크리스트
     var total = 0, done = 0, firstTodo = null, rec = null, d = parse(pr.retireDate), dd = d ? days(d) : null;
-    if (dd !== null) { var m = dd / 30.4; rec = m > 36 ? "p1" : m > 18 ? "p2" : m > 3 ? "p3" : "p4"; }
+    if (dd !== null) { var m = dd / 30.4; rec = m > 36 ? "p1" : m > 18 ? "p2" : m > 6 ? "p3" : "p4"; }
     phases.forEach(function (ph) { ph.items.forEach(function (it) { total++; if (ck[it.id]) done++; else if (!firstTodo || (rec && ph.id === rec && firstTodo.ph !== rec)) firstTodo = { text: it.text, ph: ph.id }; }); });
     cards += '<a class="card dc" href="checklist.html"><span class="dl">퇴직 전 체크리스트</span><b>' + done + "/" + total + " 완료</b><div class=\"track\"><div class=\"fill ok\" style=\"width:" + Math.round(done / total * 100) + '%"></div></div><small>' + (firstTodo ? "다음: " + esc(firstTodo.text) : "모두 완료") + "</small></a>";
     if (firstTodo) todo.push([firstTodo.text, "checklist.html#" + firstTodo.ph]);
@@ -73,7 +73,7 @@
 
     // 온보딩 기반 추천
     var fm = pr.family || {}, focus = pr.focus || [];
-    if (!pr.retireDate) todo.push(["퇴직 예정일 입력하기 (위쪽 D-day 카드)", "#dday"]);
+    if (!pr.retireDate) todo.push(["희망퇴직 예정일 입력하기 (위쪽 D-day 카드)", "#dday"]);
     if (fm.spouse && !Object.keys(fam.q || {}).some(function (k) { return (fam.q[k] || {}).me; })) todo.push(["배우자와 은퇴 후 삶 대화 질문지 시작하기", "family-tools.html"]);
     if (fm.parent && !Object.keys(fam.done || {}).length) todo.push(["부모님 돌봄 준비 체크리스트 시작하기", "family-tools.html#care"]);
     focus.forEach(function (k) { var ar = AREAS.filter(function (x) { return x[0] === k; })[0]; if (ar && !(G[k] || "").trim() && todo.length < 7) todo.push([ar[1] + " 영역 목표 적어 보기 (자가진단)", "check.html"]); });

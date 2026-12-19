@@ -31,7 +31,7 @@
   function retireLine() { // 홈에서 입력한 퇴직 예정일이 있으면 D-day 표시
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(load("life-plan-profile-v1").retireDate || ""); if (!m) return "";
     var t = new Date(), d = Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
-    return "<span>퇴직 예정 " + m[1] + "." + m[2] + "." + m[3] + " (" + (d === 0 ? "D-day" : d > 0 ? "D-" + d : "D+" + (-d)) + ")</span>";
+    return "<span>희망퇴직 예정 " + m[1] + "." + m[2] + "." + m[3] + " (" + (d === 0 ? "D-day" : d > 0 ? "D-" + d : "D+" + (-d)) + ")</span>";
   }
   function render() {
     var chk = load("life-plan-check-v1"), a = chk.a || {}, G = chk.g || {}, P = chk.p || {};
@@ -46,7 +46,7 @@
     sc.forEach(function (x) { if (x.full && (!low || x.sum < low.sum)) low = x; });
     function lv(x) { return !x.full ? ["미완료", "none"] : x.sum >= 20 ? ["양호", "ok"] : x.sum >= 14 ? ["보완 필요", "mid"] : ["우선 준비", "low"]; }
 
-    var h = '<header class="sh-head"><div><h2>나의 생애설계서</h2><p>55세 생애설계과정</p></div><div class="sh-who"><b>' + (me.name ? esc(me.name) : "&nbsp;") + '</b><span>작성일 ' + new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }) + '</span>' + retireLine() + '</div></header>';
+    var h = '<header class="sh-head"><div><h2>나의 생애설계서</h2><p>56세 희망퇴직 생애설계(2031)</p></div><div class="sh-who"><b>' + (me.name ? esc(me.name) : "&nbsp;") + '</b><span>작성일 ' + new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" }) + '</span>' + retireLine() + '</div></header>';
 
     // 1. 자가진단
     h += '<section class="sh-sec"><h3>1. 6영역 자가진단</h3><div class="sh-row"><div class="sh-radar">' + radar(sc) + '<small>— 현재 · ··· 양호 기준(20점)</small></div><div class="sh-scores">' +
@@ -54,7 +54,7 @@
       '<p class="sh-sum">' + (answered === 0 ? "자가진단 메뉴에서 30문항에 답하면 결과가 표시됩니다." : low && answered === 30 ? "가장 먼저 살펴볼 영역: <b>" + low.n + "</b> (" + low.sum + "점)" : "30문항 중 " + answered + "문항 입력됨") + '</p></div></div></section>';
 
     // 2. 목표와 실천 계획
-    h += '<section class="sh-sec"><h3>2. 영역별 목표와 실천 계획</h3><table class="sh-t"><thead><tr><th>영역</th><th>정년퇴직 전까지의 목표</th><th>실천 계획 (무엇을, 언제까지)</th></tr></thead><tbody>' +
+    h += '<section class="sh-sec"><h3>2. 영역별 목표와 실천 계획</h3><table class="sh-t"><thead><tr><th>영역</th><th>56세 희망퇴직 전까지의 목표</th><th>실천 계획 (무엇을, 언제까지)</th></tr></thead><tbody>' +
       sc.map(function (x) {
         function c(t) { return t && String(t).trim() ? '<div class="clamp">' + esc(String(t).trim()) + "</div>" : '<span class="empty">(미작성)</span>'; }
         return "<tr><th>" + x.n + "</th><td>" + c(G[x.k]) + "</td><td>" + c(P[x.k]) + "</td></tr>";
@@ -80,7 +80,7 @@
     h += '<p class="sh-jobs">관심 채용 공고 <b>' + jobs + "건</b> 저장</p></section></div>";
 
     // 5. 다짐
-    h += '<section class="sh-sec sh-vow"><h3>5. 나의 다짐 한 줄</h3><textarea id="pl-vow" rows="2" maxlength="120" placeholder="정년 이후의 나에게 한마디를 적어 보세요 (최대 120자)">' + esc(me.vow) + '</textarea><div class="vowp" id="pl-vowp"></div></section>';
+    h += '<section class="sh-sec sh-vow"><h3>5. 나의 다짐 한 줄</h3><textarea id="pl-vow" rows="2" maxlength="120" placeholder="56세 희망퇴직 이후의 나에게 한마디를 적어 보세요 (최대 120자)">' + esc(me.vow) + '</textarea><div class="vowp" id="pl-vowp"></div></section>';
     h += '<footer class="sh-foot">본 자료는 자가점검·모의 계산에 기반한 참고용이며 전문적인 진단·재무 자문이 아닙니다. · 생애설계 자문 포털</footer>';
     sheet.innerHTML = h;
 
