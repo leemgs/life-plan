@@ -25,6 +25,21 @@ open("index.html","w").write(head("홈","index")+f"""<section class="hero">
 <script type="application/json" id="dash-health">{json.dumps([{"id":i[0],"months":i[2]} for i in HITEMS])}</script>
 <h2 class="sec">인생 6영역</h2><p class="sec-sub">영역별로 핵심 내용과 참고 기관·정보 채널을 확인하세요.</p>
 <div class="agrid">{areas}</div>
+<h2 class="sec">자주 쓰는 도구</h2><p class="sec-sub">준비 점검부터 계산·기록까지, 바로 열어 쓸 수 있는 도구입니다.</p>
+<div class="ql">
+<a href="check.html"><span aria-hidden="true">📝</span><b>6영역 자가진단</b><small>30문항으로 준비 상태 점검</small></a>
+<a href="plan.html"><span aria-hidden="true">📄</span><b>나의 생애설계서</b><small>진단·목표·계획을 A4 한 장으로</small></a>
+<a href="checklist.html"><span aria-hidden="true">✅</span><b>퇴직 전 체크리스트</b><small>연차별 할 일과 진행률</small></a>
+<a href="finance-calc.html"><span aria-hidden="true">🧮</span><b>은퇴 자산 계산기</b><small>자산 유지 시뮬레이션</small></a>
+<a href="finance-pension.html"><span aria-hidden="true">💰</span><b>연금 수령 비교</b><small>조기·정상·연기 수령 비교</small></a>
+<a href="finance-budget.html"><span aria-hidden="true">📊</span><b>월 지출 예산표</b><small>은퇴 후 생활비 계획</small></a>
+<a href="health-tracker.html"><span aria-hidden="true">🩺</span><b>건강 검진 기록기</b><small>검진·접종 주기와 다음 예정일</small></a>
+<a href="family-tools.html"><span aria-hidden="true">👪</span><b>가족 도구</b><small>배우자 대화 질문지·돌봄 계획</small></a>
+<a href="relationship-map.html"><span aria-hidden="true">🤝</span><b>인간관계 지도</b><small>퇴직 후 이어갈 관계 정리</small></a>
+<a href="leisure-test.html"><span aria-hidden="true">🌿</span><b>여가 취향 테스트</b><small>10문항 성향 프로필과 추천</small></a>
+<a href="work-board.html"><span aria-hidden="true">📋</span><b>지원 현황 보드</b><small>지원한 공고 진행 상태 관리</small></a>
+<a href="work-saved.html"><span aria-hidden="true">⭐</span><b>관심 공고</b><small>북마크한 공고 마감순 보기</small></a>
+</div>
 <h2 class="sec">전직 · 재취업 정보</h2><p class="sec-sub">최신 {_w.split('-')[1]}주차 공고 기준 · 주차별로 지난 공고도 볼 수 있습니다.</p>
 <div class="agrid three">
 <a class="acard flat" href="work-company.html"><h3>기업 채용</h3><p class="big">{_cnt['기업']}<small>건</small></p><span class="go">공고 보기 →</span></a>

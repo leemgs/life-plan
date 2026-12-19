@@ -6,7 +6,7 @@
 - '깨짐'은 404/410 응답이나 도메인 조회 실패(DNS)처럼 확실한 경우만 셉니다.
 - 타임아웃·연결 오류·403/429·리다이렉트 등은 '확인 필요'로 표시하고 실패로 세지 않습니다. (해외 서버에서 국내 사이트가 느리거나 차단되는 경우가 많습니다)
 """
-import re, sys, glob, ssl, socket, argparse, urllib.request, urllib.error
+import re, sys, glob, ssl, socket, time, argparse, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 DOCS=Path(__file__).resolve().parent.parent/"docs"
@@ -18,8 +18,9 @@ for f in sorted(glob.glob(str(DOCS/"*.html"))):
         if "search.naver.com" in u: continue          # 사용자 입력 검색 링크
         links.setdefault(u.replace("&amp;","&"),set()).add(Path(f).name)
 def check(u):
-    last=None
-    for attempt in range(2):                      # 일시적 오류는 한 번 더 시도
+    last=("warn","unknown")
+    for attempt in range(3):                      # 일시적 네트워크 오류는 최대 3회 시도
+        dns_failed=False
         for method in ("HEAD","GET"):
             try:
                 req=urllib.request.Request(u,method=method,headers={"User-Agent":UA})
@@ -27,14 +28,17 @@ def check(u):
             except urllib.error.HTTPError as e:
                 if e.code in (404,410): return u,"bad",e.code
                 last=("warn",e.code)
-                if method=="HEAD": continue
             except urllib.error.URLError as e:
-                last=("bad","DNS 조회 실패") if isinstance(e.reason,socket.gaierror) else ("warn",type(e.reason).__name__)
-                if last[0]=="bad": return u,"bad",last[1]
-                if method=="HEAD": continue
+                if isinstance(e.reason,socket.gaierror):
+                    dns_failed=True; last=("bad","DNS 조회 실패")
+                else:
+                    last=("warn",type(e.reason).__name__)
             except Exception as e:
                 last=("warn",type(e).__name__)
-                if method=="HEAD": continue
+        if dns_failed and attempt<2:              # 해외 러너에서 간헐적 DNS 실패가 있어 재시도
+            time.sleep(1+attempt)
+            continue
+        break
     return u,last[0],last[1]
 with ThreadPoolExecutor(a.workers) as ex: res=list(ex.map(check,sorted(links)))
 bad=[r for r in res if r[1]=="bad"]; warn=[r for r in res if r[1]=="warn"]

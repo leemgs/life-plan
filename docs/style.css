@@ -473,3 +473,83 @@ html[data-fs="l"]{font-size:118%}html[data-fs="xl"]{font-size:136%}
 .bbtn{display:flex;gap:6px;margin-top:6px}.bbtn button{flex:1;cursor:pointer}.bbtn button:disabled{opacity:.35;cursor:default}
 
 .fc-legend{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 10px;font-size:.88rem}.fc-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+/* ---- 2026-12-19: 현대식 디자인 · 가독성 · 모바일 터치 보강 ---- */
+:root{--warm:#c96a20;--warm-soft:#fff3e6;--ring:rgba(27,79,138,.26)}
+@media (prefers-color-scheme:dark){:root{--warm:#f0a15a;--warm-soft:#33261a;--ring:rgba(122,169,236,.35)}}
+body{font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.005em}
+::selection{background:color-mix(in srgb,var(--primary) 24%,transparent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.site-header{box-shadow:0 1px 0 var(--line),0 6px 20px rgba(20,40,70,.05)}
+.brand:focus-visible,.hsearch:focus-visible,.uibtn:focus-visible,.navtoggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#nav a{transition:background .15s ease,color .15s ease}
+#nav a:hover{background:var(--soft)}
+.hero{background:
+  radial-gradient(700px 320px at 88% -20%,rgba(255,214,153,.28),transparent 60%),
+  linear-gradient(135deg,#17457a 0%,#1b4f8a 45%,#2b6cb0 100%);
+  box-shadow:0 16px 40px rgba(16,44,84,.22)}
+.hero .btn{backdrop-filter:blur(4px);transition:background .15s ease,transform .12s ease}
+.hero .btn:hover{transform:translateY(-1px)}
+.card,.acard,.dc,.job,.callout,.facts>div{transition:box-shadow .18s ease,border-color .18s ease,transform .15s ease}
+.card:hover,.job:hover{box-shadow:0 10px 26px rgba(20,40,70,.10)}
+.acard:hover,.dc:hover{box-shadow:0 14px 32px rgba(20,40,70,.14)}
+.acard .an{background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 10px;top:14px;right:14px}
+.acard .ic{filter:drop-shadow(0 3px 6px rgba(20,40,70,.15))}
+.acard .go{display:inline-flex;align-items:center;gap:4px;color:var(--accent);transition:gap .15s ease}
+.acard:hover .go{gap:8px}
+h2{padding-left:13px;border-left-color:var(--primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;font-weight:600;transition:background .15s ease,border-color .15s ease,transform .12s ease}
+.btn:hover{background:var(--soft);border-color:var(--primary)}
+.btn.primary:hover{background:#17457a;border-color:#17457a}
+.cta{box-shadow:0 8px 22px rgba(27,79,138,.22);transition:transform .12s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(27,79,138,.28)}
+.callout{border-left-color:var(--warm);background:color-mix(in srgb,var(--warm-soft) 70%,var(--card))}
+.facts>div:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,40,70,.10)}
+.facts span{color:var(--accent)}
+.chip,.wtabs button,.sub a,.toc a,.btn,.pager a,.ck-filter .chip{transition:background .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+.chip:hover,.wtabs button:hover,.sub a:hover,.pager a:hover{border-color:var(--primary);color:var(--accent)}
+.chip.on,.wtabs button.on{box-shadow:0 4px 12px var(--ring)}
+.star,.cal{transition:transform .12s ease,background .15s ease,border-color .15s ease}
+.star:hover,.cal:hover{transform:translateY(-1px);background:var(--soft)}
+.job{border-radius:16px}
+.job header b{font-size:1.06rem}
+.dday-card{border-left:5px solid var(--warm)}
+.dd-n{font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
+.uibtn,.hsearch,.navtoggle{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.uibtn,.hsearch{border-radius:10px;transition:background .15s ease,border-color .15s ease}
+.uibtn:hover,.hsearch:hover{border-color:var(--primary);background:var(--soft)}
+details.topic{border-radius:14px;transition:border-color .15s ease,box-shadow .18s ease}
+details.topic:hover{border-color:var(--primary);box-shadow:0 8px 22px rgba(20,40,70,.08)}
+details.topic summary{font-weight:700}
+.opts span{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:42px;padding:8px 4px;font-weight:600;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.opts span:hover{border-color:var(--primary)}
+.tools button,.snap .btn,.icsrow .btn{min-height:44px;font-weight:700;transition:background .15s ease,transform .12s ease}
+.tools button:hover{background:#17457a}
+.tools button.ghost:hover{background:var(--soft);color:var(--accent);border-color:var(--primary)}
+.ck-list label{border-radius:10px;transition:background .15s ease}
+.ck-list label:hover{background:var(--soft)}
+.ck-list input{width:24px;height:24px;border-radius:6px}
+.jtop .badge,.dday,.jtag,.newb,.rank,.hs,.ck-now{letter-spacing:.01em}
+.fc-cards .card,.fc-verdict{border-radius:16px}
+footer .flinks a:hover,footer a:hover{color:var(--accent)}
+.totop{transition:transform .15s ease,background .15s ease}
+.totop:hover{transform:translateY(-2px);background:var(--soft)}
+
+/* 홈: 자주 쓰는 도구 */
+.ql{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0 6px}
+.ql a{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .14s ease,border-color .14s ease,box-shadow .18s ease}
+.ql a:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 12px 26px rgba(20,40,70,.12)}
+.ql a>span{grid-row:span 2;font-size:1.5rem;line-height:1}
+.ql a b{font-size:.99rem;line-height:1.35;color:var(--ink)}
+.ql a small{color:var(--sub);font-size:.83rem;line-height:1.4}
+
+/* 모바일 터치 영역(44px) · 글자 크기 */
+@media (max-width:860px){
+  #nav a{min-height:44px;display:flex;align-items:center;gap:6px}
+  .chip,.wtabs button,.sub a,.pager a,.btn,.uibtn,.hsearch,.navtoggle,.star,.cal,.totop{min-height:44px;min-width:44px}
+  .hsearch,.uibtn{min-width:44px}
+  .opts span{min-height:44px}
+  .toc a{min-height:36px;display:inline-flex;align-items:center}
+  .ql{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
