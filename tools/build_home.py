@@ -39,6 +39,7 @@ open("index.html","w").write(head("홈","index")+f"""<section class="hero">
 <a href="leisure-test.html"><span aria-hidden="true">🌿</span><b>여가 취향 테스트</b><small>10문항 성향 프로필과 추천</small></a>
 <a href="work-board.html"><span aria-hidden="true">📋</span><b>지원 현황 보드</b><small>지원한 공고 진행 상태 관리</small></a>
 <a href="work-saved.html"><span aria-hidden="true">⭐</span><b>관심 공고</b><small>북마크한 공고 마감순 보기</small></a>
+<a href="work-future.html"><span aria-hidden="true">🧭</span><b>미래직업 · 인생 2막</b><small>8종 팩트체크 분석과 3트랙 로드맵</small></a>
 </div>
 <h2 class="sec">전직 · 재취업 정보</h2><p class="sec-sub">최신 {_w.split('-')[1]}주차 공고 기준 · 주차별로 지난 공고도 볼 수 있습니다.</p>
 <div class="agrid three">

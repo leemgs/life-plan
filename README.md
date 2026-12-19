@@ -31,6 +31,7 @@
 | └ 공공기관 | `work-public.html` | 공공기관 채용 공고(주차별) |
 | └ 학교 | `work-school.html` | 대학 산학교수 등 학교 채용 공고(주차별) |
 | └ 관심공고 | `work-saved.html` | 북마크(☆)한 공고를 D-day · 마감 임박순으로 모아 보기, 마감일 `.ics` 내려받기 |
+| └ 미래직업 | `work-future.html` | 「10년 후에도 생존·성장 가능한 직종」 팩트체크 인포그래픽 8종 교차 분석, AI·데이터·거버넌스 / 산업안전·재난관리 / 수목관리(나무의사) 3트랙 인생 2막 로드맵 |
 | └ 귀촌 | `work-rural.html` | 귀농 · 귀촌 · 귀어 정책, 교육기관, 준비 안내 |
 | ② 건강 | `health.html` | 건강 주제 14선, 참고 기관 |
 | └ 검진 기록기 | `health-tracker.html` | 검진·접종 기록, 다음 예정일·상태, `.ics`, BMI·허리둘레·운동량 점검 |
@@ -62,7 +63,7 @@
 ├── tools/                  # docs/ 의 HTML을 만드는 생성 스크립트 (Python 3, 표준 라이브러리만 사용)
 │   ├── build.py            #   전체 다시 생성 (진입점)
 │   ├── shell.py            #   공통 헤더/푸터, 메뉴 데이터
-│   ├── build_home.py · build_work.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_search.py · build_pwa.py · check_links.py(링크 점검)
+│   ├── build_home.py · build_work.py · build_future.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_search.py · build_pwa.py · check_links.py(링크 점검)
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
@@ -130,6 +131,7 @@ python3 tools/build.py
 | 헤더 · 푸터 · 메뉴 이름/소개 | `tools/shell.py` |
 | 홈 화면 | `tools/build_home.py` |
 | 일 메뉴(기업 · 공공기관 · 학교 · 귀촌 · Job 매칭) | `tools/build_work.py` |
+| 미래직업 · 인생 2막(8종 팩트체크 분석 · 3트랙 로드맵) | `tools/build_future.py` |
 | 건강 주제, 재무 · 가족 · 관계 · 여가 참고 기관, 자가진단 페이지 | `tools/build_areas.py` |
 | 프로그램 안내 | `tools/build_program.py` |
 | 스타일 · 동작 | `docs/style.css`, `docs/assets/*.js` (직접 편집) |
