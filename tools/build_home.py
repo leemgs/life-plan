@@ -11,7 +11,39 @@ os.chdir(DOCS)
 _D=load(); _w=sorted(_D)[-1]
 _cnt={s:sum(1 for e in _D[_w] if e["sect"]==s) for s in ("기업","공공기관","학교")}
 areas=''.join(f'<a class="acard" href="{k}.html"><span class="ic" aria-hidden="true">{ICON[k]}</span><span class="an">{no}</span><h3>{n}</h3><p>{sub}</p><span class="go">자세히 보기 →</span></a>' for k,n,no,sub,_ in M)
-open("index.html","w").write(head("홈","index")+f"""<section class="hero">
+# 홈 최상단 배너: ChatGPT 공개 경과일 + AI 가속 인사이트(정적 값은 2026-12-20 기준, 아래 스크립트가 매일 재계산)
+AI_BANNER = """<section class="aihero" id="ai-accel" aria-labelledby="ai-accel-title">
+<p class="ai-tag"><span aria-hidden="true">⏳</span> AI 가속 · ChatGPT 출시 경과</p>
+<h2 class="ai-title" id="ai-accel-title">앞으로의 4년은 과거 40년만큼의 변화</h2>
+<p class="ai-lead">ChatGPT가 세상에 공개된 지 불과 <b id="ai-lead-span">4년 20일</b> 만에 수많은 영역에서 AI가 사람을 압도하고 있습니다. 이 속도는 <strong>앞으로의 4년이 과거 40년만큼의 변화</strong>가 될 수 있음을 뜻합니다.</p>
+<div class="ai-stats">
+<div class="ai-stat"><span>ChatGPT 최초 공개일</span><b>2022.11.30</b><small>미국 기준</small></div>
+<div class="ai-stat"><span>출시 후 경과 일수</span><b><span id="ai-days">1,481</span>일</b><small>출시일을 1일째로 계산하면 <span id="ai-dayno">1,482</span>일째</small></div>
+<div class="ai-stat"><span>출시 후 기간</span><b id="ai-span">4년 20일</b><small>연수 환산 <span id="ai-years">약 4.06년</span></small></div>
+</div>
+<p class="ai-cta"><a class="btn primary" href="work-future.html">🧭 미래직업 · 인생 2막 보기</a></p>
+<script>
+(function(){
+  var R=Date.UTC(2022,10,30),DAY=864e5,now=new Date(),ymd;
+  try{
+    var o={};new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now).forEach(function(x){o[x.type]=x.value});
+    ymd=Date.UTC(+o.year,+o.month-1,+o.day);
+  }catch(e){ymd=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())}
+  var days=Math.floor((ymd-R)/DAY);
+  if(!(days>=0))return;
+  var yrs=new Date(ymd).getUTCFullYear()-2022,anniv=Date.UTC(2022+yrs,10,30);
+  if(anniv>ymd){yrs--;anniv=Date.UTC(2022+yrs,10,30)}
+  var rem=Math.round((ymd-anniv)/DAY),span=yrs?(yrs+"년"+(rem?" "+rem+"일":"")):(rem+"일");
+  var set=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v};
+  set("ai-days",days.toLocaleString("en-US"));
+  set("ai-dayno",(days+1).toLocaleString("en-US"));
+  set("ai-span",span);set("ai-lead-span",span);
+  set("ai-years","약 "+(days/365).toFixed(2)+"년");
+})();
+</script>
+</section>
+"""
+open("index.html","w").write(head("홈","index")+AI_BANNER+f"""<section class="hero">
 <p class="eyebrow">55세 생애설계과정</p>
 <h1>정년 이후의 삶, 지금부터 준비하는<br>생애설계 자문 포털</h1>
 <p class="hero-lead">일 · 건강 · 재무 · 가족 · 관계 · 여가, 인생 6영역의 준비 상태를 점검하고 정년퇴직 전까지의 목표와 실천 계획을 세웁니다.</p>

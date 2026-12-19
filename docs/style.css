@@ -553,3 +553,47 @@ footer .flinks a:hover,footer a:hover{color:var(--accent)}
   .ql{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 홈 최상단: ChatGPT 경과일 · AI 가속 배너 */
+.aihero{position:relative;overflow:hidden;--ai-ink:#2a1a08;--ai-sub:#6d4a22;--ai-line:#efc48c;--ai-num:#8f3408;color:var(--ai-ink);background:radial-gradient(560px 260px at 100% -30%,rgba(255,255,255,.75),transparent 60%),linear-gradient(135deg,#fff8ee 0%,#ffeacb 52%,#ffd9a8 100%);border:1px solid var(--ai-line);border-radius:20px;padding:26px 30px 24px 34px;margin-bottom:20px;box-shadow:0 14px 34px rgba(160,84,20,.16)}
+.aihero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(#f08c2e,#c9481a)}
+.ai-tag{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:3px 12px;border-radius:999px;background:#c9481a;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.02em;line-height:1.6}
+.ai-title{margin:0 0 8px;padding:0;border:0;font-size:1.65rem;line-height:1.3;letter-spacing:-.02em;color:var(--ai-ink)}
+.ai-lead{margin:0 0 16px;max-width:780px;font-size:1.02rem;line-height:1.65;color:var(--ai-ink)}
+.ai-lead b{color:#b3400c;font-weight:800}
+.ai-lead strong{font-weight:800;background:linear-gradient(transparent 58%,rgba(255,190,100,.8) 58%)}
+.ai-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 16px}
+.ai-stat{display:flex;flex-direction:column;gap:1px;padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid rgba(201,106,32,.3)}
+.ai-stat>span{font-size:.78rem;font-weight:800;color:var(--ai-sub)}
+.ai-stat>b{font-size:1.35rem;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--ai-num)}
+.ai-stat small{font-size:.8rem;color:var(--ai-sub);line-height:1.45}
+.ai-cta{margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.aihero .btn.primary{background:#c9481a;border-color:#c9481a;color:#fff}
+.aihero .btn.primary:hover{background:#a93a10;border-color:#a93a10;transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){
+  .aihero{--ai-ink:#ffeeda;--ai-sub:#e3bf93;--ai-line:#6b4321;--ai-num:#ffc37a;background:radial-gradient(560px 260px at 100% -30%,rgba(255,160,70,.18),transparent 60%),linear-gradient(135deg,#2b1c0e 0%,#33210f 52%,#3f2812 100%);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .aihero::before{background:linear-gradient(#f6a24a,#d8621c)}
+  .ai-tag{background:#b8431a}
+  .ai-lead b{color:#ffb066}
+  .ai-lead strong{background:linear-gradient(transparent 58%,rgba(216,98,28,.6) 58%)}
+  .ai-stat{background:rgba(0,0,0,.28);border-color:rgba(246,162,74,.32)}
+  .aihero .btn.primary{background:#e0762b;border-color:#e0762b;color:#1a0f05}
+  .aihero .btn.primary:hover{background:#f08c3a;border-color:#f08c3a}
+}
+:root[data-hc="1"] .aihero{--ai-ink:var(--ink);--ai-sub:var(--ink);--ai-line:var(--line);--ai-num:var(--ink);background:var(--card);border-width:2px;box-shadow:none}
+:root[data-hc="1"] .aihero::before{display:none}
+:root[data-hc="1"] .ai-tag{background:var(--primary);color:var(--primary-ink)}
+:root[data-hc="1"] .ai-lead b{color:var(--ink)}
+:root[data-hc="1"] .ai-lead strong{background:none;text-decoration:underline}
+:root[data-hc="1"] .ai-stat{background:var(--card);border:1px solid var(--line)}
+:root[data-hc="1"] .aihero .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+@media (max-width:560px){
+  .aihero{padding:20px 18px 18px;border-radius:16px}
+  .ai-title{font-size:1.38rem}
+  .ai-lead{font-size:.98rem}
+  .ai-stats{grid-template-columns:1fr;gap:8px}
+  .ai-stat{padding:10px 13px}
+  .ai-stat>b{font-size:1.25rem}
+  .aihero .btn.primary{width:100%}
+}
+@media print{.aihero{box-shadow:none;background:var(--card)}.aihero::before{display:none}}
