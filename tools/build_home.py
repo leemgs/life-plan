@@ -57,7 +57,7 @@ ROADMAP56 = """<section class="card" id="roadmap56" aria-labelledby="roadmap56-h
 <li><b>희망퇴직금·IRP</b> — 직접 수령과 IRP 이전(과세이연, 55세 이후 연금 수령 시 퇴직소득세 감면)을 세금·현금흐름을 놓고 비교합니다. 개인·퇴직연금은 55세 이상부터 연금으로 받을 수 있습니다.</li>
 <li><b>건강보험</b> — 퇴직 후 피부양자 가능 여부를 먼저 확인하고, 안 되면 지역가입 전환 또는 <b>임의계속가입</b>(퇴직 전 보험료 기준, 최대 36개월)을 검토합니다. 요건·기한은 국민건강보험공단 최신 안내를 확인하세요.</li>
 </ul></div>
-<p class="note">자세한 실행표는 <a href="checklist.html">퇴직 전 체크리스트</a> · <a href="finance-calc.html">재무 계산기</a> · <a href="finance-pension.html">연금 수령 비교</a> · <a href="work-future.html#masterplan">56세 AI × 나무의사 마스터플랜</a>에서 이어서 확인할 수 있습니다.</p></section>"""
+<p class="note">자세한 실행표는 <a href="checklist.html">퇴직 전 체크리스트</a> · <a href="finance-calc.html">재무 계산기</a> · <a href="finance-pension.html">연금 수령 비교</a> · <a href="work-future.html#masterplan">56세 AI × 나무의사 마스터플랜</a> · <a href="work-future.html#prep">나무의사 현장직·주곡리 사전준비 체크리스트</a>에서 이어서 확인할 수 있습니다.</p></section>"""
 
 open("index.html","w").write(head("홈","index")+AI_BANNER+f"""<section class="hero">
 <p class="eyebrow">56세 희망퇴직 생애설계 · 2031</p>
@@ -88,7 +88,7 @@ open("index.html","w").write(head("홈","index")+AI_BANNER+f"""<section class="h
 <a href="leisure-test.html"><span aria-hidden="true">🌿</span><b>여가 취향 테스트</b><small>10문항 성향 프로필과 추천</small></a>
 <a href="work-board.html"><span aria-hidden="true">📋</span><b>지원 현황 보드</b><small>지원한 공고 진행 상태 관리</small></a>
 <a href="work-saved.html"><span aria-hidden="true">⭐</span><b>관심 공고</b><small>북마크한 공고 마감순 보기</small></a>
-<a href="work-future.html"><span aria-hidden="true">🧭</span><b>미래직업 · 인생 2막</b><small>3트랙 로드맵 · 56세 AI×나무의사 마스터플랜</small></a>
+<a href="work-future.html"><span aria-hidden="true">🧭</span><b>미래직업 · 인생 2막</b><small>3트랙 로드맵 · 나무의사 현장직·주곡리 사전준비</small></a>
 </div>
 <h2 class="sec">전직 · 재취업 정보</h2><p class="sec-sub">최신 {_w.split('-')[1]}주차 공고 기준 · 주차별로 지난 공고도 볼 수 있습니다.</p>
 <div class="agrid three">
