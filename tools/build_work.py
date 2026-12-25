@@ -3,6 +3,7 @@ import os, html, re
 from paths import DOCS
 from shell import head, FOOT, M, SUBS, subnav
 from jobs import render, render_saved, load as jload, _ids, due as jdue
+from career_center import company_section, public_section, school_section, programs_section
 os.chdir(DOCS)
 E=html.escape
 def ul(s): return '<ul>'+''.join(f'<li>{E(x)}</li>' for x in s.split("|"))+'</ul>'
@@ -69,7 +70,7 @@ sme=[
 ("중소벤처기업진흥공단","https://www.kosmes.or.kr/","중소벤처기업진흥공단","정책자금·인력·수출 지원사업 안내|중소기업 경영 컨설팅 안내|창업·성장 단계별 지원 정보","중소기업의 성장 단계별 지원 이해|지원 대상·요건은 사업별 확인"),
 ("한국산업인력공단","https://www.hrdkorea.or.kr/","고용노동부 산하 공공기관","국가기술자격·직업훈련 정보|재직자·구직자 대상 훈련 안내|기술·직무 역량 개발 과정 탐색","재취업 전 자격·훈련 준비에 활용|과정별 대상·비용 지원 여부 확인"),
 ]
-body='<p class="lead">기업 경력 채용 공고와 재취업 정보 채널</p><h2>주차별 채용 공고</h2>'+render("기업")+'<h2>재취업 정보 채널 (정부·공공기관)</h2><p class="note">※ 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p>'
+body='<p class="lead">기업 경력 채용 공고와 재취업 정보 채널 — 56세 희망퇴직 후 핵심 3트랙 중 <b>① 산학협력교수 · ② 나무의사 · ③ 소방자격</b>을 보완하는 민간 기업 경력 채용 정보를 함께 모았습니다.</p><h2>주차별 채용 공고</h2>'+render("기업")+company_section()+'<h2>재취업 정보 채널 (정부·공공기관)</h2><p class="note">※ 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p>'
 body+=tbl(["기관명","주관처","주요 업무·제공정보","특징"],sme)
 body+='<h2>재취업 준비와 정보 활용 안내</h2><div class="card"><ul>'+''.join(f'<li>{x}</li>' for x in [
 "대기업과 다른 조직문화·역할 범위·보상 체계를 이해하고, 나의 경험이 중소기업에서 어떤 가치를 줄 수 있는지 정리해 두시기 바랍니다.",
@@ -78,8 +79,15 @@ body+='<h2>재취업 준비와 정보 활용 안내</h2><div class="card"><ul>'+
 "지원사업의 대상·연령·요건은 사업별로 다르므로 각 기관의 최신 공고를 반드시 확인하시기 바랍니다.",
 "본 게시물은 참고용 정리이며, 기관명·주소·제공 서비스는 변경될 수 있습니다. 실제 이용 전 공식 홈페이지에서 확인하시기 바랍니다."])+'</ul></div>'
 page("work-company","기업",body,"work-company")
-page("work-public","공공기관",'<p class="lead">공공기관 채용 공고</p><h2>주차별 채용 공고</h2>'+render("공공기관"),"work-public")
-page("work-school","학교",'<p class="lead">대학 산학교수 등 학교 채용 공고</p><h2>주차별 채용 공고</h2>'+render("학교"),"work-school")
+page("work-public","공공기관",'<p class="lead">공공기관 채용 공고 — 기관명을 클릭하시면 공식 홈페이지로 이동합니다.</p><h2>주차별 채용 공고</h2>'+render("공공기관")+public_section(),"work-public")
+SCHOOL_LEAD = '''<p class="lead">대학 산학교수 등 학교 채용 공고 — 56세 희망퇴직 후 3트랙 중 <b>① 산학협력교수</b>로 이어지는 공고를 매주 모아 보여 드립니다.</p>
+<div class="callout"><ul>
+<li><b>① 산학협력교수 트랙</b> — 2026년 45~49주차(5주) 학교 공고에서 산학교수는 <b>26건(약 39명)</b>. 학력은 학사 이상 13건·석사 이상 11건·박사 이상 2건, 경력은 ‘산업체 경력 10년 이상’이 17건, 연령은 64세 이하 14건·65세 이하 10건·59세 이하 2건이었습니다.</li>
+<li>주요 업무는 사업 기획·운영(17건), 산학연계·산학협력(15건), 사업계획서·성과관리(11건), 취업 연계(3건), 강의(2건) 등입니다. 요건·근무지는 공고마다 다르니 원문을 확인하세요.</li>
+<li>경력컨설팅센터 전달 학교·산학협력 공고(2026년 40·41·50·51·52주차 30건, 그중 산학교수 26건)도 이 페이지 아래 <a href="#career-center">경력컨설팅센터 전달 채용정보</a>에 함께 정리했습니다.</li>
+<li>트랙 설명·준비 방법은 <a href="work-future.html#track-prof">미래직업 · 인생 2막 — 트랙 ① 산학협력교수</a>, 나무의사는 <a href="work-tree.html">🌳 나무의사</a>, 소방자격은 <a href="work-fire.html">🚒 소방자격</a> 페이지로 이어집니다.</li>
+</ul></div>'''
+page("work-school","학교",SCHOOL_LEAD+'<h2>주차별 채용 공고</h2>'+render("학교")+school_section(),"work-school")
 page("work-saved","관심 공고",'<p class="lead">북마크(☆)한 채용 공고를 모아 D-day와 함께 확인합니다. 북마크는 이 브라우저에만 저장됩니다.</p>'+render_saved(),"work-saved")
 import json
 _D=jload();_idx={}
@@ -95,9 +103,19 @@ for old,new in (("work-professor","work-school"),("work-sme","work-company")):
     open(old+".html","w").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s.html"><a href="%s.html">이동</a>'%(new,new))
 
 # ---- work.html 개편
-desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-future":"8종 미래직업 팩트체크 분석 · 3트랙 로드맵 · 나무의사 IT 학·석·박사 최단 취득 경로(합격률·응시자격·일정) · 현장직·주곡리 사전준비 · 56세 AI×나무의사 마스터플랜","work-fire":"소방안전관리자 1급·소방설비기사(전기/기계) — 나무의사 비교·퇴직 전 ‘취업 보험’ 트랙·56세 병행 로드맵","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
+desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-future":"8종 미래직업 팩트체크 교차 분석 · 56세 핵심 3트랙(① 산학협력교수·② 나무의사·③ 소방자격) 로드맵 · 나무의사 상세는 🌳 나무의사 전용 페이지로","work-tree":"② 🌳 나무의사 전용 — 자격 비교·IT 학·석·박사 최단 취득 경로(2026.12→2029.9)·비용 최소화·4단계 20항목 사전준비 체크리스트·AI × 나무의사 5개년 마스터플랜","work-fire":"③ 🚒 소방자격 — 소방안전관리자 1급(단기 ‘취업 보험’)·소방설비기사(전기/기계) 비교 · 나무의사·산학협력교수와 병행 56세 로드맵","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"① 산학협력교수 — 대학 산학교수 등 학교 채용 공고와 5주 공고 요건 분석","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
 cards=''.join(f'<a class="card" href="{k}.html"><h3>{n}</h3><p>{desc[k]}</p></a>' for k,n in SUBS)
-open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법</p>
+TRACKS3 = '''<div class="card" id="tracks3"><h2 style="margin-top:0">56세 희망퇴직 후 핵심 3트랙</h2>
+<p class="note">1975년생 · 2031년 만 56세 희망퇴직 이후 실제 관심 직종 세 가지입니다. 일 메뉴의 콘텐츠를 이 3트랙 기준으로 정리했습니다.</p>
+<div class="grid">
+<a class="card" href="work-school.html"><h3>① 산학협력교수</h3><p>대학 산학협력단·사업단의 산학교수 — 박사·연구 경력을 산학교육·산학 프로젝트로 잇는 대표 트랙. 2026년 45~49주차 5주 공고 산학교수 26건(약 39명).</p></a>
+<a class="card" href="work-tree.html"><h3>② 🌳 나무의사</h3><p>국가전문자격 + 주곡리 현장 실전 — 최단 취득 경로(2026.12→2029.9)·비용 최소화(131~139만 원)·4단계 20항목 체크리스트·5개년 마스터플랜.</p></a>
+<a class="card" href="work-fire.html"><h3>③ 🚒 소방자격</h3><p>소방안전관리자 1급(강습 80시간·약 49~53만 원·1~3개월, 합격률 약 36%)과 소방설비기사(전기/기계, Q-net 연 3회) — 단기 ‘취업 보험’.</p></a>
+</div>
+<p class="note" style="margin-bottom:0">세 트랙을 하나의 계획으로 묶은 로드맵은 <a href="work-future.html#tracks">🧭 미래직업 · 인생 2막 — 세 갈래 트랙</a>에 있습니다.</p></div>'''
+open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법 — 56세 희망퇴직 후 핵심 3트랙(<b>① 산학협력교수 · ② 나무의사 · ③ 소방자격</b>) 기준으로 정리했습니다.</p>
+{TRACKS3}
+{programs_section()}
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul><li>조직 내 나의 역할과 책임 재정립</li><li>희망퇴직을 앞둔 50대 재직자에게 요구되는 업무 태도</li><li>경험과 전문성을 후배에게 전수하는 방법</li><li>업무의 가치를 높이는 실천 아이디어</li><li>56세 희망퇴직 이후를 고려한 직무 역량 점검</li></ul></div>
 <h2>세부 카테고리</h2><div class="grid">{cards}</div><h2>Job 매칭</h2>
 <p class="lead">국내외 유수기업, (대)학교, 중앙정부/지자체, 서치펌 등 경력컨설팅센터가 보유한 광범위한 전직 네트워크를 통해 경력자산에 맞는 다양한 대안을 제시해 드립니다.</p>
@@ -107,12 +125,13 @@ open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">�
 <dt>산학협력</dt><dd>대학, 기술대학, 마이스터고 등</dd>
 <dt>고객사</dt><dd>중소/중견/대기업, 협력사 등</dd>
 <dt>온라인 잡 포털</dt><dd>고용24, 하이브레인넷 등</dd></dl></div>
-<h3>다양한 전직대안 제시</h3><div class="grid">
+<h3>다양한 전직대안 제시 — 핵심 3트랙 우선</h3><div class="grid">
+<a class="card" href="work-school.html"><h3>① 산학협력교수</h3><p>대학 산학협력단·사업단 산학교수 — 창업/취업지도, 산학연계 교육과정 기획·운영, 강의를 담당할 교수로 임용. 공고는 학교 채용에</p></a>
+<a class="card" href="work-tree.html"><h3>② 🌳 나무의사</h3><p>국가전문자격(산림보호법) — 최단 취득 경로·비용 최소화·4단계 20항목 사전준비 체크리스트·AI × 나무의사 5개년 마스터플랜</p></a>
+<a class="card" href="work-fire.html"><h3>③ 🚒 소방자격</h3><p>소방안전관리자 1급(단기 ‘취업 보험’)·소방설비기사(전기/기계) 비교 · 나무의사·산학협력교수와 병행 56세 로드맵</p></a>
 <a class="card" href="work-company.html"><h3>기업 / 기관</h3><p>보유경력, 전문성을 바탕으로 임원/간부급으로 경력입사</p></a>
-<a class="card" href="work-school.html"><h3>산학협력교수</h3><p>창업/취업지도, 강의를 담당할 교수, 교사로 임용</p></a>
+<a class="card" href="work-future.html"><h3>🧭 미래직업 · 인생 2막</h3><p>8종 팩트체크 교차 분석과 ① 산학협력교수·② 나무의사·③ 소방자격 세 갈래 트랙 로드맵·시너지</p></a>
 <div class="card" style="margin:0"><h3>창업</h3><p>자신의 관심분야에 따라 새로운 업종의 사업 시작</p></div>
-<a class="card" href="work-rural.html"><h3>영농</h3><p>농촌 등으로 이사하여 생업을 목적으로 농업 분야 종사</p></a>
-<a class="card" href="work-future.html"><h3>미래직업 · 인생 2막</h3><p>8종 팩트체크 교차 분석과 AI·안전·수목관리 3트랙 로드맵 · 나무의사 IT 학·석·박사 최단 취득 경로·현장직·주곡리 사전준비</p></a>
-<a class="card" href="work-fire.html"><h3>🚒 소방자격</h3><p>소방안전관리자 1급·소방설비기사(전기/기계) 비교 · 나무의사와 병행 56세 로드맵</p></a></div>
+<a class="card" href="work-rural.html"><h3>영농</h3><p>농촌 등으로 이사하여 생업을 목적으로 농업 분야 종사</p></a></div>
 
 <div class="pager"><a href="index.html">← 홈</a><a href="health.html">건강 →</a></div>'''+FOOT)

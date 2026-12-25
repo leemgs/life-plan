@@ -15,7 +15,7 @@ M=[
  ["나에게 여가란 무엇인가","나의 성향과 취향에 맞는 여가 탐색","혼자서도 함께도 즐기는 여가 활동","여가와 학습·봉사·사회참여의 연결","퇴직 전 시작할 여가 실천 계획"]),
 ]
 ICON={"work":"💼","health":"🩺","finance":"💰","family":"👪","relationship":"🤝","leisure":"🌿"}
-SUBS=[("work-company","기업"),("work-public","공공기관"),("work-school","학교"),("work-saved","★ 관심공고"),("work-board","📋 지원현황"),("work-future","🧭 미래직업"),("work-fire","🚒 소방자격"),("work-rural","귀촌")]
+SUBS=[("work-company","기업"),("work-public","공공기관"),("work-school","학교"),("work-saved","★ 관심공고"),("work-board","📋 지원현황"),("work-future","🧭 미래직업"),("work-tree","🌳 나무의사"),("work-fire","🚒 소방자격"),("work-rural","귀촌")]
 def subnav(cur):
     return '<div class="sub">'+''.join(f'<a href="{k}.html"{" class=on" if k==cur else ""}>{n}</a>' for k,n in SUBS)+'</div>'
 def head(title,cur):
@@ -45,7 +45,7 @@ def _foot():
 <footer class="site-footer"><div class="wrap fgrid">
 <div><b>생애설계 자문 포털</b><p>56세 희망퇴직(2031년)을 준비하는 재직자를 위한 생애설계 · 전직 · 재취업 정보 공간입니다. 초대받은 분들을 위한 안내 자료이며 일반 공개용이 아닙니다.</p></div>
 <div><b>인생 6영역</b><div class="flinks">{area}</div></div>
-<div><b>바로가기</b><div class="flinks"><a href="program.html">프로그램 안내</a><a href="check.html">자가진단</a><a href="checklist.html">퇴직 전 체크리스트</a><a href="search.html">사이트 검색</a><a href="finance-calc.html">재무 계산기</a><a href="finance-pension.html">연금 수령 시기 비교</a><a href="finance-budget.html">월 지출 예산표</a><a href="health-tracker.html">건강 검진 기록기</a><a href="family-tools.html">가족 도구</a><a href="relationship-map.html">인간관계 지도</a><a href="leisure-test.html">여가 취향 테스트</a><a href="plan.html">나의 생애설계서</a><a href="backup.html">데이터 백업·복구</a><a href="work-future.html">미래직업 · 인생 2막</a><a href="work-fire.html">소방자격</a><a href="work-company.html">기업 채용</a><a href="work-public.html">공공기관 채용</a><a href="work-school.html">학교 채용</a></div></div>
+<div><b>바로가기</b><div class="flinks"><a href="program.html">프로그램 안내</a><a href="check.html">자가진단</a><a href="checklist.html">퇴직 전 체크리스트</a><a href="search.html">사이트 검색</a><a href="finance-calc.html">재무 계산기</a><a href="finance-pension.html">연금 수령 시기 비교</a><a href="finance-budget.html">월 지출 예산표</a><a href="health-tracker.html">건강 검진 기록기</a><a href="family-tools.html">가족 도구</a><a href="relationship-map.html">인간관계 지도</a><a href="leisure-test.html">여가 취향 테스트</a><a href="plan.html">나의 생애설계서</a><a href="backup.html">데이터 백업·복구</a><a href="work-future.html">미래직업 · 인생 2막</a><a href="work-tree.html">🌳 나무의사</a><a href="work-fire.html">소방자격</a><a href="work-company.html">기업 채용</a><a href="work-public.html">공공기관 채용</a><a href="work-school.html">학교 채용</a></div></div>
 </div><div class="wrap fine">본 포털의 정보는 참고용입니다. 공고·제도·연락처는 변경될 수 있으니 각 기관의 최신 공고와 공식 안내를 확인하시기 바랍니다.</div></footer>
 </body></html>
 """
