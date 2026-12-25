@@ -95,7 +95,7 @@ for old,new in (("work-professor","work-school"),("work-sme","work-company")):
     open(old+".html","w").write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s.html"><a href="%s.html">이동</a>'%(new,new))
 
 # ---- work.html 개편
-desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-future":"8종 미래직업 팩트체크 분석 · 3트랙 로드맵 · 나무의사 IT 학·석·박사 최단 취득 경로(합격률·응시자격·일정) · 현장직·주곡리 사전준비 · 56세 AI×나무의사 마스터플랜","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
+desc={"work-board":"관심→서류→면접→결과 단계로 지원 현황·메모 관리","work-saved":"북마크한 채용 공고를 마감 임박순으로 모아 보기","work-future":"8종 미래직업 팩트체크 분석 · 3트랙 로드맵 · 나무의사 IT 학·석·박사 최단 취득 경로(합격률·응시자격·일정) · 현장직·주곡리 사전준비 · 56세 AI×나무의사 마스터플랜","work-fire":"소방안전관리자 1급·소방설비기사(전기/기계) — 나무의사 비교·퇴직 전 ‘취업 보험’ 트랙·56세 병행 로드맵","work-rural":"귀농·귀촌·귀어 정책·교육 정보","work-school":"대학 산학교수 등 학교 채용 공고","work-company":"기업 경력 채용 공고·재취업 정보 채널","work-public":"공공기관 채용 공고"}
 cards=''.join(f'<a class="card" href="{k}.html"><h3>{n}</h3><p>{desc[k]}</p></a>' for k,n in SUBS)
 open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">조직 내 역할과 책임, 업무의 가치를 높이는 방법</p>
 <div class="card"><h2 style="margin-top:0">주요 컨텐츠</h2><ul><li>조직 내 나의 역할과 책임 재정립</li><li>희망퇴직을 앞둔 50대 재직자에게 요구되는 업무 태도</li><li>경험과 전문성을 후배에게 전수하는 방법</li><li>업무의 가치를 높이는 실천 아이디어</li><li>56세 희망퇴직 이후를 고려한 직무 역량 점검</li></ul></div>
@@ -112,6 +112,7 @@ open("work.html","w").write(head("일","work")+f'''<h1>일</h1><p class="lead">�
 <a class="card" href="work-school.html"><h3>산학협력교수</h3><p>창업/취업지도, 강의를 담당할 교수, 교사로 임용</p></a>
 <div class="card" style="margin:0"><h3>창업</h3><p>자신의 관심분야에 따라 새로운 업종의 사업 시작</p></div>
 <a class="card" href="work-rural.html"><h3>영농</h3><p>농촌 등으로 이사하여 생업을 목적으로 농업 분야 종사</p></a>
-<a class="card" href="work-future.html"><h3>미래직업 · 인생 2막</h3><p>8종 팩트체크 교차 분석과 AI·안전·수목관리 3트랙 로드맵 · 나무의사 IT 학·석·박사 최단 취득 경로·현장직·주곡리 사전준비</p></a></div>
+<a class="card" href="work-future.html"><h3>미래직업 · 인생 2막</h3><p>8종 팩트체크 교차 분석과 AI·안전·수목관리 3트랙 로드맵 · 나무의사 IT 학·석·박사 최단 취득 경로·현장직·주곡리 사전준비</p></a>
+<a class="card" href="work-fire.html"><h3>🚒 소방자격</h3><p>소방안전관리자 1급·소방설비기사(전기/기계) 비교 · 나무의사와 병행 56세 로드맵</p></a></div>
 
 <div class="pager"><a href="index.html">← 홈</a><a href="health.html">건강 →</a></div>'''+FOOT)
