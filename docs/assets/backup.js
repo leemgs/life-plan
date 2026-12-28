@@ -63,7 +63,7 @@
       .catch(function () { msg.className = "neg"; msg.textContent = "암호화에 실패했습니다."; });
   });
 
-  var prev = document.getElementById("bk-preview"), pending = null;
+  var prev = document.getElementById("bk-preview"), pending = null, selection = 0;
   function validate(txt) {
     if (txt.length > MAX_BYTES) throw new Error("파일이 너무 큽니다.");
     return validateObj(JSON.parse(txt));
@@ -89,28 +89,46 @@
       '<p><button type="button" id="bk-apply" class="btn primary">이 내용으로 복구하기</button></p>';
     document.getElementById("bk-apply").addEventListener("click", function () {
       if (!confirm("현재 저장된 같은 항목을 덮어씁니다. 복구할까요?")) return;
-      try { Object.keys(pending.items).forEach(function (k) { localStorage.setItem(k, pending.items[k]); }); } catch (err) { prev.innerHTML = '<p class="neg">저장 공간 오류로 복구하지 못했습니다.</p>'; return; }
+      var keys = Object.keys(pending.items), before = {}, written = [];
+      try {
+        keys.forEach(function (k) { before[k] = localStorage.getItem(k); });
+        keys.forEach(function (k) { localStorage.setItem(k, pending.items[k]); written.push(k); });
+      } catch (err) {
+        // Remove new values first to free space before restoring the original values.
+        var rolledBack = true;
+        written.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { rolledBack = false; } });
+        written.forEach(function (k) {
+          if (before[k] !== null) { try { localStorage.setItem(k, before[k]); } catch (e) { rolledBack = false; } }
+        });
+        pending = null;
+        prev.innerHTML = rolledBack
+          ? '<p class="neg">저장 공간 오류로 복구하지 못했습니다. 기존 내용을 유지했습니다.</p>'
+          : '<p class="neg">복구 중 오류가 발생했고 일부 항목을 되돌리지 못했습니다. 기존 데이터를 확인하세요.</p>';
+        show(); return;
+      }
       prev.innerHTML = '<p class="pos"><b>복구했습니다.</b> 각 메뉴에서 내용을 확인하세요.</p>'; pending = null; show();
     });
   }
   document.getElementById("bk-file").addEventListener("change", function (e) {
-    pending = null; prev.innerHTML = ""; var f = e.target.files && e.target.files[0]; if (!f) return;
+    var current = ++selection; pending = null; prev.innerHTML = ""; var f = e.target.files && e.target.files[0]; if (!f) return;
     if (f.size > MAX_BYTES) { prev.innerHTML = '<p class="neg">파일이 너무 큽니다.</p>'; return; }
     var r = new FileReader();
     r.onload = function () {
+      if (current !== selection) return;
       var txt = String(r.result), j; try { j = JSON.parse(txt); } catch (err) { prev.innerHTML = '<p class="neg">읽을 수 없는 파일입니다.</p>'; return; }
       if (j && j.app === "life-plan" && j.encrypted === true) {
         if (typeof j.salt !== "string" || typeof j.iv !== "string" || typeof j.data !== "string" || !(j.iterations >= 1000 && j.iterations <= 2000000)) { prev.innerHTML = '<p class="neg">암호화 파일 형식이 올바르지 않습니다.</p>'; return; }
         prev.innerHTML = '<p>🔒 암호화된 백업 파일입니다. 비밀번호를 입력하세요.</p><p><input type="password" id="bk-dpw" class="bkin" autocomplete="off" aria-label="복호화 비밀번호"> <button type="button" id="bk-dec" class="btn primary">열기</button></p><p id="bk-dmsg" class="neg" aria-live="polite"></p>';
         document.getElementById("bk-dec").addEventListener("click", function () {
-          var m = document.getElementById("bk-dmsg"); m.textContent = "";
-          decrypt(j, document.getElementById("bk-dpw").value).then(function (pt) { if (pt.length > MAX_BYTES) throw new Error("big"); showPreview(validate(pt)); })
-            .catch(function () { m.textContent = "비밀번호가 맞지 않거나 파일이 손상되었습니다."; });
+          var m = document.getElementById("bk-dmsg"), password = document.getElementById("bk-dpw").value; m.textContent = "";
+          Promise.resolve().then(function () { return decrypt(j, password); }).then(function (pt) { if (current !== selection) return; if (pt.length > MAX_BYTES) throw new Error("big"); showPreview(validate(pt)); })
+            .catch(function () { if (current === selection) m.textContent = "비밀번호가 맞지 않거나 파일이 손상되었습니다."; });
         });
         return;
       }
       try { showPreview(validateObj(j)); } catch (err) { prev.innerHTML = '<p class="neg">' + esc(err.message || "읽을 수 없는 파일입니다.") + "</p>"; }
     };
+    r.onerror = function () { if (current === selection) prev.innerHTML = '<p class="neg">읽을 수 없는 파일입니다.</p>'; };
     r.readAsText(f);
   });
   document.getElementById("bk-clear").addEventListener("click", function () {

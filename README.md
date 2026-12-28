@@ -154,6 +154,8 @@ python3 tools/build.py
 
 생성 스크립트는 Python 3 표준 라이브러리만 사용하며, 같은 입력이면 같은 결과를 만듭니다(현재 커밋된 `docs/`와 다시 생성한 결과가 일치). `main`에 `backup/**` 또는 `tools/**` 변경이 푸시되면 `build-docs.yml`이 같은 명령으로 `docs/`를 다시 만들어 자동 커밋합니다.
 
+백업·복구의 오프라인 회귀 테스트는 `node --test tests/backup.test.js` (Node.js 18 이상)로 실행합니다. 실제 브라우저 저장 데이터는 사용하지 않습니다.
+
 외부 링크 점검은 `linkcheck.yml`이 매주 월요일 실행하며, 로컬에서는 `python3 tools/check_links.py --timeout 20 --workers 8`(옵션: `--timeout`, `--workers`, `--retries`)로 실행합니다. 이 명령은 실제로 외부 사이트에 접속합니다.
 
 | 바꾸고 싶은 것 | 수정할 파일 |
