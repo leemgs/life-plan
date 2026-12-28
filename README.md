@@ -82,10 +82,13 @@
 │   ├── build_home.py · build_work.py · build_future.py · build_tree.py · build_fire.py · build_areas.py · build_program.py · build_checklist.py · build_fcalc.py · build_plan.py · build_backup.py · build_pension.py · build_budget.py · build_health.py · build_family.py · build_network.py · build_leisure.py · build_search.py · build_pwa.py · check_links.py(링크 점검)
 │   ├── parse.py · jobs.py  #   backup/*.txt 파싱 · 채용 공고 카드 렌더링
 │   ├── career_center.py · career_center_data.py  # 경력컨설팅센터 전달 채용정보(40·41·50·51·52주차 278건)·지원 프로그램(9건) 렌더링·데이터
+│   ├── checklist_data.py · health_data.py  # 체크리스트·건강 검진 항목 데이터 (여러 build_*.py가 공유)
+│   ├── paths.py            #   저장소 경로 상수
 │   └── make_icon.py · render_icon.js   # 아이콘 SVG/PNG 생성
 └── docs/                   # GitHub Pages 게시 폴더
     ├── *.html              # 각 메뉴 페이지
     ├── style.css           # 공통 스타일 (라이트/다크, 반응형, 인쇄)
+    ├── manifest.webmanifest · sw.js   # PWA (build_pwa.py가 생성)
     ├── config/
     │   └── access.json     # 접속 코드의 SHA-256 해시 (평문 없음)
     └── assets/
@@ -99,13 +102,18 @@
         ├── fcalc.js        # 재무 계산기 (입력값은 localStorage에만 저장)
         ├── checklist.js    # 퇴직 전 체크리스트 (체크 상태는 localStorage에만 저장)
         ├── treeprep.js     # 나무의사 현장직·주곡리 사전준비 체크리스트(work-tree.html #treeprep, 체크 상태는 localStorage에만 저장)
+        ├── dashboard.js    # 홈 첫 방문 온보딩 · "나의 현황" 대시보드
+        ├── board.js        # 지원 현황 보드 (관심 → 서류 → 면접 → 결과)
+        ├── budget.js · pension.js   # 지출 예산표 · 국민연금 수령 시기 비교
+        ├── health.js · family.js · network.js · leisure.js   # 검진 기록기 · 가족 도구 · 인간관계 지도 · 여가 취향 테스트
+        ├── backup.js       # 내 데이터 백업·복구 (선택 시 브라우저 안 암호화)
         ├── icon.svg        # 대표 아이콘 (원본)
         └── icon-{32,180,512}.png
 ```
 
 ## 주요 기능
 
-- **접속 코드 게이트**: 모든 페이지에서 `assets/site.js`가 코드를 입력받아 브라우저에서 SHA-256으로 해시한 뒤 `config/access.json`의 `digests`와 비교합니다. 일치하면 `sessionStorage`에 허용 상태를 기록합니다(탭을 닫으면 해제).
+- **접속 코드 게이트**: 모든 페이지에서 `assets/site.js`가 코드를 입력받아 브라우저에서 SHA-256으로 해시한 뒤 `config/access.json`의 `digests`와 비교합니다. 일치하면 그 digest를 `localStorage`의 공통 키 `leemgs_pages_access_v1`에 기록합니다(막힌 환경은 `sessionStorage`로 폴백). leemgs.github.io의 다른 프로젝트 사이트와 같은 origin이라 한 번 입력하면 브라우저를 다시 열거나 다른 프로젝트로 옮겨도 다시 입력하지 않으며, `access.json`에서 해당 digest가 빠지면(코드 교체·폐기) 허용이 자동으로 무효화됩니다.
 - **채용 공고**: 주차별 탭, 키워드 검색, **상세 필터**(지역 · 직급 · 내 나이 · 마감 임박), 마감된 공고 자동 표시 · 숨기기, **D-day 배지**(D-3 이내 강조), **마감 임박순 정렬**, **관심 공고 북마크**(☆, 브라우저 localStorage에만 저장), **새 주차 NEW 배지**, **마감일 `.ics` 내려받기**(공고별 📅 · 관심 공고 일괄, 3일 전·하루 전 알림).
 - **자가진단**: 영역별 5문항(1~5점) 합산, **6영역 레이더 차트**(양호 기준선 · 이전 기록 겹쳐 비교), 영역별 목표 · 실천 계획 작성, 인쇄/PDF 저장. 입력값은 서버로 전송되지 않습니다.
 - **오프라인 · 설치(PWA)**: `manifest.webmanifest` + `sw.js`(빌드 시 자동 생성). 방문 후에는 인터넷이 없어도 열리고, 홈 화면에 설치할 수 있습니다(https 필요). 온라인에서는 항상 최신 내용을 받습니다.
@@ -143,6 +151,10 @@ printf %s '새로운코드' | sha256sum
 ```bash
 python3 tools/build.py
 ```
+
+생성 스크립트는 Python 3 표준 라이브러리만 사용하며, 같은 입력이면 같은 결과를 만듭니다(현재 커밋된 `docs/`와 다시 생성한 결과가 일치). `main`에 `backup/**` 또는 `tools/**` 변경이 푸시되면 `build-docs.yml`이 같은 명령으로 `docs/`를 다시 만들어 자동 커밋합니다.
+
+외부 링크 점검은 `linkcheck.yml`이 매주 월요일 실행하며, 로컬에서는 `python3 tools/check_links.py --timeout 20 --workers 8`(옵션: `--timeout`, `--workers`, `--retries`)로 실행합니다. 이 명령은 실제로 외부 사이트에 접속합니다.
 
 | 바꾸고 싶은 것 | 수정할 파일 |
 | --- | --- |
