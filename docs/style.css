@@ -639,3 +639,35 @@ footer .flinks a:hover,footer a:hover{color:var(--accent)}
 :root[data-hc="1"] .flow-step{border-width:2px;box-shadow:none}
 :root[data-hc="1"] .flow-goal{border-width:2px;box-shadow:none}
 @media print{.flowfig{box-shadow:none;background:var(--card)}.flow-step{break-inside:avoid}}
+
+/* 소방자격 두 갈래 흐름도 (work-fire.html · #fire-flow) */
+.flowfig-fire{--fl-fire:#b3401d;--fl-fire-deep:#7a240b;--fl-fire-bg:#fdf1e6;--fl-fire-line:#e6b089;--fl-fire-ink:#fff}
+.flow-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;align-items:start}
+.flow-track{min-width:0}
+.flow-track-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 14px;padding:0;line-height:1.45}
+.flow-tag{flex:none;display:inline-flex;align-items:center;padding:1px 10px 2px;border-radius:999px;background:var(--fl-fire);color:var(--fl-fire-ink);font-size:.78rem;font-weight:800;letter-spacing:.02em}
+.flow-track-h b{font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.flow-track-sub{display:block;width:100%;font-size:.85rem;line-height:1.5;color:var(--sub)}
+.flowfig-fire .flow{max-width:none}
+.flowfig-fire .flow-goal{background:radial-gradient(130% 100% at 50% 0%,color-mix(in srgb,var(--fl-fire) 15%,var(--fl-fire-bg)) 0%,var(--fl-fire-bg) 72%);border-color:var(--fl-fire-line);box-shadow:0 8px 22px color-mix(in srgb,var(--fl-fire) 18%,transparent)}
+.flowfig-fire .flow-goal .flow-txt b{color:var(--fl-fire-deep)}
+.flowfig-fire .flow-medal{color:var(--fl-fire)}
+.flowfig-fire .flow-goal .flow-desc{font-size:.86rem}
+@media (prefers-color-scheme:dark){
+  .flowfig-fire{--fl-fire:#f0a26b;--fl-fire-deep:#ffd9bd;--fl-fire-bg:#2a1a10;--fl-fire-line:#6e4224;--fl-fire-ink:#1e1209}
+  .flowfig-fire .flow-goal{box-shadow:0 8px 22px rgba(0,0,0,.35)}
+}
+@media (min-width:861px){
+  .flowfig-fire .flow-step:not(.flow-goal){min-height:101px}
+}
+@media (max-width:860px){
+  .flow-tracks{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:560px){
+  .flow-track-h{margin-bottom:12px}
+  .flow-track-h b{font-size:.98rem}
+  .flow-track-sub{font-size:.82rem}
+  .flowfig-fire .flow-goal .flow-desc{font-size:.82rem}
+}
+:root[data-hc="1"] .flowfig-fire{--fl-fire:var(--ink);--fl-fire-deep:var(--ink);--fl-fire-bg:var(--card);--fl-fire-line:var(--line);--fl-fire-ink:var(--card)}
+@media print{.flow-track{break-inside:avoid}}

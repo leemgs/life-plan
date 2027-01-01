@@ -56,6 +56,62 @@ summary_cards = '''<div class="grid">
 <p>관련 학위 또는 기사 응시요건. Q-net 연 3회 정기시험. 2025년 필기 합격률 전기 50.1%·기계 47.6%, 실기 전기 25.9%·기계 36.4%. 독학·인강 10~40만 원대 + 응시료 약 4.2만 원.</p></div>
 </div>'''
 
+# ---------------------------------------------------------------- 1b. 취득 순서 한눈에 — 두 갈래 흐름도
+# '소방안전관리자 1급'과 '소방설비기사(전기/기계)'는 서로 다른 두 갈래이므로, 하나로 합치지 않고
+# 두 트랙을 나란히 놓은 흐름도로 그립니다. 문구·수치는 이 페이지의 기존 설명만 사용합니다.
+_flow_arrow = ('<svg class="flow-arrow" viewBox="0 0 16 26" width="16" height="26" aria-hidden="true" focusable="false">'
+               '<path d="M8 3v16"/><path d="M3 15l5 5.5 5-5.5"/></svg>')
+
+
+def flow_li(i, title, desc=""):
+    d = f'<span class="flow-desc">{desc}</span>' if desc else ''
+    return (f'<li class="flow-step"><span class="flow-num" aria-hidden="true">{i}</span>'
+            f'<span class="flow-txt"><b>{title}</b>{d}</span>{_flow_arrow}</li>')
+
+
+def flow_goal(title, desc=""):
+    d = f'<span class="flow-desc">{desc}</span>' if desc else ''
+    return ('<li class="flow-step flow-goal"><span class="flow-medal" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
+            '<path class="ribbon" d="M18.8 28 15.5 42 24 37.4 32.5 42 29.2 28"/>'
+            '<circle class="ring" cx="24" cy="19" r="10"/><circle class="dot" cx="24" cy="19" r="3.1"/>'
+            f'</svg></span><span class="flow-txt"><b>{title}</b>{d}</span></li>')
+
+
+def flow_track(tid, tag, name, when, steps, goal_title, goal_desc):
+    return (f'<section class="flow-track" aria-labelledby="{tid}">'
+            f'<p class="flow-track-h" id="{tid}"><span class="flow-tag">{tag}</span><b>{name}</b><span class="flow-track-sub">{when}</span></p>'
+            '<ol class="flow">'
+            + ''.join(flow_li(i, t, d) for i, (t, d) in enumerate(steps, 1))
+            + flow_goal(goal_title, goal_desc) + '</ol></section>')
+
+
+fire_flow = (
+    '<h2 id="fire-flow">소방자격 두 갈래 — 취득 순서 한눈에</h2>'
+    '<p class="lead">소방자격은 서로 다른 두 갈래입니다. 퇴직 6~12개월 전에는 학력·경력 무관으로 단기 취득이 가능한 <b>소방안전관리자 1급</b>을 ‘취업 보험’으로 먼저 준비하고, <b>소방설비기사(전기·기계)</b>는 Q-net 자가진단 후 필요할 때 추가하는 확장 트랙입니다. 세부 수치는 바로 아래 <a href="#track1">갈래 1</a>·<a href="#track2">갈래 2</a>에서 이어집니다.</p>'
+    '<figure class="flowfig flowfig-fire" aria-label="소방안전관리자 1급과 소방설비기사(전기·기계) 두 갈래 취득 순서 흐름도">'
+    '<div class="flow-tracks">'
+    + flow_track(
+        "fire-track1", "갈래 1", "소방안전관리자 1급", "퇴직 전 단기 ‘취업 보험’ · 퇴직 6~12개월 전(2030년경), 1~3개월",
+        [
+            ("강습교육 신청", "학력·경력 무관 — 진입 문턱 없음"),
+            ("10일(80시간) 강습교육 수료", "한국소방안전원 강습 480,000원 — 수료가 응시 조건"),
+            ("시험 응시", "매월 15개 시·도지부 · 객관식 50문항(60분) · 매 과목 40점·평균 70점 이상 · 응시 12,000원"),
+        ],
+        "소방안전관리자 1급 취득", "전국 합격률 약 36% · 강습+응시 약 49~53만 원",
+    )
+    + flow_track(
+        "fire-track2", "갈래 2", "소방설비기사 (전기 / 기계)", "시설·점검·감리 확장 트랙 · 선택 확장, 필요 시 2031년 Q-net 자가진단 후 추가",
+        [
+            ("응시자격 확인 (Q-net 자가진단)", "관련 학위 또는 기사 응시요건"),
+            ("필기시험 — 객관식", "2025 합격률 전기 50.1% · 기계 47.6%"),
+            ("실기시험 — 서술·계산형", "2025 합격률 전기 25.9% · 기계 36.4%"),
+        ],
+        "소방설비기사(전기 / 기계) 취득", "Q-net 연 3회 정기시험 · 독학·인강 10~40만 원대 + 응시료 약 4.2만 원",
+    )
+    + '</div></figure>'
+    '<p class="note flow-note">※ 두 갈래는 응시기관이 다른 별개 자격입니다(한국소방안전원 · Q-net). 소방안전관리자로 선임되면 2년마다 실무교육 55,000원이 듭니다.</p>'
+)
+
 # ---------------------------------------------------------------- 2. 트랙 1 · 소방안전관리자 1급
 track1_card = '''<div class="card">''' + dl([
     ("한 줄 정의", "건축물·시설의 소방시설 유지·점검과 안전관리 업무를 담당하는 자격으로, 방재·시설·건설 현장에서 소방안전관리자로 선임됩니다. 퇴직 전 <b>단기 ‘취업 보험’</b> 트랙으로 봅니다."),
@@ -227,6 +283,7 @@ body = (head("일 · 소방자격", "work")
         + '<h1>일 · 소방자격</h1>' + subnav("work-fire")
         + '<p class="lead">56세 희망퇴직 후 핵심 3트랙 중 <b>③ 소방자격</b> 전용 페이지입니다. ① <a href="work-future.html#track-prof">산학협력교수</a>와 <a href="work-tree.html">② 🌳 나무의사</a>와 함께 준비할 <b>소방자격</b> 두 갈래 — 퇴직 전 단기 ‘취업 보험’ <b>소방안전관리자 1급</b>과 시설·점검·감리 확장 <b>소방설비기사(전기/기계)</b>를 정리했습니다.</p>'
         + intro + summary_cards
+        + fire_flow
         + track1 + track2 + compare + pros_cons + roadmap + links
         + '<p class="note">관련 페이지: <a href="work-tree.html">🌳 나무의사 전용 페이지</a> · <a href="work-tree.html#tree-shortest">나무의사 최단 취득 경로</a> · <a href="work-tree.html#prep">사전준비 체크리스트</a> · <a href="work-tree.html#masterplan">56세 AI × 나무의사 마스터플랜</a> · <a href="work-future.html#track-prof">① 산학협력교수</a></p>'
         + '<div class="pager"><a href="work-tree.html">← 🌳 나무의사</a><a href="work-rural.html">귀촌 →</a></div>'
