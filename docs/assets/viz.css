@@ -1,0 +1,41 @@
+/* life-plan 시각화 레이어 — 다이어그램·그래프·대시보드·출처 배지 (2027-01-01) */
+.viz{margin:1.2rem 0;padding:1.1rem 1.2rem;border:1px solid var(--line,#d7e0ea);border-radius:16px;background:var(--card,#fff);box-shadow:0 2px 10px rgba(20,50,90,.06)}
+.viz h2{margin:.1rem 0 .4rem;font-size:1.15rem}
+.viz .viz-sub{color:var(--muted,#5a6b7d);font-size:.9rem;margin:0 0 .8rem}
+.viz-src{margin-top:.8rem;padding-top:.6rem;border-top:1px dashed var(--line,#d7e0ea);font-size:.8rem;color:var(--muted,#5a6b7d)}
+.viz-src b{color:var(--ink,#16324f)}
+.viz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem}
+.viz-kpi{border:1px solid var(--line,#d7e0ea);border-radius:12px;padding:.8rem;text-align:center}
+.viz-kpi .n{font-size:1.5rem;font-weight:800;color:#1b4f8a;line-height:1.15}
+.viz-kpi .l{font-size:.82rem;color:var(--muted,#5a6b7d);margin-top:.25rem}
+/* 순서도 */
+.viz-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem}
+.viz-step{flex:1 1 120px;border:2px solid #1b4f8a;border-radius:12px;padding:.65rem .6rem;text-align:center;background:linear-gradient(180deg,#eef5fd,#fff)}
+.viz-step b{display:block;font-size:.95rem}
+.viz-step span{font-size:.78rem;color:var(--muted,#5a6b7d)}
+.viz-step.hot{border-color:#d97706;background:linear-gradient(180deg,#fff4e0,#fff)}
+.viz-arrow{align-self:center;font-size:1.2rem;color:#1b4f8a;font-weight:800}
+/* 가로 막대 */
+.viz-bars{display:grid;gap:.5rem}
+.viz-bar{display:grid;grid-template-columns:minmax(110px,34%) 1fr 64px;align-items:center;gap:.6rem;font-size:.88rem}
+.viz-track{height:16px;border-radius:8px;background:#e8eef5;overflow:hidden}
+.viz-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#1b4f8a,#2f8f6e)}
+.viz-fill.warn{background:linear-gradient(90deg,#d97706,#e11d48)}
+.viz-val{font-weight:700;text-align:right}
+/* 타임라인 */
+.viz-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;position:relative}
+.viz-tl .yr{border-top:4px solid #1b4f8a;padding:.55rem .5rem 0;font-size:.85rem}
+.viz-tl .yr b{display:block;color:#1b4f8a;font-size:1rem}
+.viz-tl .yr.hot{border-top-color:#d97706}.viz-tl .yr.hot b{color:#d97706}
+/* 도넛 */
+.viz-donutwrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.viz-donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none}
+.viz-donut i{width:92px;height:92px;border-radius:50%;background:var(--card,#fff);display:grid;place-items:center;font-style:normal;font-weight:800;text-align:center;font-size:.85rem;padding:.4rem}
+.viz-legend{font-size:.88rem;display:grid;gap:.3rem}
+.viz-legend s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.45rem;text-decoration:none;vertical-align:-1px}
+/* 동심원 */
+.viz-rings{position:relative;width:min(320px,86vw);aspect-ratio:1;margin:.4rem auto}
+.viz-rings div{position:absolute;border:2px solid #1b4f8a;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:.45rem;font-size:.8rem;font-weight:700;color:#1b4f8a;background:rgba(47,143,110,.06)}
+.viz-rings .r1{inset:0}.viz-rings .r2{inset:17%}.viz-rings .r3{inset:34%;background:#eef5fd}
+@media (prefers-color-scheme:dark){.viz,.viz-kpi{background:#14202e}.viz-step{background:linear-gradient(180deg,#16283c,#14202e)}.viz-track{background:#243447}.viz-donut i{background:#14202e}}
+@media print{.viz{box-shadow:none;break-inside:avoid}}
