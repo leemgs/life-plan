@@ -4,14 +4,14 @@
 "use strict";
 var page=(location.pathname.split("/").pop()||"index.html").replace(".html","");
 function el(html){var d=document.createElement("section");d.className="viz";d.innerHTML=html;return d;}
-function src(t){return '<p class="viz-src"><b>출처·근거</b> · '+t+' 신청·결정 전 각 기관 최신 공고를 확인하세요.</p>';}
+function src(t){return '<p class="viz-src"><b>출처·근거</b> · '+t+'</p>';}
 function flow(steps){return '<div class="viz-flow">'+steps.map(function(s,i){
   return (i?'<div class="viz-arrow" aria-hidden="true">→</div>':'')+
   '<div class="viz-step'+(s[2]?' hot':'')+'"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join("")+"</div>";}
 function bars(rows,max){max=max||Math.max.apply(null,rows.map(function(r){return r[1];}));
   return '<div class="viz-bars">'+rows.map(function(r){
   return '<div class="viz-bar"><span>'+r[0]+'</span><div class="viz-track"><div class="viz-fill'+(r[3]?' warn':'')+
-  '" style="width:'+Math.max(2,r[1]/max*100)+'%"></div></div><span class="viz-val">'+r[2]+'</span></div>';}).join("")+"</div>";}
+  '" style="width:'+Math.min(100,Math.max(0,max?r[1]/max*100:0))+'%"></div></div><span class="viz-val">'+r[2]+'</span></div>';}).join("")+"</div>";}
 function tl(years){return '<div class="viz-tl">'+years.map(function(y){
   return '<div class="yr'+(y[2]?' hot':'')+'"><b>'+y[0]+'</b>'+y[1]+'</div>';}).join("")+"</div>";}
 function kpis(items){return '<div class="viz-grid">'+items.map(function(k){
@@ -21,21 +21,21 @@ var D={
 "index":function(){return "<h2>🧭 한눈에 보기 — 56세 희망퇴직 5개년 대시보드</h2>"+
  '<p class="viz-sub">1975년생 · 2031년 만 56세 희망퇴직 · 준비 2027~2031</p>'+
  kpis([["3트랙","① 산학협력교수 ② 나무의사 ③ 소방자격"],["6영역","일·건강·재무·가족·관계·여가"],["9년","56세 퇴직→국민연금 65세 공백"],["36개월","건강보험 임의계속가입 최대"]])+
- "<h3>핵심 3트랙 순서도</h3>"+flow([["① 산학협력교수","실적표→공고→임용"],["② 나무의사","41학점→산업기사→150h→2029 합격"],["③ 소방자격","퇴직 6~12개월 전 1급 강습",1],["2031 희망퇴직","현장직 착수",1]])+
+ "<h3>핵심 3트랙 (병행 준비)</h3>"+kpis([["① 산학협력교수","실적표→공고→임용"],["② 나무의사","41학점→산업기사→150h→2029 합격"],["③ 소방자격","퇴직 6~12개월 전 1급 강습",1],["2031 희망퇴직","실행 시점은 개인 계획에 따름"]])+
  "<h3>연차 타임라인</h3>"+tl([["2027","기초 점검·연금 조회·학점은행"],["2028","양성교육 150h·IRP 점검"],["2029","나무의사 합격 목표"],["2030","희망퇴직 조건·소방 강습"],["2031","퇴직 실행·IRP·건강보험",1]])+
  src("홈 본문 5개년 로드맵 표, 국민연금 수급연령(1975년생 정상 65세·조기 60세), 국민건강보험공단 임의계속가입 안내 기준.");},
 "work-tree":function(){return "<h2>🌳 한눈에 보기 — 나무의사 경로·합격률·비용</h2>"+
  flow([["학점은행제","관련 전공 41학점"],["식물보호산업기사","2027년 3회"],["양성교육","150시간·2028 주말반"],["1차·2차 시험","2029년"],["최종 합격","2029.9 목표",1]])+
- "<h3>합격률 비교 (%)</h3>"+bars([["나무의사 1차 (2026 제12회)",22.01,"22.01%",1],["나무의사 2차 (2026 제12회)",23.02,"23.02%",1],
+ "<h3>합격률 비교 (%)</h3><p class=\"viz-sub\">나무의사 단계별 응시자 기준과 산업기사 과거 필기 통계는 서로 다른 모수·기간입니다. 개인 최종 합격 확률은 아닙니다.</p>"+bars([["나무의사 1차 (2026 제12회)",22.01,"22.01%",1],["나무의사 2차 (2026 제12회)",23.02,"23.02%",1],
  ["식물보호산업기사 필기 (Q-Net 2021~25)",53.5,"53.5%"],["산림산업기사 필기",38.2,"38.2%"],["조경산업기사 필기",19.3,"19.3%"]],100)+
- "<h3>비용 구간 (만 원)</h3>"+bars([["최소화 전략",139,"약 131~139"],["일반 경로 상한",530,"260~530"]])+
- src("산림보호법 시행령 별표 1, 수목진료전문가 공개 통계(2026 제12회 1차 562/2,553·2차 163/708), Q-Net 종목별 검정현황 2021~2025, 본문 비용표.");},
+ "<h3>비용 구간 (만 원, 계획 추정)</h3>"+ranges([["최소화 전략",131,139],["일반 경로",260,530]],530)+
+ src('산림보호법 시행령 별표 1(<a href="https://www.law.go.kr/">국가법령정보센터</a>), <a href="https://namudr.kifds.or.kr/">수목진료전문가</a> 공개 통계(2026 제12회 1차 562/2,553·2차 163/708), <a href="https://www.q-net.or.kr/">Q-Net</a> 종목별 검정현황 2021~2025, 본문 비용표.');},
 "work-fire":function(){return "<h2>🚒 한눈에 보기 — 소방자격 2갈래</h2>"+
- flow([["소방안전관리자 1급","강습 10일·80시간"],["시험","퇴직 6~12개월 전"],["선임·실무교육","2년마다 55,000원"],["소방설비기사(선택)","전기/기계 확장",1]])+
- kpis([["약 36%","1급 합격률(본문 기준)"],["49~53만 원","강습·시험 비용"],["연 3회","소방설비기사 Q-Net"],["무관","학력·경력 요건(1급)"]])+
- src("본문 소방자격 비교표·공식 링크(한국소방안전원·Q-Net) 기준. 일정·비용은 매년 변동.");},
+ paths([["소방안전관리자 1급","강습 → 시험 → 선임·실무교육","work-fire.html"],["소방설비기사","응시자격 확인 → 필기·실기","work-fire.html"]])+
+ kpis([["약 36%","1급 합격률(본문 기준)"],["49~53만 원","강습·시험 비용"],["연 3회","소방설비기사 Q-Net"],["요건 확인","1급 응시·강습 유형별 기준"]])+
+ src('본문 소방자격 비교표 및 <a href="https://www.kfsi.or.kr/">한국소방안전원</a>·<a href="https://www.q-net.or.kr/">Q-Net</a>. 일정·비용은 매년 변동.');},
 "work-future":function(){return "<h2>🧭 한눈에 보기 — 인생 2막 3트랙 시너지</h2>"+
- flow([["① 산학협력교수","지식·네트워크"],["② 나무의사","현장·법정자격"],["③ 소방자격","안전·점검 보험"],["공통 보호요인","비정형 현장·물리적 숙련·책임 판단",1]])+
+ paths([["① 산학협력교수","지식·네트워크","work-school.html"],["② 나무의사","현장·법정자격","work-tree.html"],["③ 소방자격","안전·점검 책임","work-fire.html"]])+
  src("본문 8종 팩트체크 교차 분석과 3트랙 로드맵 기준. 직종 전망은 참고용이며 보장 아님.");},
 "finance":function(){return "<h2>💰 한눈에 보기 — 재무 3대 관문</h2>"+
  flow([["국민연금 공백","56→65세 9년"],["희망퇴직금","직접 수령 vs IRP 이전"],["건강보험","피부양자→지역/임의계속"],["현금흐름표","퇴직 후 12개월",1]])+
@@ -57,49 +57,70 @@ var D={
  flow([["취향 테스트","10문항"],["활동 추천","성향 프로필"],["지역 검색","관심 활동 저장"],["학습·봉사 연결","사회참여",1]])+
  src("본문 여가 취향 테스트 기준.");},
 "checklist":function(){return "<h2>✅ 한눈에 보기 — 5개년 체크리스트 4단계</h2>"+
- flow([["기초 점검","2027"],["자격·교육","2028"],["현금흐름·수령","2029"],["퇴직 실행","2030~2031",1]])+
- kpis([["34항목","체크리스트 전체"],["4단계","시기별 구분"],["6영역","영역 필터"]])+
- src("본문 체크리스트 데이터(4단계·34항목) 기준. 체크 상태는 브라우저에만 저장.");},
+ tl([["2027~2028","기초·준비"],["2029","중간 점검"],["2030","퇴직 준비"],["2031","퇴직 실행",1]])+
+ kpis([[String(document.querySelectorAll("input[type=checkbox][data-id]").length),"현재 체크리스트 항목"],["4단계","시기별 구분"],["6영역","영역 필터"]])+
+ src("현재 페이지 체크리스트 데이터 기준. 체크 상태는 브라우저에만 저장.");},
 "check":function(){return "<h2>🧪 한눈에 보기 — 자가진단 구조</h2>"+
  kpis([["30문항","6영역×5문항"],["1~5점","문항 척도"],["레이더 차트","이전 기록 비교"]])+
  src("본문 자가진단 설계 기준. 결과는 브라우저 localStorage에만 저장.");}
 };
-function generic(){return "<h2>📌 한눈에 보기</h2>"+flow([["읽기","핵심 표·카드 확인"],["비교","수치·요건 대조"],["실행","체크리스트·도구 연동",1]])+
- src("이 페이지 본문의 표·공식 링크 기준.");}
-
-/* 표 자동 막대그래프: % 수치가 3개 이상인 표 뒤에 상위 6개 막대 추가 */
-function autoCharts(){
-  var made=0;
-  document.querySelectorAll("table").forEach(function(t){
-    if(made>=3)return;
-    var rows=[];
-    t.querySelectorAll("tr").forEach(function(tr){
-      var cells=[].map.call(tr.querySelectorAll("th,td"),function(c){return c.textContent.trim();});
-      var pct=cells.join(" ").match(/(\d+(?:\.\d+)?)\s*%/);
-      if(pct&&cells[0])rows.push([cells[0].slice(0,28),parseFloat(pct[1]),pct[1]+"%"]);
-    });
-    if(rows.length>=3){made++;
-      var fig=el("<h3>📊 표 수치 막대그래프 (자동 생성)</h3>"+bars(rows.slice(0,6),100)+
-        src("바로 위 표의 % 수치를 그대로 시각화. 원수치·기준은 표와 본문 출처를 따름."));
-      t.parentNode.insertBefore(fig,t.nextSibling);}
-  });
+function paths(items){
+ return '<div class="viz-grid viz-paths">'+items.map(function(k){return '<a class="viz-kpi" href="'+k[2]+'"><b>'+k[0]+'</b><small>'+k[1]+'</small></a>';}).join("")+"</div>";
 }
-/* 출처 패널: 페이지 내 외부 링크 도메인 목록 */
+function ranges(rows,max){
+ return '<div class="viz-bars">'+rows.map(function(r){return '<div class="viz-bar"><span>'+r[0]+'</span><div class="viz-track"><div class="viz-fill" style="margin-left:'+r[1]/max*100+'%;width:'+(r[2]-r[1])/max*100+'%"></div></div><span class="viz-val">'+r[1]+'~'+r[2]+'</span></div>';}).join("")+"</div>";
+}
+function guide(title,steps,links,caption){
+ return function(){return "<h2>"+title+"</h2>"+flow(steps)+(links.length?'<h3>연결 도구</h3>'+paths(links):'')+src(caption);};
+}
+Object.assign(D,{
+ "work":function(){return "<h2>세 가지 퇴직 후 경로 (병행 준비)</h2>"+paths([["산학협력교수","학교·산학 채용","work-school.html"],["나무의사","자격·현장 준비","work-tree.html"],["소방자격","안전관리·시설 기술","work-fire.html"]])+"<h3>채용 관리</h3>"+paths([["기업","민간 경력 공고","work-company.html"],["공공기관","공공 경력 공고","work-public.html"],["지원 현황","개인 신청 기록","work-board.html"]])+src("이 페이지 3트랙·세부 카테고리(개인 계획).");},
+ "work-company":guide("기업 채용 검토 흐름",[["주차별 자료","과거 전달 공고"],["직무·경력 대조","필수요건 확인"],["원문 재확인","마감·근무조건"],["관심 등록","지원 현황 관리",1]],[["고용24","현재 채용 확인","https://www.work24.go.kr/"],["관심 공고","저장된 공고","work-saved.html"]],"본문 40·41·50·51·52주차 경력센터 전달 자료. 과거 자료 건수는 현재 모집 중인 공고 수가 아닙니다."),
+ "work-public":guide("공공기관·위촉직 검토 흐름",[["직무 구분","기관·사회적기업"],["임기·재직 요건","위촉/정규 구분"],["접수 원문","마감·자격"],["지원 기록","서류 준비",1]],[["지원 현황","진행 단계","work-board.html"]],"본문 경력컨설팅센터 전달 공고 및 기술닥터·멘토링 안내. 과거 공고는 참고용."),
+ "work-school":guide("학교·산학협력 채용 검토 흐름",[["임용 형태","전임·산학·비정년"],["전공·산업 경력","지원자격 확인"],["학위·실적","산정 기준 확인"],["원문·서류","현재 공고 재확인",1]],[["지원 현황","신청 및 진행 단계","work-board.html"]],"본문 과거 주차별 학교 채용 자료와 경력컨설팅센터 전달 공고. 채용 가능성이나 자격 충족은 학교 확인 필요."),
+ "work-rural":guide("귀촌·귀농 준비 단계",[["지역 정보","정부·지자체"],["교육","현장 이해"],["자원·비용","거주·생업 검토"],["실행 결정","지원 조건 확인",1]],[["그린대로","귀농귀촌 정보","https://www.greendaero.go.kr/"]],"본문 정부기관·교육기관의 정보 채널. 지원사업은 공고별로 확인."),
+ "work-saved":guide("관심 공고를 지원으로 연결",[["북마크 ☆","페이지 내 관심 표시"],["마감순 확인","이미 지난 공고 제외"],["현재 공고 확인","필수요건 검토"],["지원 현황","다음 단계 기록",1]],[["지원 현황","관심→서류→면접→결과","work-board.html"]],"이 페이지 북마크·필터 기능. 저장 데이터는 브라우저에만 보관."),
+ "work-board":guide("지원 현황 칸반 흐름",[["관심","지원 후보"],["서류","접수·기한"],["면접","일정·준비"],["결과","진행 종료 또는 후속",1]],[],"본문 지원 현황 단계. 실제 학교·기업의 접수 결과와는 별개인 개인 기록."),
+ "finance-budget":guide("생활비 산정 흐름",[["월 지출","항목별 입력"],["필수·선택","지출 비중 비교"],["확정 소득","충당 정도 확인"],["시뮬레이션","생활비 반영",1]],[["재무 계산기","기간별 자산 추정","finance-calc.html"]],"본문 예산표 입력값. 예시 수치는 개인의 실제 지출이 아님."),
+ "finance-calc":guide("은퇴 자산 시뮬레이션 입력 구조",[["기본 정보","나이·기간"],["자산·저축","현재·추가 자산"],["은퇴 후 소득","연금 등"],["가정","수익률·물가",1]],[["예산표","생활비 추정","finance-budget.html"],["연금 비교","수령 시기","finance-pension.html"]],"본문 계산기 입력·가정. 예측 결과는 확정 수익 또는 금융 자문이 아님."),
+ "health-tracker":guide("검진 기록과 예정일",[["검진·접종","마지막 날짜 입력"],["주기 설정","다음 예정일"],["상태 확인","필요시 .ics 저장"],["의료기관","실제 검진 일정 확인",1]],[],"본문 검진 기록기 및 BMI·운동량 점검. 의료 진단이 아닌 개인 기록."),
+ "family-tools":guide("가족 도구 두 갈래",[["대화 질문지","배우자와 의견 확인"],["돌봄 계획","부모 상황 점검"],["실천","공동 일정·역할",1]],[["가족","주제·참고 기관","family.html"]],"본문 배우자 대화 질문지와 부모님 돌봄 계획표. 개인 입력은 외부 전송하지 않음."),
+ "relationship-map":guide("관계 지도 사용 방법",[["사람 추가","이름·관계 입력"],["관계 지도","거리와 유형"],["목록 관리","유지·새 관계 점검"],["인쇄·활용","개인 기록",1]],[],"본문 관계 지도·목록 기능. 관계 거리·분류는 주관적 계획."),
+ "leisure-test":guide("여가 취향 탐색",[["10문항","취향 선택"],["프로필","활동성·함께하기·야외·배움·비용"],["추천","적합한 활동"],["지역 검색","실제 프로그램 찾기",1]],[],"본문 여가 테스트. 결과는 취향 참고용."),
+ "program":function(){return "<h2>대상별 프로그램 경로</h2>"+kpis([["재직자","정년·희망퇴직 준비과정 · 런치세션"],["퇴직 확정자","생애설계(임원·직원)"],["대안 탐색","재취업 · 창업 · 산학교수 · 사회적경제"]])+src("본문 대상별 프로그램 분류. 모집여부·일정은 프로그램 안내 확인.");},
+ "plan":function(){return "<h2>한 장 계획서에 연결되는 정보</h2>"+paths([["자가진단","6영역 점검","check.html"],["체크리스트","시기별 진행률","checklist.html"],["재무 계산기","자산 시뮬레이션","finance-calc.html"],["인생 6영역","목표와 실천 계획","index.html"]])+src("본문 A4 계획서 도구와 브라우저 저장 기능.");},
+ "backup":guide("데이터 백업·복구 절차",[["저장 항목 확인","브라우저 데이터"],["백업 파일","선택적 암호화"],["복구","파일·암호 확인"],["삭제","별도 확인 후 실행",1]],[],"본문 데이터 백업·복구 기능. 백업 파일의 보관 및 암호는 본인 책임; 삭제 전 백업 권장."),
+ "search":guide("사이트 검색 활용",[["키워드","검색 입력"],["분류","영역별 필터"],["결과","원문 페이지 이동"],["관련 자료","본문 출처 확인",1]],[],"본문 사이트 검색 기능과 검색 색인.")
+});
+/* Never chart untyped percentage strings: years, success rates and budget shares
+   may be on different denominators. Only explicit, labelled series above. */
 function sourcePanel(){
-  var hosts={};
-  document.querySelectorAll('a[href^="http"]').forEach(function(a){
-    try{hosts[new URL(a.href).hostname]=a.href;}catch(e){}});
-  var keys=Object.keys(hosts); if(!keys.length)return;
-  var main=document.querySelector("main"); if(!main)return;
-  main.appendChild(el("<h2>🔎 이 페이지 출처·근거 링크</h2><p class='viz-sub'>본문 수치는 아래 기관·공식 자료를 근거로 하며, 최신 공고가 우선합니다.</p>"+
-    '<div class="viz-grid">'+keys.slice(0,12).map(function(h){
-      return '<div class="viz-kpi"><div class="l"><a href="'+hosts[h]+'" target="_blank" rel="noopener">'+h+"</a></div></div>";}).join("")+"</div>"));
+ var main=document.querySelector("main"); if(!main)return;
+ var links=new Map();
+ main.querySelectorAll('a[href^="http"]').forEach(function(a){
+   if(a.closest(".viz"))return;
+   try{var u=new URL(a.href);if(u.protocol==="https:"||u.protocol==="http:"){
+     if(!links.has(u.href))links.set(u.href,a.textContent.trim()||u.hostname);
+   }}catch(e){}
+ });
+ if(!links.size)return;
+ var panel=document.createElement("section");panel.className="viz viz-sources";
+ var details=document.createElement("details"), title=document.createElement("summary");
+ title.textContent="본문 외부 참고 링크 ("+links.size+"건)";
+ details.append(title);
+ var note=document.createElement("p");note.className="viz-sub";note.textContent="본문에 이미 있는 외부 링크 모음입니다. 각 링크가 모든 수치의 근거라는 의미는 아니며, 개별 표의 출처 표시와 최신 공고가 우선합니다.";details.append(note);
+ var ul=document.createElement("ul");ul.className="viz-linklist";
+ links.forEach(function(label,href){var li=document.createElement("li"),a=document.createElement("a");a.href=href;a.textContent=label+" · "+new URL(href).hostname;a.target="_blank";a.rel="noopener";li.append(a);ul.append(li);});details.append(ul);panel.append(details);
+ main.appendChild(panel);
 }
 document.addEventListener("DOMContentLoaded",function(){
-  var main=document.querySelector("main"); if(!main)return;
-  var dash=el((D[page]||generic)());
-  var h1=main.querySelector("h1");
-  if(h1&&h1.nextSibling)main.insertBefore(dash,h1.nextSibling);else main.prepend(dash);
-  autoCharts(); sourcePanel();
+ var main=document.querySelector("main");if(!main||!D[page])return;
+ var dash=el(D[page]());dash.setAttribute("aria-label","페이지 한눈에 보기");
+ var h1=main.querySelector("h1"),lead=h1&&h1.nextElementSibling;
+ var hero=h1&&h1.closest(".hero");
+ if(hero)hero.after(dash);
+ else if(lead&&lead.classList.contains("lead"))lead.after(dash);
+ else if(h1)h1.after(dash);else main.prepend(dash);
+ sourcePanel();
 });
 })();
