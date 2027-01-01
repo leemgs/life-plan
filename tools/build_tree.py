@@ -58,6 +58,40 @@ summary_cards = '''<div class="grid">
 <p>2026.12 학습자등록 → 2027 식물보호산업기사 → 2028 양성교육 150시간 → <b>2029.9 최종 합격</b>(약 2년 9개월). 비용 260~530만 원, <a href="#tree-cheap">최소화 시 약 131~139만 원</a>.</p></div>
 </div>'''
 
+# ---------------------------------------------------------------- 0b. 취득 경로 한눈에 — 흐름도
+# '비전공자가 나무의사가 되는 추천 경로' 6단계를 휴대폰 캡처 대신 사이트 CSS·인라인 SVG로
+# 다시 그립니다. 문구는 참고 화면 그대로, 세부 수치는 이 페이지의 기존 설명만 짧게 덧붙입니다.
+_flow_arrow = ('<svg class="flow-arrow" viewBox="0 0 16 26" width="16" height="26" aria-hidden="true" focusable="false">'
+               '<path d="M8 3v16"/><path d="M3 15l5 5.5 5-5.5"/></svg>')
+flow_steps = [
+    ("일반인·IT 분야 직장인", "수목 관련 자격증 및 경력 없음"),
+    ("식물보호기사 또는 산업기사 취득", "해당 기사·산업기사 응시자격 별도 충족 필요"),
+    ("나무의사 양성교육 150시간 이상 이수", ""),
+    ("나무의사 1차 필기시험", ""),
+    ("나무의사 2차 시험", ""),
+]
+
+
+def flow_li(i, title, desc=""):
+    d = f'<span class="flow-desc">{desc}</span>' if desc else ''
+    return (f'<li class="flow-step"><span class="flow-num" aria-hidden="true">{i}</span>'
+            f'<span class="flow-txt"><b>{title}</b>{d}</span>{_flow_arrow}</li>')
+
+
+tree_flow = (
+    '<h2 id="tree-flow">비전공자가 나무의사가 되는 추천 경로</h2>'
+    '<p class="lead">수목 관련 자격증도 경력도 없는 <b>일반인·IT 분야 직장인</b>이 나무의사 국가전문자격을 취득하는 6단계를 순서대로 정리했습니다. 세부 응시자격·일정·비용은 바로 아래 <a href="#track-tree">자격과 현장직</a>·<a href="#tree-shortest">최단 취득 경로</a>에서 이어집니다.</p>'
+    '<figure class="flowfig" aria-label="비전공자가 나무의사가 되는 추천 경로 6단계 흐름도">'
+    '<ol class="flow">'
+    + ''.join(flow_li(i, t, d) for i, (t, d) in enumerate(flow_steps, 1))
+    + '<li class="flow-step flow-goal"><span class="flow-medal" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">'
+      '<path class="ribbon" d="M18.8 28 15.5 42 24 37.4 32.5 42 29.2 28"/>'
+      '<circle class="ring" cx="24" cy="19" r="10"/><circle class="dot" cx="24" cy="19" r="3.1"/>'
+      '</svg></span><span class="flow-txt"><b>나무의사 국가전문자격증 취득</b></span></li>'
+    '</ol></figure>'
+    '<p class="note flow-note">※ 식물보호기사와 산업기사는 나무의사 응시자격 효력이 같고(산림보호법 시행령 별표 1 제4호 가목, 실무경력 0년), 비전공자는 학점은행제 관련 전공 41학점(또는 타전공 전문학사 36학점)으로 응시자격을 별도로 갖춰야 합니다. 양성교육은 필수 130시간을 포함한 150시간 이상·과목별 출석 80% 이상이어야 합니다. 이 페이지 기준 최단 경로는 <a href="#tree-shortest">식물보호산업기사 → 양성교육 150시간 → 1차·2차</a>입니다.</p>'
+)
+
 track_tree_table = tw(["구분", "나무의사", "수목치료기술자"], [
     ("<b>성격</b>", "국가전문자격(산림보호법). 수목 피해를 진단·처방하고 처방전을 발급", "개별법 국가자격(산림보호법). 나무의사의 진단·처방에 따라 예방·치료를 실제 담당"),
     ("<b>취득 절차</b>", "양성기관 150시간 이상(필수 130시간 포함, 과목별 80% 출석) → 1차 객관식 5과목(수목병리학·수목해충학·수목생리학·산림토양학·수목관리학, 과목당 25문항) → 2차 서술형(수목피해 진단·처방) + 실기(수목 및 병충해의 분류·약제처리·외과수술). 과목당 40점·평균 60점 이상", "양성기관 190시간 이상(강의 142 + 실습 48, 과목별 80% 출석) → 양성기관 자체시험 평균 60점 이상. 별도 응시자격 없음"),
@@ -573,6 +607,7 @@ body = (head("일 · 나무의사", "work")
         + '<h1>일 · 나무의사</h1>' + subnav("work-tree")
         + '<p class="lead">56세 희망퇴직(2031년) 후 실제 관심 직종 3트랙 중 <b>② 나무의사</b> 전용 페이지입니다. 국가전문자격 <b>나무의사</b>·<b>수목치료기술자</b>의 자격과 현장직, IT 학·석·박사 맞춤형 <b>최단 취득 경로</b>, <b>비용 최소화 전략</b>, <b>4단계 20항목 사전준비 체크리스트</b>, <b>AI × 나무의사 5개년 실행 마스터플랜</b>을 한 곳에 모았습니다.</p>'
         + tracks3 + summary_cards
+        + tree_flow
         + track_tree
         + tree_shortest + treeprep + masterplan
         + ai_synergy + links
