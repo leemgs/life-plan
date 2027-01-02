@@ -41,3 +41,29 @@ test('parallel career paths are alternatives, not sequential prerequisites',()=>
  assert.match(work,/병행 준비/);
  assert.doesNotMatch(work,/viz-arrow/);
 });
+test('evidence library groups existing links by section, deduplicates and links to anchors',()=>{
+ const element=(tag,text='',id='',href='',isViz=false)=>({
+  tagName:tag.toUpperCase(),textContent:text,id,href,children:[],
+  classList:{contains:()=>false},setAttribute(){},
+  append(...kids){this.children.push(...kids)},appendChild(kid){this.children.push(kid)},
+  closest(){return isViz?{}:null},after(){}
+ });
+ const headings=[
+   element('h2','Section A','a'),element('a','Reference 1','','https://example.com/1'),
+   element('h3','Section B','b'),element('a','Reference 2','','https://example.org/2'),
+   element('a','Duplicate','','https://example.com/1'),
+   element('a','From a generated figure','','https://example.org/skip',true)
+ ];
+ const main=element('main'),lead=element('p'),h1=element('h1');
+ h1.nextElementSibling=lead;lead.classList={contains:()=>true};
+ main.querySelector=()=>h1;main.querySelectorAll=()=>headings;
+ const doc={createElement:element,querySelector:()=>main,querySelectorAll:()=>[],addEventListener:(name,cb)=>cb()};
+ vm.runInNewContext(script,{document:doc,location:{pathname:'/life-plan/work.html'},URL,Map});
+ const panel=main.children[0],details=panel.children[0],grid=details.children[2];
+ assert.equal(details.children[0].textContent,'본문 출처·근거 지도 (2개 고유 링크)');
+ assert.equal(grid.children.length,2);
+ assert.equal(grid.children[0].children[0].textContent,'Section A (1)');
+ assert.equal(grid.children[0].children[1].href,'#a');
+ assert.equal(grid.children[0].children[2].children[0].children[0].href,'https://example.com/1');
+ assert.equal(grid.children[1].children[2].children[0].children[1].textContent,'example.org');
+});

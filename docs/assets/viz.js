@@ -96,22 +96,47 @@ Object.assign(D,{
    may be on different denominators. Only explicit, labelled series above. */
 function sourcePanel(){
  var main=document.querySelector("main"); if(!main)return;
- var links=new Map();
- main.querySelectorAll('a[href^="http"]').forEach(function(a){
-   if(a.closest(".viz"))return;
-   try{var u=new URL(a.href);if(u.protocol==="https:"||u.protocol==="http:"){
-     if(!links.has(u.href))links.set(u.href,a.textContent.trim()||u.hostname);
+ // Group links by their first nearby H2/H3 section rather than presenting a flat list.
+ var groups=new Map(), links=new Map(), section="페이지 안내", sectionId="";
+ main.querySelectorAll('h2,h3,a[href^="http"]').forEach(function(node){
+   if(node.closest(".viz,.evidence-panel"))return;
+   if(node.tagName==="H2"||node.tagName==="H3"){
+     section=node.textContent.trim()||"페이지 안내";
+     sectionId=node.id||"";
+     return;
+   }
+   if(!node.href)return;
+   try{var u=new URL(node.href);if(u.protocol==="https:"||u.protocol==="http:"){
+     if(links.has(u.href))return;
+     var label=node.textContent.trim()||u.hostname,key=section+"\u001f"+sectionId;
+     links.set(u.href,label);
+     if(!groups.has(key))groups.set(key,{title:section,id:sectionId,items:[]});
+     groups.get(key).items.push([label,u.href]);
    }}catch(e){}
  });
  if(!links.size)return;
  var panel=document.createElement("section");panel.className="viz viz-sources";
+ panel.setAttribute("aria-label","본문 출처·근거 지도");
  var details=document.createElement("details"), title=document.createElement("summary");
- title.textContent="본문 외부 참고 링크 ("+links.size+"건)";
+ title.textContent="본문 출처·근거 지도 ("+links.size+"개 고유 링크)";
  details.append(title);
- var note=document.createElement("p");note.className="viz-sub";note.textContent="본문에 이미 있는 외부 링크 모음입니다. 각 링크가 모든 수치의 근거라는 의미는 아니며, 개별 표의 출처 표시와 최신 공고가 우선합니다.";details.append(note);
- var ul=document.createElement("ul");ul.className="viz-linklist";
- links.forEach(function(label,href){var li=document.createElement("li"),a=document.createElement("a");a.href=href;a.textContent=label+" · "+new URL(href).hostname;a.target="_blank";a.rel="noopener";li.append(a);ul.append(li);});details.append(ul);panel.append(details);
- main.appendChild(panel);
+ var note=document.createElement("p");note.className="viz-sub";
+ note.textContent="본문에 이미 있는 외부 링크를 처음 등장한 절별로 묶었습니다. 모든 수치의 검증을 뜻하지 않으며, 개별 표의 출처와 최신 공고가 우선합니다.";
+ details.append(note);
+ var grid=document.createElement("div");grid.className="viz-source-groups";
+ groups.forEach(function(group){
+   var card=document.createElement("section");card.className="viz-source-card";
+   var name=document.createElement("h3");name.textContent=group.title+" ("+group.items.length+")";
+   card.append(name);
+   if(group.id){var jump=document.createElement("a");jump.className="viz-source-jump";jump.href="#"+encodeURIComponent(group.id);jump.textContent="본문 위치";card.append(jump);}
+   var ul=document.createElement("ul");ul.className="viz-linklist";
+   group.items.forEach(function(item){
+     var li=document.createElement("li"),a=document.createElement("a"),domain=document.createElement("small");
+     a.href=item[1];a.textContent=item[0];a.target="_blank";a.rel="noopener";
+     domain.textContent=new URL(item[1]).hostname;li.append(a,domain);ul.append(li);
+   });
+   card.append(ul);grid.append(card);
+ });details.append(grid);panel.append(details);main.appendChild(panel);
 }
 document.addEventListener("DOMContentLoaded",function(){
  var main=document.querySelector("main");if(!main||!D[page])return;
