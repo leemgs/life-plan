@@ -104,3 +104,7 @@
 .viz-chapters a:focus-visible,.viz-chapters summary:focus-visible{outline:2px solid var(--viz-blue);outline-offset:3px}
 @media(max-width:350px){.viz-decision .viz-grid{grid-template-columns:1fr}}
 @media print{.viz-chapters{display:none}}
+/* 공고 보관함 프로필 (viz.js 끝 블록) */
+.viz-jobprofile .viz-jobcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 22px;margin-top:10px}
+.viz-jobprofile .viz-jobcols h3{margin:6px 0 4px;font-size:.95rem}
+.viz-jobprofile .viz-kpi small{font-size:.78em;opacity:.85}

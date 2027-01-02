@@ -172,3 +172,41 @@ document.addEventListener("DOMContentLoaded",function(){
  sourcePanel();
 });
 })();
+/* 채용 공고 보관함 프로필: 주차·지역·직급·연령 상한 분포.
+   이 페이지의 공고 카드(article.job)의 data-w · data-reg · data-rk · data-age 값만 세어 그린다(산출). */
+(function(){
+"use strict";
+if(typeof document==="undefined"||typeof document.getElementById!=="function")return;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function count(list,attr,split){var m=new Map();list.forEach(function(a){var v=a.getAttribute(attr)||"";
+ (split?v.split("|"):[v]).forEach(function(t){t=t.trim();if(t)m.set(t,(m.get(t)||0)+1);});});return m;}
+function bars(entries,total,unit,hot){var max=Math.max.apply(null,entries.map(function(e){return e[1];}).concat([1]));
+ return '<div class="viz-bars">'+entries.map(function(e){return '<div class="viz-bar"><span>'+esc(e[0])+'</span><div class="viz-track"><div class="viz-fill'+(hot&&hot(e[0])?' warn':'')+'" style="width:'+(e[1]/max*100).toFixed(1)+'%"></div></div><span class="viz-val">'+e[1]+unit+(total?' · '+Math.round(e[1]/total*100)+'%':'')+'</span></div>';}).join("")+'</div>';}
+function top(m,n){var a=Array.from(m.entries()).sort(function(x,y){return y[1]-x[1];});
+ if(a.length<=n)return a;var rest=a.slice(n).reduce(function(s,e){return s+e[1];},0);return a.slice(0,n).concat([["그 외",rest]]);}
+function render(){
+ if(/work-saved(\.html)?$/.test(location.pathname))return; // 관심공고 페이지는 본인 저장분만 보이므로 제외
+ var box=document.getElementById("jobs");if(!box||!box.querySelectorAll)return;
+ var jobs=Array.prototype.slice.call(box.querySelectorAll("article.job"));if(jobs.length<5)return;
+ var n=jobs.length;
+ var weeks=Array.from(count(jobs,"data-w").entries()).sort(function(a,b){return a[0]<b[0]?-1:1;}).map(function(e){return [e[0].replace(/^(\d{4})-(\d+)$/,"$2주차"),e[1]];});
+ var bins=[["~55세",0],["56~57세",0],["58~60세",0],["61세 이상",0],["연령 무관·미표기",0]], open56=0;
+ jobs.forEach(function(a){var v=Number(a.getAttribute("data-age"));
+  if(!isFinite(v)||v>=999){bins[4][1]++;open56++;return;}
+  if(v>=56)open56++;
+  bins[v<=55?0:v<=57?1:v<=60?2:3][1]++;});
+ var sec=document.createElement("section");sec.className="viz viz-jobprofile";sec.setAttribute("aria-label","공고 보관함 프로필");
+ sec.innerHTML='<h2>📊 이 페이지 공고 보관함 프로필</h2>'+
+  '<p class="viz-sub">아래 주차별 카드 '+n+'건을 센 분포입니다(산출). 현재 모집 중인 공고 수나 합격 가능성이 아니며, 필터·검색과 무관한 전체 보관분 기준입니다.</p>'+
+  '<div class="viz-grid"><div class="viz-kpi"><div class="n">'+n+'건</div><div class="l">보관된 공고 카드</div></div>'+
+  '<div class="viz-kpi"><div class="n">'+weeks.length+'개 주차</div><div class="l">'+esc(weeks.length?weeks[0][0]+' ~ '+weeks[weeks.length-1][0]:'')+'</div></div>'+
+  '<div class="viz-kpi"><div class="n">'+open56+'건 · '+Math.round(open56/n*100)+'%</div><div class="l">56세가 연령 조건상 볼 수 있는 공고<br><small>(상한 56세 이상 또는 무관·미표기)</small></div></div></div>'+
+  '<div class="viz-jobcols"><div><h3>주차별 건수</h3>'+bars(weeks,0,"건")+'</div>'+
+  '<div><h3>연령 상한 분포</h3>'+bars(bins,n,"건",function(k){return k==="~55세";})+'</div>'+
+  '<div><h3>지역 (복수 표기는 각각 셈)</h3>'+bars(top(count(jobs,"data-reg",true),6),0,"건")+'</div>'+
+  '<div><h3>직급 분류 (복수 표기는 각각 셈)</h3>'+bars(top(count(jobs,"data-rk",true),6),0,"건")+'</div></div>'+
+  '<p class="viz-src"><b>출처·근거</b> · 이 페이지 공고 카드의 주차·지역·직급·연령 표기(경력컨설팅센터 전달 자료를 단순 규칙으로 분류한 값). 주황 막대는 56세 기준 연령 상한에 걸리는 구간입니다. 지원 전 원문에서 조건을 다시 확인하세요.</p>';
+ box.parentNode.insertBefore(sec,box);
+}
+document.addEventListener("DOMContentLoaded",render);
+})();
