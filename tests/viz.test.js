@@ -67,3 +67,30 @@ test('evidence library groups existing links by section, deduplicates and links 
  assert.equal(grid.children[0].children[2].children[0].children[0].href,'https://example.com/1');
  assert.equal(grid.children[1].children[2].children[0].children[1].textContent,'example.org');
 });
+test('tree route first separates eligibility alternatives from the plan milestones',()=>{
+ const tree=render('work-tree.html').dash.innerHTML;
+ assert.match(tree,/Q-Net 응시자격 확인/);
+ assert.match(tree,/가능 판정/);
+ assert.match(tree,/불가·미확인/);
+ assert.match(tree,/모든 사람의 필수 절차가 아닙니다/);
+ assert.match(tree,/href="#tree-route"/);
+});
+test('chapter navigation is derived from existing headings with links; short pages have no duplicate navigation',()=>{
+ function node(tag='',text='',id=''){return {
+  tagName:tag.toUpperCase(),textContent:text,id,children:[],
+  classList:{contains:()=>false},setAttribute(){},append(...args){this.children.push(...args)},appendChild(x){this.children.push(x)},closest(){return null},after(x){this.next=x;}
+ };}
+ function run(count){
+  const headings=Array.from({length:count},(_,i)=>node('h2','Chapter '+(i+1),'chapter-'+(i+1)));
+  const main=node('main'),h1=node('h1');main.querySelector=()=>h1;
+  main.querySelectorAll=selector=>selector==='h2[id]'?headings:[];
+  const doc={createElement:node,querySelector:()=>main,querySelectorAll:()=>[],addEventListener:(name,cb)=>cb()};
+  vm.runInNewContext(script,{document:doc,location:{pathname:'/life-plan/work-tree.html'},URL,Map});
+  return h1.next.next;
+ }
+ const nav=run(6);
+ assert.equal(nav.className,'viz viz-chapters');
+ assert.equal(nav.children[0].children[0].textContent,'본문 목차 · 6개 장');
+ assert.equal(nav.children[0].children[1].children[5].children[0].href,'#chapter-6');
+ assert.equal(run(5),undefined);
+});

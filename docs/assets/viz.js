@@ -21,11 +21,15 @@ var D={
 "index":function(){return "<h2>🧭 한눈에 보기 — 56세 희망퇴직 5개년 대시보드</h2>"+
  '<p class="viz-sub">1975년생 · 2031년 만 56세 희망퇴직 · 준비 2027~2031</p>'+
  kpis([["3트랙","① 산학협력교수 ② 나무의사 ③ 소방자격"],["6영역","일·건강·재무·가족·관계·여가"],["9년","56세 퇴직→국민연금 65세 공백"],["36개월","건강보험 임의계속가입 최대"]])+
- "<h3>핵심 3트랙 (병행 준비)</h3>"+kpis([["① 산학협력교수","실적표→공고→임용"],["② 나무의사","41학점→산업기사→150h→2029 합격"],["③ 소방자격","퇴직 6~12개월 전 1급 강습",1],["2031 희망퇴직","실행 시점은 개인 계획에 따름"]])+
- "<h3>연차 타임라인</h3>"+tl([["2027","기초 점검·연금 조회·학점은행"],["2028","양성교육 150h·IRP 점검"],["2029","나무의사 합격 목표"],["2030","희망퇴직 조건·소방 강습"],["2031","퇴직 실행·IRP·건강보험",1]])+
+ "<h3>핵심 3트랙 (병행 준비)</h3>"+kpis([["① 산학협력교수","실적표→공고→임용"],["② 나무의사","응시자격 확인→산업기사→150h→2029 목표"],["③ 소방자격","퇴직 6~12개월 전 1급 강습",1],["2031 희망퇴직","실행 시점은 개인 계획에 따름"]])+
+ "<h3>연차 타임라인</h3>"+tl([["2027","기초 점검·연금 조회·응시자격 확인"],["2028","양성교육 150h·IRP 점검"],["2029","나무의사 합격 목표"],["2030","희망퇴직 조건·소방 강습"],["2031","퇴직 실행·IRP·건강보험",1]])+
  src("홈 본문 5개년 로드맵 표, 국민연금 수급연령(1975년생 정상 65세·조기 60세), 국민건강보험공단 임의계속가입 안내 기준.");},
 "work-tree":function(){return "<h2>🌳 한눈에 보기 — 나무의사 경로·합격률·비용</h2>"+
- flow([["학점은행제","관련 전공 41학점"],["식물보호산업기사","2027년 3회"],["양성교육","150시간·2028 주말반"],["1차·2차 시험","2029년"],["최종 합격","2029.9 목표",1]])+
+ '<p class="viz-sub">먼저 응시자격 개별 심사 · 아래는 계획 경로(확정 응시·합격 일정 아님)</p>'+
+ '<div class="viz-decision"><div class="viz-step hot"><b>① Q-Net 응시자격 확인</b><span>현재 학력·자격·경력 등으로 가능 여부를 먼저 확인</span></div><div class="viz-arrow" aria-hidden="true">↓</div>'+
+ '<div class="viz-grid"><div class="viz-step"><b>가능 판정</b><span>별도 학점이 필요한지 다시 확인하고 시험 준비</span></div><div class="viz-step"><b>불가·미확인</b><span>본문 학점은행제 등 경로 검토 → 요건 충족 후 응시</span></div></div><div class="viz-arrow" aria-hidden="true">↓</div></div>'+
+ flow([["식물보호산업기사","2027년 3회 목표"],["양성교육","150시간·2028 주말반 목표"],["1차·2차 시험","2029년 목표"],["최종 합격","2029.9 목표",1]])+
+ '<p class="viz-sub"><a href="#tree-route">본문 응시경로 비교</a> · <a href="https://www.q-net.or.kr/">Q-Net 공식 자격 확인</a> — 학점은행제는 요건이 부족할 때 검토할 경로이지 모든 사람의 필수 절차가 아닙니다.</p>'+
  "<h3>합격률 비교 (%)</h3><p class=\"viz-sub\">나무의사 단계별 응시자 기준과 산업기사 과거 필기 통계는 서로 다른 모수·기간입니다. 개인 최종 합격 확률은 아닙니다.</p>"+bars([["나무의사 1차 (2026 제12회)",22.01,"22.01%",1],["나무의사 2차 (2026 제12회)",23.02,"23.02%",1],
  ["식물보호산업기사 필기 (Q-Net 2021~25)",53.5,"53.5%"],["산림산업기사 필기",38.2,"38.2%"],["조경산업기사 필기",19.3,"19.3%"]],100)+
  "<h3>비용 구간 (만 원, 계획 추정)</h3>"+ranges([["최소화 전략",131,139],["일반 경로",260,530]],530)+
@@ -94,6 +98,24 @@ Object.assign(D,{
 });
 /* Never chart untyped percentage strings: years, success rates and budget shares
    may be on different denominators. Only explicit, labelled series above. */
+function chapterMap(main,dash){
+ var seen=new Set();
+ var chapters=Array.from(main.querySelectorAll("h2[id]")).filter(function(h){
+  if(!h.id||!h.textContent||!h.textContent.trim()||h.closest(".viz,.evidence-panel")||seen.has(h.id))return false;
+  seen.add(h.id);return true;
+ });
+ if(chapters.length<6)return;
+ var nav=document.createElement("nav");nav.className="viz viz-chapters";
+ nav.setAttribute("aria-label","본문 장별 탐색");
+ var d=document.createElement("details"),heading=document.createElement("summary");
+ heading.textContent="본문 목차 · "+chapters.length+"개 장";d.append(heading);
+ var grid=document.createElement("ol");grid.className="viz-chapter-grid";
+ chapters.forEach(function(chapter){
+  var li=document.createElement("li"),a=document.createElement("a");
+  a.href="#"+encodeURIComponent(chapter.id);a.textContent=chapter.textContent.trim();li.append(a);grid.append(li);
+ });
+ d.append(grid);nav.append(d);dash.after(nav);
+}
 function sourcePanel(){
  var main=document.querySelector("main"); if(!main)return;
  // Group links by their first nearby H2/H3 section rather than presenting a flat list.
@@ -146,6 +168,7 @@ document.addEventListener("DOMContentLoaded",function(){
  if(hero)hero.after(dash);
  else if(lead&&lead.classList.contains("lead"))lead.after(dash);
  else if(h1)h1.after(dash);else main.prepend(dash);
+ chapterMap(main,dash);
  sourcePanel();
 });
 })();
